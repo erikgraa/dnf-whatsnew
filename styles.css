@@ -177,6 +177,8 @@ h2 { font-family: var(--display); font-size: 2.2rem; margin: 0; }
 .explain { margin-top: 16px; color: #d0d0d4; border-left: 3px solid var(--red); padding-left: 12px; }
 .btn { font: 600 1rem var(--display); background: var(--red); color: #fff; border: 0; border-radius: 999px; padding: 11px 24px; cursor: pointer; margin-top: 20px; }
 .btn:hover { background: var(--red-dark); }
+.btn.ghost { background: transparent; color: inherit; border: 1px solid var(--line); }
+.btn.ghost:hover { border-color: var(--red); background: transparent; }
 .score-big { font-family: var(--display); font-weight: 900; font-size: 4rem; color: var(--red); margin: 0; }
 
 /* Tidbits */

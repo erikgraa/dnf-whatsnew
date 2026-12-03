@@ -185,6 +185,7 @@
   }
 
   // Events
+  $("#tidbitShuffle")?.addEventListener("click", renderTidbits);
   document.querySelectorAll(".product-tab").forEach(t => t.addEventListener("click", () => selectProduct(t.dataset.product)));
   $("#timeline").addEventListener("click", e => { const b = e.target.closest(".tl-item"); b && selectRelease(+b.dataset.i); });
   $("#dots").addEventListener("click", e => { const b = e.target.closest(".dot"); b && show(+b.dataset.i); });
@@ -267,10 +268,15 @@
     });
   }
 
+  // Show a random handful; the button deals another.
+  const TIDBITS_SHOWN = 6;
   function renderTidbits() {
     const sub = $("#tidbits .section-sub");
     if (sub) sub.textContent = `Small things worth knowing about ${D.names[state.product]}.`;
-    $("#tidbitGrid").innerHTML = D.tidbits.filter(t => t.product === state.product).map(t =>
+    const all = D.tidbits.filter(t => t.product === state.product);
+    const btn = $("#tidbitShuffle");
+    if (btn) { btn.hidden = all.length <= TIDBITS_SHOWN; btn.title = `${all.length} tidbits about ${D.names[state.product]}`; }
+    $("#tidbitGrid").innerHTML = shuffle(all).slice(0, TIDBITS_SHOWN).map(t =>
     `<div class="tidbit"><div class="emoji">${t.emoji}</div>    <h4>${esc(t.title)}</h4><p>${esc(t.text)}</p>${t.source ? `<a class="tidbit-src" href="${esc(t.source)}" target="_blank" rel="noopener">${esc(srcLabel(t.source))} ↗</a>` : ""}</div>`).join("");
   }
 

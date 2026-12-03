@@ -49,7 +49,14 @@ for (const p of PRODUCTS) {
   }
 }
 for (const t of D.tidbits || []) if (t.source && !isUrl(t.source)) err(`tidbit "${t.title}"`, "non-https source");
-for (const t of D.tidbits || []) if (!PRODUCTS.includes(t.product)) err(`tidbit "${t.title}"`, `unknown product "${t.product}"`);
+const tidbitTitles = new Set();
+for (const t of D.tidbits || []) {
+  if (!PRODUCTS.includes(t.product)) err(`tidbit "${t.title}"`, `unknown product "${t.product}"`);
+  for (const f of ["emoji", "title", "text", "source"]) if (!t[f]) err(`tidbit "${t.title}"`, `missing ${f}`);
+  const k = t.product + "/" + (t.title || "").toLowerCase();
+  if (tidbitTitles.has(k)) err(`tidbit "${t.title}"`, "duplicate title");
+  tidbitTitles.add(k);
+}
 
 if (errors.length) {
   console.error(`✗ ${errors.length} problem(s):\n  ` + errors.join("\n  "));
