@@ -8,6 +8,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 ### Changed
 
 - 💡 Tidbits follow the selected version: switching between RHEL 10, 9 and 8 (or OpenShift and OpenShift Virtualization) shows tidbits for that product. Search results link straight to the right set. Two new OpenShift Virtualization tidbits.
+- 🛟 Timeline **Support** view: full support, maintenance and ELS/EUS bars for RHEL 8–10 and OpenShift, with a "today" line and status per version. Dates come from endoflife.date, refreshed daily by a PR.
 - 📋 API examples each have a Copy button.
 - 🔗 "Also in" sources are a small link icon instead of a labelled chip; hover to see the source name.
 - 🔀 Tidbits appear in random order, six at a time, with a button to deal another set.

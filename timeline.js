@@ -22,7 +22,14 @@
   const COLORS = { "10": "#ee0000", "9": "#ff7a59", "8": "#f5b942", "7": "#9aa4b2", "6": "#8590a0", "5": "#76808f", "4": "#69727f", "3": "#5d6570", "2": "#525963", rhl: "#7d6b8f", ocp: "#ee0000", virt: "#58a6ff" };
   const LANE_LABEL = { rhl: "RHL", ocp: "OCP", virt: "Virt" };
 
-  const state = { family: location.hash === "#openshift" ? "openshift" : "rhel", lanes: null, older: false };
+  const state = { family: location.hash.includes("openshift") ? "openshift" : "rhel", view: location.hash.includes("support") ? "support" : "releases", lanes: null, older: false };
+  const SUPPORT = {
+    rhel: { key: "rhel", name: v => "RHEL " + v, labels: ["Full support", "Maintenance", "Extended Life (add-on)"], short: "ELS",
+      lede: "Each major gets five years of full support and five of maintenance, then optional Extended Life Support. Where each one stands today." },
+    openshift: { key: "ocp", name: v => v, labels: ["Full support", "Maintenance", "EUS (add-on)"], short: "EUS",
+      lede: "Each minor gets full support until shortly after the next one ships, then maintenance. Some even-numbered releases add Extended Update Support. OpenShift Virtualization follows its OpenShift version." },
+  };
+  const hash = () => [state.family === "openshift" && "openshift", state.view === "support" && "support"].filter(Boolean).join("-");
 
   function rowsFor(fam) {
     const F = FAMILIES[fam], rows = [];
@@ -43,7 +50,9 @@
 
   function header() {
     const F = FAMILIES[state.family];
-    document.querySelectorAll(".tlp-fam").forEach(b => b.setAttribute("aria-selected", b.dataset.family === state.family));
+    document.querySelectorAll("[data-family]").forEach(b => b.setAttribute("aria-selected", b.dataset.family === state.family));
+    document.querySelectorAll("[data-view]").forEach(b => b.setAttribute("aria-selected", b.dataset.view === state.view));
+    $("#tlpAccent").textContent = state.view === "support" ? "support" : "timeline";
     $("#tlpTitle").textContent = F.title;
     $("#tlpLede").textContent = F.lede;
     document.title = `dnf whatsnew · ${F.title} timeline`;
@@ -108,10 +117,36 @@
       <span class="tlp-go">Slides →</span></a>`;
   }
 
+  function support() {
+    const S = SUPPORT[state.family], rows = (window.LIFECYCLE || {})[S.key] || [];
+    const today = new Date().toISOString().slice(0, 10);
+    const yr = d => { const t = Date.parse(d + "T00:00:00Z"), y = new Date(t).getUTCFullYear(); return y + (t - Date.UTC(y, 0, 1)) / 31557600000; };
+    const from = Math.floor(Math.min(...rows.map(r => yr(r.release)))), to = Math.ceil(Math.max(...rows.map(r => yr(r.extended || r.maintenance))));
+    const span = to - from, pct = d => ((yr(d) - from) / span * 100).toFixed(2) + "%", width = (a, b) => ((yr(b) - yr(a)) / span * 100).toFixed(2) + "%";
+    const step = span > 12 ? 5 : span > 6 ? 2 : 1, ticks = [];
+    for (let y = Math.ceil(from / step) * step; y <= to; y += step) ticks.push(`<span style="left:${(y - from) / span * 100}%">${y}</span>`);
+    const mon = d => fmt(d, { month: "short", year: "numeric" });
+    const now = `<div class="lc-now" style="left:${pct(today)}"></div>`;
+    const html = rows.map(r => {
+      const ends = [r.full, r.maintenance, r.extended].filter(Boolean), starts = [r.release, r.full, r.maintenance], cls = ["full", "maint", "ext"];
+      const segs = ends.map((e, i) => `<div class="lc-seg ${cls[i]}${i === ends.length - 1 ? " last" : ""}" style="left:${pct(starts[i])};width:${width(starts[i], e)}" title="${S.labels[i]}: ${fmt(starts[i], { day: "numeric", month: "short", year: "numeric" })} – ${fmt(e, { day: "numeric", month: "short", year: "numeric" })}"></div>`).join("");
+      const [st, sc, until] = today < r.release ? ["Upcoming", "s-full", r.release] : today < r.full ? ["Full support", "s-full", r.full] : today < r.maintenance ? ["Maintenance", "s-maint", r.maintenance]
+        : r.extended && today < r.extended ? [S.short + " only", "s-ext", r.extended] : ["End of life", "s-eol", null];
+      return `<div class="lc-row${sc === "s-eol" ? " eol" : ""}"><div class="lc-name">${esc(S.name(r.version))}<small>${mon(r.release)}</small></div><div class="lc-track">${segs}${now}</div><span class="lc-status ${sc}">${st}${until ? " → " + mon(until) : ""}</span></div>`;
+    }).join("");
+    $("#tlpSupport").innerHTML = `<div class="lc-legend"><span><i class="full"></i>${S.labels[0]}</span><span><i class="maint"></i>${S.labels[1]}</span><span><i class="ext"></i>${S.labels[2]}</span><span><i class="today"></i>Today</span></div>
+      <div class="lc-axisrow"><span></span><div class="lc-axis">${ticks.join("")}</div><span></span></div>${html}
+      <p class="lc-note">Hover a bar for exact dates. Dates from <a href="https://endoflife.date/${state.family === "rhel" ? "rhel" : "red-hat-openshift"}">endoflife.date</a>; check Red Hat's <a href="https://access.redhat.com/support/policy/updates/${state.family === "rhel" ? "errata" : "openshift"}">life cycle policy</a> for the details.</p>`;
+  }
+
   function render() {
     const F = FAMILIES[state.family];
     if (!state.lanes) state.lanes = new Set(F.products.map(p => p[1]));
     header();
+    const sup = state.view === "support";
+    ["#tlpFilters", "#tlpLanes", "#tlp"].forEach(s => ($(s).hidden = sup));
+    $("#tlpSupport").hidden = !sup;
+    if (sup) { $("#tlpLede").textContent = SUPPORT[state.family].lede; return support(); }
     filters(F);
     const list = rowsFor(state.family).filter(r => r.current ? state.lanes.has(r.lane) : state.older);
     if (!list.length) { $("#tlpLanes").innerHTML = ""; $("#tlp").innerHTML = `<li class="tlp-empty">Pick at least one product.</li>`; return; }
@@ -132,7 +167,14 @@
     const b = e.target.closest(".tlp-fam");
     if (!b || b.dataset.family === state.family) return;
     state.family = b.dataset.family; state.lanes = null;
-    history.replaceState(null, "", state.family === "openshift" ? "#openshift" : location.pathname);
+    history.replaceState(null, "", hash() ? "#" + hash() : location.pathname);
+    render();
+  });
+  $("#tlpView").addEventListener("click", e => {
+    const b = e.target.closest(".tlp-fam");
+    if (!b || b.dataset.view === state.view) return;
+    state.view = b.dataset.view;
+    history.replaceState(null, "", hash() ? "#" + hash() : location.pathname);
     render();
   });
   $("#tlpFilters").addEventListener("click", e => {
