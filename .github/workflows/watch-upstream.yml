@@ -7,12 +7,17 @@ on:
     - cron: "17 6 * * *"   # daily release check
     - cron: "0 5 * * 1"    # weekly link check
   workflow_dispatch:
+    inputs:
+      verify_token:
+        description: "Only check COPILOT_ASSIGN_TOKEN (creates nothing)"
+        type: boolean
+        default: false
 permissions:
   contents: read
   issues: write
 jobs:
   check:
-    if: github.event.schedule != '0 5 * * 1'
+    if: github.event.schedule != '0 5 * * 1' && !inputs.verify_token
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -58,7 +63,7 @@ jobs:
           done
   links:
     # Weekly check that source links still resolve (Red Hat docs often answer bots with 403, so that counts as OK)
-    if: github.event_name == 'workflow_dispatch' || github.event.schedule == '0 5 * * 1'
+    if: (github.event_name == 'workflow_dispatch' && !inputs.verify_token) || github.event.schedule == '0 5 * * 1'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -66,3 +71,26 @@ jobs:
         with:
           args: --no-progress --accept 200,206,403,429 --max-concurrency 4 data.js
           fail: false
+  token:
+    # Manual check that COPILOT_ASSIGN_TOKEN works and Copilot can be assigned here. Read-only.
+    if: github.event_name == 'workflow_dispatch' && inputs.verify_token
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          GH_TOKEN: ${{ secrets.COPILOT_ASSIGN_TOKEN }}
+        run: |
+          [ -n "$GH_TOKEN" ] || { echo "::error::COPILOT_ASSIGN_TOKEN is not set"; exit 1; }
+          echo "Token user: $(gh api user -q .login)"
+          exp=$(gh api -i "repos/$GITHUB_REPOSITORY" | grep -i '^github-authentication-token-expiration:' | cut -d' ' -f2- | tr -d '\r')
+          echo "Expires: ${exp:-never}"
+          gh api "repos/$GITHUB_REPOSITORY/issues?per_page=1" >/dev/null && echo "Issues: readable"
+          actors=$(gh api graphql -f owner="${GITHUB_REPOSITORY%/*}" -f name="${GITHUB_REPOSITORY#*/}" -f query='
+            query($owner: String!, $name: String!) { repository(owner: $owner, name: $name) {
+              suggestedActors(capabilities: [CAN_BE_ASSIGNED], first: 50) { nodes { login } } } }' \
+            -q '.data.repository.suggestedActors.nodes[].login')
+          if grep -qx copilot-swe-agent <<<"$actors"; then
+            echo "✅ Copilot coding agent can be assigned with this token"
+          else
+            echo "::error::copilot-swe-agent isn't assignable. Check the coding agent is enabled for your account and the token has Actions, Contents, Issues and Pull requests read/write"
+            exit 1
+          fi
