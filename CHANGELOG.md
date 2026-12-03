@@ -5,6 +5,14 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+### Changed
+
+- 💡 Tidbits follow the selected version: switching between RHEL 10, 9 and 8 (or OpenShift and OpenShift Virtualization) shows tidbits for that product. Search results link straight to the right set. Two new OpenShift Virtualization tidbits.
+
+### Fixed
+
+- 🎛️ The header logo has a light-mode version without the dark tile.
+
 ## [0.7.1] - 2026-12-03
 
 ### Changed

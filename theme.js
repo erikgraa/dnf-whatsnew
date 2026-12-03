@@ -10,6 +10,8 @@
     document.documentElement.dataset.theme = t;
     var meta = document.querySelector('meta[name="theme-color"]');
     if (meta) meta.content = t === "light" ? "#ffffff" : "#0b0b0c";
+    var logo = document.querySelector(".brand img");
+    if (logo) logo.src = "logos/8-minor-dial" + (t === "light" ? "-light" : "") + ".svg";
     var btn = document.querySelector(".theme-btn");
     if (btn) {
       btn.textContent = ICON[m];
@@ -21,6 +23,7 @@
   if (mq) (mq.addEventListener ? mq.addEventListener("change", apply) : mq.addListener(apply));
   addEventListener("storage", function (e) { if (e.key === KEY) apply(); });
   document.addEventListener("DOMContentLoaded", function () {
+    apply();
     var links = document.querySelector(".navlinks");
     if (!links) return;
     var btn = document.createElement("button");
