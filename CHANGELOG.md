@@ -5,6 +5,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+### Changed
+
+- 🎛️ New logo: the Minor Dial, with one tick per minor release, lit as they ship. Used for the favicon, header, feeds and link previews.
+
 ## [0.7.0] - 2026-12-03
 
 ### Added
