@@ -333,6 +333,11 @@ a.tlp-card:hover { transform: translateY(-2px); border-color: var(--c); }
 .api-table a:hover { color: var(--red); }
 .api-pre { background: var(--bg-2); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; overflow-x: auto; font: 400 .85rem/1.6 var(--mono); color: #e6e6e6; margin: 0 0 14px; }
 .api-pre .c { color: #7d7d85; }
+.api-ex { margin-top: 18px; }
+.api-ex-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 6px; }
+.api-cap { margin: 0; color: var(--muted); font-size: .92rem; }
+.api-copy { font: 500 .75rem var(--mono); color: var(--muted); background: var(--bg-3); border: 1px solid var(--line); border-radius: 8px; padding: 4px 10px; cursor: pointer; flex: none; }
+.api-copy:hover { color: var(--text); border-color: var(--red); }
 @media (max-width: 700px) { .api-table td:first-child { white-space: normal; } }
 
 /* Search palette */
