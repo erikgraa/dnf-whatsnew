@@ -13,7 +13,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ### Changed
 
-- 🖼️ The home page link preview now covers RHEL and OpenShift, not just RHEL.
+- 🖼️ The home page link preview now covers RHEL and OpenShift, not just RHEL. Preview cards no longer show version numbers, so shared links don't go stale in chat apps that cache previews.
 
 ### Fixed
 

@@ -50,19 +50,19 @@
       kicker: "Release-by-release field guide",
       title: "RHEL <span class=\"amp\">&amp;</span> <em>OpenShift</em>",
       sub: "What's new in every RHEL, OpenShift and OpenShift Virtualization release, why it matters, and how to switch it on.",
-      chips: [["RHEL " + last("rhel10"), 1], ["RHEL " + last("rhel")], ["OpenShift " + last("ocp")], ["Virtualization " + last("ocpv")]]
+      chips: [["Slideshows", 1], ["Shell & Ansible"], ["Timeline"], ["Quiz"], ["RSS & API"]]
     },
     openshift: {
       kicker: "Release-by-release field guide",
       title: "Red Hat <em>OpenShift</em>",
       sub: "OpenShift and OpenShift Virtualization: what landed, why it matters, and the oc, virtctl or YAML to use it.",
-      chips: [["OpenShift " + last("ocp"), 1], ["Virtualization " + last("ocpv")], [D.ocp[0].version + " → " + last("ocp")]]
+      chips: [["OpenShift", 1], ["OpenShift Virtualization"], ["oc · virtctl · YAML"]]
     },
     timeline: {
       kicker: "Every release, one timeline",
-      title: "Red Hat Linux to <em>RHEL " + last("rhel10").split(".")[0] + "</em>",
+      title: "Red Hat Linux to <em>RHEL</em>",
       sub: "Every RHEL and OpenShift release side by side, back to " + first.date.slice(0, 4) + ".",
-      chips: [["RHEL " + last("rhel10"), 1], ["OpenShift " + last("ocp")], ["Red Hat Linux " + first.version]]
+      chips: [["RHEL", 1], ["OpenShift"], ["Red Hat Linux"]]
     },
     api: {
       kicker: "Feeds & API",
