@@ -29,6 +29,7 @@
     return list.length ? `<p class="source"><span class="source-label">${list.length > 1 ? label : "Source"}</span>${list.map(u =>
       `<a class="src-chip" href="${esc(u)}" target="_blank" rel="noopener">${esc(srcLabel(u))} <span aria-hidden="true">↗</span></a>`).join("")}</p>` : "";
   };
+  const LINK_ICON = `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>`;
   const statusBadge = (s, mini) => s ? `<span class="badge ${s === "GA" ? "ga" : "tp"}${mini ? " mini" : ""}">${s === "GA" ? "GA" : mini ? "TP" : "Tech Preview"}</span>` : "";
   function featureBadges(f) {
     const b = [statusBadge(f.status)];
@@ -163,7 +164,7 @@
       .sort((x, y) => KINDS.indexOf(x.kind) - KINDS.indexOf(y.kind))
       .map(i => `<li><div class="more-badges"><span class="badge kind ${kindClass(i.kind)}">${esc(i.kind)}</span>${i.area ? `<span class="badge">${esc(i.area)}</span>` : ""}</div>
         <div class="more-body"><h4>${esc(i.title)}</h4><p>${esc(i.text)}</p></div>
-        ${i.source ? `<a class="src-chip" href="${esc(i.source)}" target="_blank" rel="noopener">${esc(srcLabel(i.source))} <span aria-hidden="true">↗</span></a>` : ""}</li>`).join("");
+        ${i.source ? `<a class="more-src" href="${esc(i.source)}" target="_blank" rel="noopener" title="Source: ${esc(srcLabel(i.source))}" aria-label="Source: ${esc(srcLabel(i.source))}">${LINK_ICON}</a>` : ""}</li>`).join("");
   }
 
   function selectProduct(p) {

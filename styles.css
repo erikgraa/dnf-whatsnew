@@ -220,7 +220,8 @@ h2 { font-family: var(--display); font-size: 2.2rem; margin: 0; }
 .more-badges { display: flex; flex-wrap: wrap; gap: 6px; }
 .more-body h4 { margin: 0 0 4px; font: 600 1rem var(--display); }
 .more-body p { margin: 0; color: var(--muted); font-size: .92rem; }
-.more-list .src-chip { font-size: .72rem; white-space: nowrap; }
+.more-src { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 8px; color: var(--muted); opacity: .6; transition: opacity .15s, color .15s, background .15s; }
+.more-src:hover, .more-src:focus-visible { opacity: 1; color: var(--red); background: var(--bg-3, rgba(127,127,127,.12)); }
 .badge.kind { color: #fff; }
 .k-enhancement { --k: #58a6ff; }
 .k-security { --k: #ff5c5c; }
