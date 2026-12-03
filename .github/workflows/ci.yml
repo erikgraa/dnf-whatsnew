@@ -18,7 +18,7 @@ jobs:
       - name: Syntax check scripts
         run: for f in *.js tools/*.js; do node --check "$f"; done
       - name: Validate RSS
-        run: for f in feed.xml feeds/*.xml; do xmllint --noout "$f"; done
+        run: python3 -c "import sys, xml.dom.minidom as m; [m.parse(f) for f in sys.argv[1:]]" feed.xml feeds/*.xml
   container:
     runs-on: ubuntu-latest
     steps:
