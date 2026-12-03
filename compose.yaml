@@ -1,0 +1,18 @@
+# Works with both `podman compose up -d` and `docker compose up -d`.
+services:
+  whatsnew:
+    image: ghcr.io/erikgraa/dnf-whatsnew:${WHATSNEW_TAG:-stable}
+    build:
+      context: .
+      dockerfile: Containerfile
+    ports:
+      - "8080:8080"
+    environment:
+      # Public URL used in feed and API links
+      SITE_URL: ${SITE_URL:-http://localhost:8080}
+    read_only: true
+    tmpfs:
+      - /tmp
+      - /var/cache/nginx
+      - /var/log/nginx
+    restart: unless-stopped

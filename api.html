@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>dnf whatsnew · API &amp; feeds</title>
+  <link rel="icon" type="image/svg+xml" href="logos/10-new-bracket.svg">
+  <meta name="description" content="RSS, JSON Feed and a static JSON API for every RHEL and OpenShift release.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@400;500;700;900&family=Red+Hat+Mono:wght@400;500&family=Red+Hat+Text:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="alternate" type="application/rss+xml" title="dnf whatsnew (RSS)" href="feed.xml">
+  <link rel="alternate" type="application/feed+json" title="dnf whatsnew (JSON Feed)" href="feed.json">
+</head>
+<body>
+  <nav class="topnav">
+    <a class="brand" href="index.html" aria-label="dnf whatsnew"><img src="logos/10-new-bracket.svg" alt="" width="28" height="28"><span class="brand-cmd"><span class="prompt">$</span> dnf <b>whatsnew</b><span class="cursor" aria-hidden="true"></span></span></a>
+    <div class="navlinks">
+      <a href="index.html#releases">Releases</a>
+      <a href="timeline.html">Timeline</a>
+      <a href="api.html" aria-current="page">API &amp; feeds</a>
+      <a class="nav-switch" href="openshift.html">OpenShift →</a>
+    </div>
+  </nav>
+  <header class="hero hero-slim">
+    <div class="hero-glow" aria-hidden="true"></div>
+    <div class="hero-content">
+      <p class="eyebrow">Subscribe or build on it</p>
+      <h1>API <span class="accent">&amp; feeds</span></h1>
+      <p class="lede">Get new releases in your feed reader, or pull the same data as JSON. Everything is static files: no keys, no rate limits, CORS-friendly on GitHub Pages.</p>
+    </div>
+  </header>
+
+  <main>
+    <section class="section api">
+      <h2>Feeds</h2>
+      <p class="api-note">One entry per release, newest first. Each entry lists the headline features with sources and the "Also in" changes.</p>
+      <div class="api-grid">
+        <a class="api-card" href="feed.xml"><span class="badge area">RSS</span><b>All products</b><code>/feed.xml</code></a>
+        <a class="api-card" href="feed.json"><span class="badge area">JSON Feed</span><b>All products</b><code>/feed.json</code></a>
+        <a class="api-card" href="feeds/rhel10.xml"><span class="badge">RSS</span><b>RHEL 10</b><code>/feeds/rhel10.xml</code></a>
+        <a class="api-card" href="feeds/rhel9.xml"><span class="badge">RSS</span><b>RHEL 9</b><code>/feeds/rhel9.xml</code></a>
+        <a class="api-card" href="feeds/rhel8.xml"><span class="badge">RSS</span><b>RHEL 8</b><code>/feeds/rhel8.xml</code></a>
+        <a class="api-card" href="feeds/openshift.xml"><span class="badge">RSS</span><b>OpenShift</b><code>/feeds/openshift.xml</code></a>
+        <a class="api-card" href="feeds/openshift-virtualization.xml"><span class="badge">RSS</span><b>OpenShift Virtualization</b><code>/feeds/openshift-virtualization.xml</code></a>
+      </div>
+
+      <h2>JSON API <span class="badge mini">v1</span></h2>
+      <p class="api-note">Product IDs: <code>rhel10</code>, <code>rhel9</code>, <code>rhel8</code>, <code>openshift</code>, <code>openshift-virtualization</code>.</p>
+      <table class="api-table">
+        <thead><tr><th>Endpoint</th><th>Returns</th></tr></thead>
+        <tbody>
+          <tr><td><a href="api/v1/index.json"><code>/api/v1/index.json</code></a></td><td>List of endpoints</td></tr>
+          <tr><td><a href="api/v1/products.json"><code>/api/v1/products.json</code></a></td><td>Products with their latest version and links</td></tr>
+          <tr><td><a href="api/v1/latest.json"><code>/api/v1/latest.json</code></a></td><td>The latest release of each product</td></tr>
+          <tr><td><a href="api/v1/releases.json"><code>/api/v1/releases.json</code></a></td><td>Every release as a summary, newest first</td></tr>
+          <tr><td><a href="api/v1/rhel10.json"><code>/api/v1/{product}.json</code></a></td><td>All releases of a product in full: features, why they matter, enable snippets, sources and "Also in" items</td></tr>
+          <tr><td><a href="api/v1/rhel10/10.0.json"><code>/api/v1/{product}/{version}.json</code></a></td><td>One release in full</td></tr>
+          <tr><td><a href="api/v1/history.json"><code>/api/v1/history.json</code></a></td><td>Release dates for RHEL 2.1–7.9 and Red Hat Linux</td></tr>
+        </tbody>
+      </table>
+
+      <h2>Examples</h2>
+<pre class="api-pre"><span class="c"># What's the newest RHEL 10?</span>
+curl -s https://news.rh.graa.dev/api/v1/latest.json | jq -r '.latest.rhel10.version'
+
+<span class="c"># Headline features of RHEL 9.6</span>
+curl -s https://news.rh.graa.dev/api/v1/rhel9/9.6.json | jq -r '.features[].title'
+
+<span class="c"># The Ansible snippet for every RHEL 10 feature that has one</span>
+curl -s https://news.rh.graa.dev/api/v1/rhel10.json \
+  | jq -r '.releases[].features[] | select(.enable.ansible) | "# \(.title)\n\(.enable.ansible)\n"'</pre>
+<pre class="api-pre"><span class="c"># PowerShell</span>
+(Invoke-RestMethod https://news.rh.graa.dev/api/v1/releases.json).releases |
+  Where-Object product -like 'openshift*' | Select-Object -First 5 product, version, date</pre>
+      <p class="api-note">Unofficial community summary. Always check the linked sources before acting on anything. The files are rebuilt with <code>npm run build</code> on every deploy, and each response includes the site <code>version</code>.</p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Unofficial community summary. Red Hat, RHEL and OpenShift are trademarks of Red Hat, Inc.</p>
+    <p class="footer-meta"><code>dnf whatsnew</code> <a href="https://github.com/erikgraa/dnf-whatsnew/blob/main/CHANGELOG.md" title="Changelog"><span data-version></span></a> · <a href="api.html">API &amp; feeds</a> · <a href="feed.xml">RSS</a> · Press <kbd>/</kbd> to search</p>
+  </footer>
+  <script src="data.js"></script>
+  <script src="search.js"></script>
+  <script src="version.js"></script>
+</body>
+</html>

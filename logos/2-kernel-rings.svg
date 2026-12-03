@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><title>Kernel Rings</title>
+<rect width="128" height="128" rx="28" fill="#0b0b0c"/>
+<circle cx="64" cy="64" r="44" fill="none" stroke="#2c2c30" stroke-width="8"/>
+<circle cx="64" cy="64" r="44" fill="none" stroke="#ee0000" stroke-width="8" stroke-linecap="round" stroke-dasharray="207 400" transform="rotate(-90 64 64)"/>
+<circle cx="64" cy="64" r="29" fill="none" stroke="#fff" stroke-opacity=".9" stroke-width="6" stroke-dasharray="4 7"/>
+<circle cx="64" cy="64" r="13" fill="#ee0000"/>
+<circle cx="108" cy="64" r="6" fill="#fff"/>
+</svg>

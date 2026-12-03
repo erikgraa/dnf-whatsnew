@@ -1,0 +1,289 @@
+(() => {
+  const D = window.DATA;
+  const $ = (s, el = document) => el.querySelector(s);
+  const esc = (s = "") => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const fmtDate = d => new Date(d + "T00:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
+
+  // Each page lists its products on <body data-products>; the first is the default.
+  const PRODUCTS = document.body.dataset.products.split(",");
+  const isOpenShiftPage = PRODUCTS.some(p => p.startsWith("ocp"));
+  const state = { product: PRODUCTS[0], release: 0, slide: 0, timer: null };
+
+  const DATES_URL = "https://access.redhat.com/articles/3078";
+  function srcLabel(url) {
+    const u = new URL(url);
+    let m;
+    if ((m = url.match(/\/(\d+\.\d+)_release_notes/))) return `RHEL ${m[1]} release notes`;
+    if ((m = url.match(/ocp-(\d+)-(\d+)-release-notes/))) return `OpenShift ${m[1]}.${m[2]} release notes`;
+    if ((m = url.match(/virt-(\d+)-(\d+)-release-notes/))) return `OpenShift Virtualization ${m[1]}.${m[2]} release notes`;
+    if (url.includes("articles/3078")) return "RHEL release dates";
+    if (url.includes("policy/updates/errata")) return "RHEL life cycle";
+    if (url.includes("redhat.com/en/blog")) return "Red Hat blog (launch announcement)";
+    if (u.hostname.endsWith("wikipedia.org")) return "Wikipedia";
+    if (url.includes("kubevirt.io/user-guide")) return "KubeVirt user guide";
+    if (u.hostname === "kubevirt.io") return "KubeVirt project";
+    return u.hostname;
+  }
+  const srcLinks = (urls, label = "Sources") => {
+    const list = [...new Set(urls.filter(Boolean))];
+    return list.length ? `<p class="source"><span class="source-label">${list.length > 1 ? label : "Source"}</span>${list.map(u =>
+      `<a class="src-chip" href="${esc(u)}" target="_blank" rel="noopener">${esc(srcLabel(u))} <span aria-hidden="true">↗</span></a>`).join("")}</p>` : "";
+  };
+  const statusBadge = (s, mini) => s ? `<span class="badge ${s === "GA" ? "ga" : "tp"}${mini ? " mini" : ""}">${s === "GA" ? "GA" : mini ? "TP" : "Tech Preview"}</span>` : "";
+  function featureBadges(f) {
+    const b = [statusBadge(f.status)];
+    if (f.area) b.push(`<span class="badge area">${esc(f.area)}</span>`);
+    [["shell", "$_ Shell"], ["ansible", "▶ Ansible"], ["yaml", "{ } YAML"]].forEach(([k, l]) => f[k] && b.push(`<span class="badge how">${l}</span>`));
+    if (f.source && f.source.includes("redhat.com/en/blog")) b.push(`<span class="badge warn" title="Release notes not yet published; based on the launch announcement">Announcement</span>`);
+    return `<div class="badges">${b.join("")}</div>`;
+  }
+
+  // Minimal highlighter: comments, YAML keys / shell keywords, quoted strings.
+  function highlight(code, lang) {
+    return code.split("\n").map(line => {
+      const e = esc(line);
+      if (/^\s*#/.test(line)) return `<span class="c">${e}</span>`;
+      let out = e.replace(/(&quot;.*?&quot;|&#39;.*?&#39;)/g, '<span class="s">$1</span>');
+      if (lang === "ansible" || lang === "yaml") out = out.replace(/^(\s*-?\s*)([\w.]+):/, '$1<span class="k">$2</span>:');
+      else out = out.replace(/^(\s*)(sudo|dnf|systemctl|oc|virtctl|podman|bootc|update-crypto-policies|firewall-cmd|ansible-playbook|ansible-galaxy)\b/, '$1<span class="k">$2</span>');
+      return out;
+    }).join("\n");
+  }
+
+  function stats() {
+    const ver = v => v.split(".").map(Number);
+    const all = PRODUCTS.flatMap(k => D[k] || []).sort((a, b) => a.date.localeCompare(b.date) || ver(a.version)[0] - ver(b.version)[0] || ver(a.version)[1] - ver(b.version)[1]);
+    const feats = all.reduce((n, r) => n + r.features.length, 0);
+    const dates = all.map(r => +new Date(r.date));
+    const years = ((Math.max(...dates) - Math.min(...dates)) / 3.156e10).toFixed(1);
+    $("#stats").innerHTML = [
+      [all.length, isOpenShiftPage ? "OpenShift & Virtualization releases" : "RHEL 10, 9 & 8 minor releases"],
+      [`${all[0].version} → ${all.at(-1).version}`, "first to latest"],
+      [feats, "highlights explained"],
+      [years + " yrs", "of releases covered"],
+    ].map(([b, s]) => `<div class="stat"><b>${b}</b><span>${s}</span></div>`).join("");
+  }
+
+  function releases() { return D[state.product]; }
+
+  function renderTimeline() {
+    $("#productBlurb").textContent = D.blurbs[state.product];
+    $("#blurbSources").innerHTML = srcLinks((D.blurbSources || {})[state.product] || []);
+    $("#timeline").innerHTML = releases().map((r, i) =>
+      `<button class="tl-item" role="tab" aria-selected="${i === state.release}" data-i="${i}"><b>${esc(r.version)}</b><small>${fmtDate(r.date).replace(/^\d+ /, "")}</small>${i === releases().length - 1 ? `<span class="tl-latest">Latest</span>` : ""}</button>`
+    ).join("");
+    const sel = $(".tl-item[aria-selected=true]");
+    sel && sel.scrollIntoView({ block: "nearest", inline: "center", behavior: "smooth" });
+  }
+
+  function enablePanel(f, idx) {
+    const tabs = [];
+    if (f.shell) tabs.push(["shell", "Shell", f.shell]);
+    if (f.ansible) tabs.push(["ansible", "Ansible", f.ansible]);
+    if (f.yaml) tabs.push(["yaml", "YAML", f.yaml]);
+    if (!tabs.length) return f.note ? `<p class="no-enable">${esc(f.note)}</p>` : "";
+    return `<div class="enable" data-f="${idx}">
+      <div class="enable-tabs" role="tablist">
+        ${tabs.map(([k, l], i) => `<button role="tab" data-tab="${k}" aria-selected="${i === 0}">${l}</button>`).join("")}
+        <button class="copy" data-copy>Copy</button>
+      </div>
+      ${tabs.map(([k, , code], i) => `<pre data-pane="${k}" ${i ? "hidden" : ""}><code>${highlight(code, k)}</code></pre>`).join("")}
+    </div>${f.note ? `<p class="no-enable">${esc(f.note)}</p>` : ""}`;
+  }
+
+  function renderSlides() {
+    const r = releases()[state.release];
+    const productName = D.names[state.product];
+    const meta = [["Released", fmtDate(r.date)], ...(r.meta || [])];
+    const cover = `<article class="slide" data-s="0">
+      <div class="cover">
+        <div>
+          <p class="slide-kicker">${esc(productName)}</p>
+          <div class="cover-version">${esc(r.version)}</div>
+          <p class="cover-theme">${esc(r.theme)}</p>
+        </div>
+        <div>
+          <dl class="cover-meta">${meta.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>
+          <ul class="cover-list">${r.features.map((f, i) => `<li><button class="cover-jump" data-jump="${i + 1}">${esc(f.title)}</button>${statusBadge(f.status, true)}</li>`).join("")}</ul>
+          ${srcLinks([...r.features.map(f => f.source), !state.product.startsWith("ocp") ? DATES_URL : null])}
+        </div>
+      </div>
+    </article>`;
+    const feats = r.features.map((f, i) => `<article class="slide" data-s="${i + 1}">
+      <p class="slide-kicker">${esc(r.version)} · ${i + 1} / ${r.features.length}</p>
+      <h3>${esc(f.title)}</h3>
+      ${featureBadges(f)}
+      <p class="why-label">Why it matters</p>
+      <p class="why">${esc(f.why)}</p>
+      ${enablePanel(f, i)}
+      ${srcLinks([f.source])}
+    </article>`).join("");
+    $("#slides").innerHTML = cover + feats;
+    $("#dots").innerHTML = Array.from({ length: r.features.length + 1 }, (_, i) =>
+      `<button class="dot" data-i="${i}" aria-label="Slide ${i + 1}"></button>`).join("");
+    show(0, true);
+  }
+
+  function show(i, instant) {
+    const slides = [...document.querySelectorAll(".slide")];
+    const n = slides.length;
+    i = (i + n) % n;
+    slides.forEach((s, k) => {
+      s.classList.toggle("active", k === i);
+      s.classList.toggle("leaving", !instant && k === state.slide && k !== i);
+    });
+    state.slide = i;
+    document.querySelectorAll(".dot").forEach((d, k) => d.classList.toggle("active", k === i));
+    $("#deckProgress").style.width = ((i + 1) / n * 100) + "%";
+  }
+
+  function selectRelease(i) {
+    const n = releases().length;
+    state.release = (i + n) % n;
+    renderTimeline();
+    renderSlides();
+    renderMore();
+  }
+
+  // "Also in this release": secondary changes, labelled by kind.
+  const KINDS = ["Enhancement", "Security", "Bug fix", "Version update", "Tech Preview", "Deprecated", "Removed"];
+  const kindClass = k => "k-" + k.toLowerCase().replace(/\s+/g, "-");
+  function renderMore() {
+    const r = releases()[state.release];
+    const items = ((D.more || {})[state.product] || {})[r.version] || [];
+    $("#more").hidden = !items.length;
+    if (!items.length) return;
+    const counts = KINDS.map(k => [k, items.filter(i => i.kind === k).length]).filter(([, n]) => n);
+    if (state.kind && !counts.some(([k]) => k === state.kind)) state.kind = null;
+    $("#moreTitle").innerHTML = `Also in ${esc(r.version)} <span>${items.length} more change${items.length > 1 ? "s" : ""}</span>`;
+    $("#moreFilters").innerHTML = [["", "All", items.length], ...counts.map(([k, n]) => [k, k, n])].map(([k, l, n]) =>
+      `<button class="kchip ${k ? kindClass(k) : ""}" data-kind="${esc(k)}" aria-pressed="${(state.kind || "") === k}">${esc(l)} <b>${n}</b></button>`).join("");
+    $("#moreList").innerHTML = items
+      .filter(i => !state.kind || i.kind === state.kind)
+      .sort((x, y) => KINDS.indexOf(x.kind) - KINDS.indexOf(y.kind))
+      .map(i => `<li><div class="more-badges"><span class="badge kind ${kindClass(i.kind)}">${esc(i.kind)}</span>${i.area ? `<span class="badge">${esc(i.area)}</span>` : ""}</div>
+        <div class="more-body"><h4>${esc(i.title)}</h4><p>${esc(i.text)}</p></div>
+        ${i.source ? `<a class="src-chip" href="${esc(i.source)}" target="_blank" rel="noopener">${esc(srcLabel(i.source))} <span aria-hidden="true">↗</span></a>` : ""}</li>`).join("");
+  }
+
+  function selectProduct(p) {
+    state.product = p;
+    document.querySelectorAll(".product-tab").forEach(t => t.setAttribute("aria-selected", t.dataset.product === p));
+    selectRelease(releases().length - 1);
+  }
+
+  function togglePlay(force) {
+    const on = force ?? !state.timer;
+    clearInterval(state.timer);
+    state.timer = on ? setInterval(() => {
+      if (state.slide === document.querySelectorAll(".slide").length - 1) selectRelease(state.release + 1);
+      else show(state.slide + 1);
+    }, 7000) : null;
+    $("#playBtn").classList.toggle("on", on);
+    $("#playBtn").innerHTML = on ? "&#10074;&#10074;" : "&#9654;";
+  }
+
+  // Events
+  document.querySelectorAll(".product-tab").forEach(t => t.addEventListener("click", () => selectProduct(t.dataset.product)));
+  $("#timeline").addEventListener("click", e => { const b = e.target.closest(".tl-item"); b && selectRelease(+b.dataset.i); });
+  $("#dots").addEventListener("click", e => { const b = e.target.closest(".dot"); b && show(+b.dataset.i); });
+  $("#prevBtn").addEventListener("click", () => show(state.slide - 1));
+  $("#nextBtn").addEventListener("click", () => show(state.slide + 1));
+  $("#playBtn").addEventListener("click", () => togglePlay());
+  $("#moreFilters").addEventListener("click", e => { const b = e.target.closest(".kchip"); if (b) { state.kind = b.dataset.kind || null; renderMore(); } });
+  $("#slides").addEventListener("click", e => {
+    const jump = e.target.closest("[data-jump]");
+    if (jump) return show(+jump.dataset.jump);
+    const tab = e.target.closest("[data-tab]");
+    const box = e.target.closest(".enable");
+    if (tab && box) {
+      box.querySelectorAll("[data-tab]").forEach(b => b.setAttribute("aria-selected", b === tab));
+      box.querySelectorAll("pre").forEach(p => p.hidden = p.dataset.pane !== tab.dataset.tab);
+    }
+    if (e.target.matches("[data-copy]") && box) {
+      const pre = [...box.querySelectorAll("pre")].find(p => !p.hidden);
+      navigator.clipboard.writeText(pre.innerText).then(() => {
+        e.target.textContent = "Copied ✓";
+        setTimeout(() => (e.target.textContent = "Copy"), 1400);
+      });
+    }
+  });
+  document.addEventListener("keydown", e => {
+    if (e.target.closest("input, textarea")) return;
+    const deck = $("#deck").getBoundingClientRect();
+    if (deck.bottom < 0 || deck.top > innerHeight) return;
+    if (e.key === "ArrowRight") show(state.slide + 1);
+    else if (e.key === "ArrowLeft") show(state.slide - 1);
+    else if (e.key === "]") selectRelease(state.release + 1);
+    else if (e.key === "[") selectRelease(state.release - 1);
+    else return;
+    togglePlay(false);
+  });
+  let touchX = null;
+  $("#slides").addEventListener("touchstart", e => (touchX = e.touches[0].clientX), { passive: true });
+  $("#slides").addEventListener("touchend", e => {
+    if (touchX === null) return;
+    const dx = e.changedTouches[0].clientX - touchX;
+    if (Math.abs(dx) > 50) show(state.slide + (dx < 0 ? 1 : -1));
+    touchX = null;
+  });
+
+  // Quiz
+  const quiz = { qs: [], i: 0, score: 0 };
+  const shuffle = a => a.map(v => [Math.random(), v]).sort((x, y) => x[0] - y[0]).map(v => v[1]);
+
+  function startQuiz() {
+    quiz.qs = shuffle(D.quiz).slice(0, 10).map(q => ({ ...q, opts: shuffle([q.answer, ...q.wrong]) }));
+    quiz.i = 0; quiz.score = 0;
+    renderQuestion();
+  }
+
+  function renderQuestion() {
+    const box = $("#quizBox");
+    if (quiz.i >= quiz.qs.length) {
+      const pct = quiz.score / quiz.qs.length;
+      const verdict = pct === 1 ? "Flawless. You could write the release notes." : pct >= .7 ? "Solid. Certified sysadmin energy." : pct >= .4 ? "Not bad. The slideshow above has the rest." : "Time for a scroll through the releases above.";
+      box.innerHTML = `<p class="score-big">${quiz.score}/${quiz.qs.length}</p><p>${verdict}</p><button class="btn" id="again">Play again</button>`;
+      $("#again").onclick = startQuiz;
+      return;
+    }
+    const q = quiz.qs[quiz.i];
+    box.innerHTML = `<div class="quiz-top"><span>Question ${quiz.i + 1} of ${quiz.qs.length}</span><span>Score ${quiz.score}</span></div>
+      <div class="quiz-bar"><span style="width:${quiz.i / quiz.qs.length * 100}%"></span></div>
+      <h3>${esc(q.q)}</h3>
+      <div class="opts">${q.opts.map(o => `<button class="opt">${esc(o)}</button>`).join("")}</div>
+      <div id="after"></div>`;
+    box.querySelectorAll(".opt").forEach(b => b.onclick = () => {
+      const ok = b.textContent === q.answer;
+      if (ok) quiz.score++;
+      box.querySelectorAll(".opt").forEach(o => {
+        o.disabled = true;
+        if (o.textContent === q.answer) o.classList.add("right");
+      });
+      if (!ok) b.classList.add("wrong");
+      $("#after").innerHTML = `${q.explain ? `<p class="explain">${esc(q.explain)}</p>` : ""}${srcLinks([q.source])}<button class="btn" id="nextQ">${quiz.i === quiz.qs.length - 1 ? "See score" : "Next"}</button>`;
+      $("#nextQ").onclick = () => { quiz.i++; renderQuestion(); };
+    });
+  }
+
+  $("#tidbitGrid").innerHTML = D.tidbits.filter(t => (t.product || "").startsWith("ocp") === isOpenShiftPage).map(t =>
+    `<div class="tidbit"><div class="emoji">${t.emoji}</div>    <h4>${esc(t.title)}</h4><p>${esc(t.text)}</p>${t.source ? `<a class="tidbit-src" href="${esc(t.source)}" target="_blank" rel="noopener">${esc(srcLabel(t.source))} ↗</a>` : ""}</div>`).join("");
+
+  stats();
+  // Deep link: #release=<product>/<version>[/<slide>|/more], e.g. #release=rhel10/10.1/3
+  function applyHash(initial) {
+    const link = decodeURIComponent(location.hash).match(/^#release=([\w-]+)(?:\/([\d.]+))?(?:\/(\d+|more))?$/);
+    if (link && PRODUCTS.includes(link[1]) && (initial || link[1] !== state.product)) { state.product = link[1]; selectProduct(state.product); }
+    else if (initial) selectProduct(state.product);
+    if (!link || !link[2]) return;
+    const i = releases().findIndex(r => r.version === link[2]);
+    if (i < 0) return;
+    if (i !== state.release) selectRelease(i);
+    togglePlay(false);
+    if (link[3] && link[3] !== "more") show(+link[3]);
+    setTimeout(() => (link[3] === "more" ? $("#more") || $("#releases") : $("#releases")).scrollIntoView({ behavior: initial ? "auto" : "smooth" }), 50);
+  }
+  applyHash(true);
+  addEventListener("hashchange", () => applyHash(false));
+  if ($("#quizBox")) startQuiz();
+})();

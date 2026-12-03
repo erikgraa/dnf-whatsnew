@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>dnf whatsnew · OpenShift &amp; OpenShift Virtualization</title>
+  <link rel="icon" type="image/svg+xml" href="logos/10-new-bracket.svg">
+  <meta name="description" content="Release-by-release highlights of Red Hat OpenShift and OpenShift Virtualization: what's new, why it matters and how to enable it with oc, virtctl or YAML.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@400;500;700;900&family=Red+Hat+Mono:wght@400;500&family=Red+Hat+Text:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="alternate" type="application/rss+xml" title="dnf whatsnew (RSS)" href="feed.xml">
+  <link rel="alternate" type="application/feed+json" title="dnf whatsnew (JSON Feed)" href="feed.json">
+</head>
+<body data-products="ocp,ocpv">
+  <nav class="topnav">
+    <a class="brand" href="index.html" aria-label="dnf whatsnew"><img src="logos/10-new-bracket.svg" alt="" width="28" height="28"><span class="brand-cmd"><span class="prompt">$</span> dnf <b>whatsnew</b><span class="cursor" aria-hidden="true"></span></span></a>
+    <div class="navlinks">
+      <a href="#releases">Releases</a>
+      <a href="#tidbits">Tidbits</a>
+      <a href="timeline.html">Timeline</a>
+      <a href="api.html">API &amp; feeds</a>
+      <a class="nav-switch" href="index.html">RHEL →</a>
+    </div>
+  </nav>
+  <header class="hero">
+    <div class="hero-glow" aria-hidden="true"></div>
+    <div class="hero-content">
+      <p class="eyebrow">Release-by-release field guide</p>
+      <h1>Red Hat <span class="accent">OpenShift</span></h1>
+      <p class="lede">The Kubernetes platform and the VMs that run on it. What landed in each release, why it matters, and how to switch it on with <code>oc</code>, <code>virtctl</code> or YAML.</p>
+      <div class="stats" id="stats"></div>
+    </div>
+  </header>
+
+  <main>
+    <section id="releases" class="section">
+      <div class="product-switch" role="tablist" aria-label="Product">
+        <button role="tab" class="product-tab" data-product="ocp" aria-selected="true">OpenShift</button>
+        <button role="tab" class="product-tab" data-product="ocpv" aria-selected="false">OpenShift Virtualization</button>
+      </div>
+      <p class="product-blurb" id="productBlurb"></p>
+      <div class="sources" id="blurbSources"></div>
+
+      <div class="timeline" id="timeline" role="tablist" aria-label="Releases"></div>
+
+      <div class="deck" id="deck" tabindex="0" aria-roledescription="carousel" aria-label="Release slideshow">
+        <div class="deck-progress"><span id="deckProgress"></span></div>
+        <div class="slides" id="slides" aria-live="polite"></div>
+        <div class="deck-controls">
+          <button class="ctl" id="prevBtn" aria-label="Previous slide">&#8592;</button>
+          <div class="dots" id="dots"></div>
+          <button class="ctl" id="playBtn" aria-label="Autoplay">&#9654;</button>
+          <button class="ctl" id="nextBtn" aria-label="Next slide">&#8594;</button>
+        </div>
+        <p class="deck-hint">Use <kbd>&larr;</kbd> <kbd>&rarr;</kbd> to move between slides, <kbd>[</kbd> <kbd>]</kbd> to switch release.</p>
+      </div>
+
+      <div class="more" id="more" hidden>
+        <div class="more-head">
+          <h3 id="moreTitle"></h3>
+          <div class="more-filters" id="moreFilters" role="group" aria-label="Filter by type"></div>
+        </div>
+        <ul class="more-list" id="moreList"></ul>
+      </div>
+    </section>
+
+    <section id="tidbits" class="section">
+      <h2>Tidbits</h2>
+      <p class="section-sub">Small things worth knowing.</p>
+      <div class="tidbits" id="tidbitGrid"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p><code>dnf whatsnew</code> isn't a real dnf subcommand (yet). This is an unofficial community summary. Always check the official <a href="https://docs.redhat.com/en/documentation/openshift_container_platform/">OpenShift documentation</a>, release notes and the <a href="https://access.redhat.com/support/policy/updates/openshift">life cycle policy</a>. Red Hat, RHEL and OpenShift are trademarks of Red Hat, Inc.</p>
+    <p class="footer-meta"><code>dnf whatsnew</code> <a href="https://github.com/erikgraa/dnf-whatsnew/blob/main/CHANGELOG.md" title="Changelog"><span data-version></span></a> · <a href="api.html">API &amp; feeds</a> · <a href="feed.xml">RSS</a> · Press <kbd>/</kbd> to search</p>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+  <script src="search.js"></script>
+  <script src="version.js"></script>
+</body>
+</html>
