@@ -169,6 +169,7 @@
   function selectProduct(p) {
     state.product = p;
     document.querySelectorAll(".product-tab").forEach(t => t.setAttribute("aria-selected", t.dataset.product === p));
+    renderTidbits();
     selectRelease(releases().length - 1);
   }
 
@@ -266,12 +267,22 @@
     });
   }
 
-  $("#tidbitGrid").innerHTML = D.tidbits.filter(t => (t.product || "").startsWith("ocp") === isOpenShiftPage).map(t =>
+  function renderTidbits() {
+    const sub = $("#tidbits .section-sub");
+    if (sub) sub.textContent = `Small things worth knowing about ${D.names[state.product]}.`;
+    $("#tidbitGrid").innerHTML = D.tidbits.filter(t => t.product === state.product).map(t =>
     `<div class="tidbit"><div class="emoji">${t.emoji}</div>    <h4>${esc(t.title)}</h4><p>${esc(t.text)}</p>${t.source ? `<a class="tidbit-src" href="${esc(t.source)}" target="_blank" rel="noopener">${esc(srcLabel(t.source))} ↗</a>` : ""}</div>`).join("");
+  }
 
   stats();
   // Deep link: #release=<product>/<version>[/<slide>|/more], e.g. #release=rhel10/10.1/3
   function applyHash(initial) {
+    const tb = location.hash.match(/^#tidbits=([\w-]+)$/);
+    if (tb && PRODUCTS.includes(tb[1])) {
+      if (initial || tb[1] !== state.product) selectProduct(tb[1]);
+      setTimeout(() => $("#tidbits").scrollIntoView({ behavior: initial ? "auto" : "smooth" }), 50);
+      return;
+    }
     const link = decodeURIComponent(location.hash).match(/^#release=([\w-]+)(?:\/([\d.]+))?(?:\/(\d+|more))?$/);
     if (link && PRODUCTS.includes(link[1]) && (initial || link[1] !== state.product)) { state.product = link[1]; selectProduct(state.product); }
     else if (initial) selectProduct(state.product);

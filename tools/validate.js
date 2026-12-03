@@ -49,6 +49,7 @@ for (const p of PRODUCTS) {
   }
 }
 for (const t of D.tidbits || []) if (t.source && !isUrl(t.source)) err(`tidbit "${t.title}"`, "non-https source");
+for (const t of D.tidbits || []) if (!PRODUCTS.includes(t.product)) err(`tidbit "${t.title}"`, `unknown product "${t.product}"`);
 
 if (errors.length) {
   console.error(`✗ ${errors.length} problem(s):\n  ` + errors.join("\n  "));
