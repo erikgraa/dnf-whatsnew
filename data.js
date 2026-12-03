@@ -1605,7 +1605,9 @@ const OCP = {
     { emoji: "📦", title: "Deployments over DeploymentConfigs", text: "OpenShift deprecated DeploymentConfig objects in 4.14. They remain supported, but Red Hat recommends Deployment objects or another alternative for new installations.", source: VO("4.14") },
     { emoji: "🗄️", title: "The registry is optional", text: "Starting with OpenShift 4.14, the built-in Image Registry can be disabled during installation if you do not need it.", source: VO("4.14") },
     { emoji: "✋", title: "An upgrade needs a nod", text: "Every OpenShift 4.13 cluster needs an administrator acknowledgment before updating to 4.14, to help prevent problems with a removed Kubernetes API.", source: VO("4.14") },
-    { emoji: "⏸️", title: "Installing older Operators", text: "OpenShift 4.14 lets you choose an older Operator version in the web console. Use manual update approval or it immediately updates to the latest version in its channel.", source: VO("4.14") }
+    { emoji: "⏸️", title: "Installing older Operators", text: "OpenShift 4.14 lets you choose an older Operator version in the web console. Use manual update approval or it immediately updates to the latest version in its channel.", source: VO("4.14") },
+    { emoji: "🕸️", title: "OpenShift SDN steps aside", text: "OpenShift SDN was deprecated in 4.14 and stopped being an option for new installations in 4.15. OVN-Kubernetes is an alternative.", source: VO("4.15") },
+    { emoji: "💤", title: "A longer cluster nap", text: "OpenShift 4.18 extended the cluster hibernation window from 30 to 90 days while still expecting a successful recovery.", source: VO("4.18") }
   ],
   releases: [
     { version: "4.13", date: "2023-05-17", meta: [["Kubernetes", "1.26"], ["RHCOS", "RHEL 9.2"]],
