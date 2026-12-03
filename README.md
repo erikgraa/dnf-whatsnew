@@ -10,7 +10,7 @@
 - 🛠️ **Enable it**: shell, Ansible or YAML snippet for each headline feature
 - 🏷️ **Badges & sources**: GA / Tech Preview, area, and a source link on everything
 - 📋 **"Also in"**: secondary changes labelled Enhancement, Security, Bug fix, Deprecated…
-- 🗓️ **Timeline**: every release back to Red Hat Linux 1.0, with an end-of-life toggle
+- 🗓️ **Timeline**: every release back to Red Hat Linux 1.0, with an end-of-life toggle and a **Support** view showing where each version is in its life cycle
 - 🔍 **Search**: press <kbd>/</kbd> or <kbd>Ctrl</kbd>/<kbd>⌘</kbd> <kbd>K</kbd>, then <kbd>↑</kbd> <kbd>↓</kbd> <kbd>Enter</kbd>
 - 📡 **Feeds & API**: RSS, JSON Feed and a static JSON API
 - ⌨️ **Keyboard**: <kbd>←</kbd> <kbd>→</kbd> slides, <kbd>[</kbd> <kbd>]</kbd> releases
@@ -45,7 +45,7 @@ npm run og      # optional: re-render og/*.png link previews (needs Chrome or Ed
 
 | Workflow | Does |
 | --- | --- |
-| `watch-upstream` | 🕵️ Daily: checks [endoflife.date](https://endoflife.date) and opens an issue for each RHEL/OpenShift release not on the site. Weekly: checks that source links still resolve |
+| `watch-upstream` | 🕵️ Daily: checks [endoflife.date](https://endoflife.date) and opens an issue for each RHEL/OpenShift release not on the site. Also refreshes the support dates in `lifecycle.js` and opens a PR when they change. Weekly: checks that source links still resolve |
 | `ci` | ✅ Validates data, builds feeds, smoke-tests the container |
 | `pages` | 🌍 Deploys to GitHub Pages on push to `main` |
 | `release` | 📦 Tag `vX.Y.Z` → multi-arch image on GHCR + GitHub release |
@@ -57,7 +57,7 @@ npm run og      # optional: re-render og/*.png link previews (needs Chrome or Ed
 ```
 data.js            all content (releases, features, "Also in", tidbits, history)
 app.js, timeline.js, search.js
-tools/             validate.js · build-feeds.js · check-upstream.js · build-og.js
+tools/             validate.js · build-feeds.js · check-upstream.js · update-lifecycle.js · build-og.js
 Containerfile      UBI 9 nginx, rootless, CORS on /api and feeds
 ```
 

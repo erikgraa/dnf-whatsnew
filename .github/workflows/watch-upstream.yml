@@ -1,4 +1,5 @@
 # Daily: find RHEL/OpenShift releases the site doesn't cover yet and open one issue per release.
+# Daily: refresh support dates (lifecycle.js) and open a PR when they change.
 # Weekly: ask for more tidbits for any product with fewer than 10.
 # Optional: set the COPILOT_ASSIGN_TOKEN secret (a user PAT) to hand new issues to the Copilot coding agent,
 # which drafts the content as a PR. CI validates it; a human reviews facts and sources before merging.
@@ -64,6 +65,47 @@ jobs:
               GH_TOKEN="$COPILOT_TOKEN" gh issue edit "$url" --add-assignee "@copilot" || echo "::warning::Couldn't assign Copilot to $url"
             fi
           done
+  lifecycle:
+    # Daily: refresh lifecycle.js (support dates on the timeline) from endoflife.date and open or update a PR.
+    # Commits go through the API so GitHub signs them. COPILOT_ASSIGN_TOKEN, if set, opens the PR so CI runs on it.
+    if: github.event.schedule == '17 6 * * *' || (github.event_name == 'workflow_dispatch' && !inputs.verify_token)
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Refresh and open a PR
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_TOKEN: ${{ secrets.COPILOT_ASSIGN_TOKEN }}
+        run: |
+          [ "$(node tools/update-lifecycle.js)" = changed ] || { echo "Support dates unchanged"; exit 0; }
+          git --no-pager diff --stat
+          b=bot/lifecycle
+          repo=$GITHUB_REPOSITORY
+          pr=$(gh pr list --head "$b" --state open --json number -q '.[0].number')
+          if [ -n "$pr" ]; then
+            gh api "repos/$repo/contents/lifecycle.js?ref=$b" -H "Accept: application/vnd.github.raw" > /tmp/current
+            cmp -s /tmp/current lifecycle.js && { echo "PR #$pr is already up to date"; exit 0; }
+            sha=$(gh api "repos/$repo/contents/lifecycle.js?ref=$b" -q .sha)
+          else
+            gh api -X DELETE "repos/$repo/git/refs/heads/$b" 2>/dev/null || true
+            gh api "repos/$repo/git/refs" -f ref="refs/heads/$b" -f sha="$(git rev-parse HEAD)" > /dev/null
+            sha=$(git rev-parse HEAD:lifecycle.js)
+          fi
+          gh api -X PUT "repos/$repo/contents/lifecycle.js" -f branch="$b" -f sha="$sha" \
+            -f message="chore: refresh support dates from endoflife.date" -f content="$(base64 -w0 lifecycle.js)" > /dev/null
+          [ -n "$pr" ] && { echo "Updated PR #$pr"; exit 0; }
+          body="Support dates on the timeline changed on [endoflife.date](https://endoflife.date). Check the diff against Red Hat's life cycle pages before merging."
+          for t in "$PR_TOKEN" "$GH_TOKEN"; do
+            [ -n "$t" ] || continue
+            GH_TOKEN="$t" gh pr create --head "$b" --base main --title "chore: refresh support lifecycle dates" --body "$body" && exit 0
+          done
+          echo "::warning::Pushed $b but couldn't open a PR; open it by hand."
   tidbits:
     # Weekly: one issue per product below 10 tidbits, handed to Copilot when COPILOT_ASSIGN_TOKEN is set.
     # Skips a product with an open issue, or one closed in the last 30 days (it may have run out of good facts).

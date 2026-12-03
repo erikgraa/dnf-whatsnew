@@ -41,7 +41,8 @@
     <div class="hero-content">
       <p class="eyebrow">Every release, in order</p>
       <div class="tlp-fams" id="tlpFam" role="tablist" aria-label="Product family"><button class="tlp-fam" role="tab" data-family="rhel" aria-selected="true">RHEL</button><button class="tlp-fam" role="tab" data-family="openshift" aria-selected="false">OpenShift</button></div>
-      <h1><span id="tlpTitle">RHEL</span> <span class="accent">timeline</span></h1>
+      <div class="tlp-fams tlp-views" id="tlpView" role="tablist" aria-label="View"><button class="tlp-fam" role="tab" data-view="releases" aria-selected="true">Releases</button><button class="tlp-fam" role="tab" data-view="support" aria-selected="false">Support</button></div>
+      <h1><span id="tlpTitle">RHEL</span> <span class="accent" id="tlpAccent">timeline</span></h1>
       <p class="lede" id="tlpLede">RHEL 8, 9 and 10 side by side. Releases that shipped on the same day sit together. Click a release to open its slides.</p>
     </div>
   </header>
@@ -51,15 +52,17 @@
       <div class="tlp-filters" id="tlpFilters" role="group" aria-label="Show versions"></div>
       <div class="tlp-lanes" id="tlpLanes" aria-hidden="true"></div>
       <ol class="tlp" id="tlp"></ol>
+      <div class="lc" id="tlpSupport" hidden></div>
     </section>
   </main>
 
   <footer class="footer">
-    <p>Dates from the official <a href="https://access.redhat.com/articles/3078">RHEL release dates</a> page, Wikipedia (Red Hat Linux) and the OpenShift release notes. Unofficial community summary. Red Hat and RHEL are trademarks of Red Hat, Inc.</p>
+    <p>Dates from the official <a href="https://access.redhat.com/articles/3078">RHEL release dates</a> page, Wikipedia (Red Hat Linux) and the OpenShift release notes. Support dates from <a href="https://endoflife.date">endoflife.date</a>. Unofficial community summary. Red Hat and RHEL are trademarks of Red Hat, Inc.</p>
     <p class="footer-meta"><code>dnf whatsnew</code> <a href="https://github.com/erikgraa/dnf-whatsnew/blob/main/CHANGELOG.md" title="Changelog"><span data-version></span></a> · <a href="api.html">API &amp; feeds</a> · <a href="feed.xml">RSS</a> · Press <kbd>/</kbd> to search</p>
   </footer>
 
   <script src="data.js"></script>
+  <script src="lifecycle.js"></script>
   <script src="timeline.js"></script>
   <script src="search.js"></script>
   <script src="version.js"></script>
