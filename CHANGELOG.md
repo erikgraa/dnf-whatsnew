@@ -8,6 +8,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 ### Changed
 
 - 💡 Tidbits follow the selected version: switching between RHEL 10, 9 and 8 (or OpenShift and OpenShift Virtualization) shows tidbits for that product. Search results link straight to the right set. Two new OpenShift Virtualization tidbits.
+- 🔀 Tidbits appear in random order, six at a time, with a button to deal another set.
+- 🤖 A weekly pipeline job asks the Copilot coding agent for more sourced tidbits when a product has fewer than 10, aiming for 10–20. New-release issues also ask for 2–3 tidbits. The validator checks tidbit fields and duplicate titles.
 
 ### Fixed
 

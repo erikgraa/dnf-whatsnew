@@ -8,6 +8,7 @@
     "validate": "node tools/validate.js",
     "build": "node tools/validate.js && node tools/build-feeds.js",
     "check-upstream": "node tools/check-upstream.js",
+    "check-tidbits": "node tools/check-tidbits.js",
     "og": "node tools/build-og.js",
     "serve": "npx --yes http-server -p 8080 -c-1 ."
   },
