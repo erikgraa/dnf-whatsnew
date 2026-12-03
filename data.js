@@ -1599,7 +1599,13 @@ const OCP = {
     { emoji: "🔢", title: "Kubernetes 1.26 to 1.36", text: "In this range, OpenShift moves from Kubernetes 1.26 (4.13) to 1.36 (5.0), about one Kubernetes version per OpenShift release.", source: VO("5.0") },
     { emoji: "🧪", title: "OLM v1 took four releases", text: "OLM v1 started as a Technology Preview in 4.14 and became generally available in 4.18. The older OLM was renamed OLM v0.", source: VO("4.18") },
     { emoji: "🐧", title: "RHCOS now on RHEL 10.2", text: "OpenShift 4.13 moved RHCOS to RHEL 9.2. OpenShift 5.0 uses RHEL 10.2 by default for new installations.", source: VO("5.0") },
-    { emoji: "🧵", title: "Namespaces took three releases", text: "Linux user namespaces were Tech Preview in 4.17 and became generally available, enabled by default, in 4.20.", source: VO("4.20") }
+    { emoji: "🧵", title: "Namespaces took three releases", text: "Linux user namespaces were Tech Preview in 4.17 and became generally available, enabled by default, in 4.20.", source: VO("4.20") },
+    { emoji: "⚖️", title: "A new cgroup default", text: "New OpenShift 4.14 installations use cgroup v2 by default. Clusters installed before 4.14 keep cgroup v1 when upgraded.", source: VO("4.14") },
+    { emoji: "🌐", title: "Log in through a browser", text: "OpenShift 4.14 added oc login --web, so you can authenticate in a browser without pasting an access token into the command line.", source: VO("4.14") },
+    { emoji: "📦", title: "Deployments over DeploymentConfigs", text: "OpenShift deprecated DeploymentConfig objects in 4.14. They remain supported, but Red Hat recommends Deployment objects or another alternative for new installations.", source: VO("4.14") },
+    { emoji: "🗄️", title: "The registry is optional", text: "Starting with OpenShift 4.14, the built-in Image Registry can be disabled during installation if you do not need it.", source: VO("4.14") },
+    { emoji: "✋", title: "An upgrade needs a nod", text: "Every OpenShift 4.13 cluster needs an administrator acknowledgment before updating to 4.14, to help prevent problems with a removed Kubernetes API.", source: VO("4.14") },
+    { emoji: "⏸️", title: "Installing older Operators", text: "OpenShift 4.14 lets you choose an older Operator version in the web console. Use manual update approval or it immediately updates to the latest version in its channel.", source: VO("4.14") }
   ],
   releases: [
     { version: "4.13", date: "2023-05-17", meta: [["Kubernetes", "1.26"], ["RHCOS", "RHEL 9.2"]],
