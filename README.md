@@ -38,6 +38,7 @@ podman run -d -p 8080:8080 -e SITE_URL=http://localhost:8080 ghcr.io/erikgraa/dn
 ```sh
 npm run build   # validate data.js, then generate feeds, API and version.js
 npm run serve   # http://localhost:8080
+npm run og      # optional: re-render og/*.png link previews (needs Chrome or Edge)
 ```
 
 ## 🔄 Staying up to date
@@ -56,7 +57,7 @@ npm run serve   # http://localhost:8080
 ```
 data.js            all content (releases, features, "Also in", tidbits, history)
 app.js, timeline.js, search.js
-tools/             validate.js · build-feeds.js · check-upstream.js
+tools/             validate.js · build-feeds.js · check-upstream.js · build-og.js
 Containerfile      UBI 9 nginx, rootless, CORS on /api and feeds
 ```
 

@@ -1,6 +1,6 @@
 {
   "name": "dnf-whatsnew",
-  "version": "0.6.0",
+  "version": "0.6.1",
   "license": "MIT",
   "private": true,
   "description": "What's new in each RHEL and OpenShift release, why it matters and how to enable it.",
@@ -8,6 +8,7 @@
     "validate": "node tools/validate.js",
     "build": "node tools/validate.js && node tools/build-feeds.js",
     "check-upstream": "node tools/check-upstream.js",
+    "og": "node tools/build-og.js",
     "serve": "npx --yes http-server -p 8080 -c-1 ."
   },
   "engines": { "node": ">=20" }

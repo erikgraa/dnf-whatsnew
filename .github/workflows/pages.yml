@@ -24,10 +24,12 @@ jobs:
       - run: npm run build
         env:
           SITE_URL: https://news.rh.graa.dev
+      - name: Render social preview cards
+        run: npm run og
       - name: Collect site files
         run: |
           mkdir _site
-          cp -r *.html *.js *.css CNAME feed.xml feed.json feeds api logos _site/
+          cp -r *.html *.js *.css CNAME feed.xml feed.json feeds api logos og _site/
           touch _site/.nojekyll
       - uses: actions/upload-pages-artifact@v3
       - id: deployment

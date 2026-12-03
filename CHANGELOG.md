@@ -5,6 +5,17 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [0.6.1] - 2026-12-03
+
+### Added
+
+- 🖼️ Link previews: Open Graph and Twitter card tags on every page, with a 1200×630 preview image per page. `npm run og` renders the images, and the Pages deploy re-renders them so they show the latest versions.
+
+### Fixed
+
+- 📦 `SITE_URL` now also rewrites the page links, including canonical and preview image URLs.
+- 📦 The container no longer exits when `SITE_URL` is set on a read-only filesystem; it logs a warning instead. `compose.yaml` no longer runs read-only, so `SITE_URL` works there.
+
 ## [0.6.0] - 2026-12-03
 
 First public release. 🎉
@@ -21,5 +32,6 @@ First public release. 🎉
 - 📦 Rootless UBI 9 nginx container image (amd64 and arm64) with `X.Y.Z`, `X.Y`, `stable`, `latest` and `edge` tags. `SITE_URL` rewrites feed links at startup.
 - 🔄 CI, GitHub Pages deploy, image release workflow, and a daily upstream watcher that opens an issue for each new RHEL or OpenShift release.
 
-[Unreleased]: https://github.com/erikgraa/dnf-whatsnew/compare/v0.6.0...HEAD
+[Unreleased]: https://github.com/erikgraa/dnf-whatsnew/compare/v0.6.1...HEAD
+[0.6.1]: https://github.com/erikgraa/dnf-whatsnew/compare/v0.6.0...v0.6.1
 [0.6.0]: https://github.com/erikgraa/dnf-whatsnew/releases/tag/v0.6.0
