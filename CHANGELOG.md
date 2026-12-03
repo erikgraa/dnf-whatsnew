@@ -5,6 +5,14 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+### Added
+
+- 🌗 Light mode. The site follows the system colour scheme by default, and a button in the header switches between system, light and dark; the choice is remembered ([#4](https://github.com/erikgraa/dnf-whatsnew/issues/4)).
+
+### Fixed
+
+- 🗓️ Timeline: version labels on major and latest releases no longer overlap their markers.
+
 ## [0.6.1] - 2026-12-03
 
 ### Added

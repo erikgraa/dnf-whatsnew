@@ -18,7 +18,7 @@
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--body); line-height: 1.55; }
-a { color: #ff6b6b; }
+a { color: var(--link, #ff6b6b); }
 kbd { font-family: var(--mono); font-size: .8em; padding: 1px 6px; border: 1px solid var(--line); border-radius: 5px; background: var(--bg-3); }
 
 /* Hero */
@@ -247,7 +247,8 @@ h2 { font-family: var(--display); font-size: 2.2rem; margin: 0; }
 .lane-track .dot.old.major i, .lane-track .dot.old.latest i { opacity: .85; box-shadow: 0 0 0 2px var(--bg-2); }
 .lane-track .dot em { position: absolute; bottom: 14px; left: 0; transform: translateX(-50%); font: 700 .68rem var(--mono); font-style: normal; color: var(--c); white-space: nowrap; pointer-events: none; }
 .lane-track .dot.old em { color: var(--muted); font-weight: 500; }
-.lane-track .dot.latest:not(.old) em { color: #fff; background: var(--c); padding: 0 5px; border-radius: 999px; bottom: 16px; }
+.lane-track .dot.major em { bottom: 19px; }
+.lane-track .dot.latest:not(.old) em { color: #fff; background: var(--c); padding: 0 5px; border-radius: 999px; bottom: 21px; }
 .lane-track .dot:hover { z-index: 3; }
 .lane-track .dot:hover i { transform: scale(1.5); }
 .lane-legend { display: flex; flex-wrap: wrap; gap: 18px; padding: 10px 0 6px 54px; font-size: .78rem; color: var(--muted); }
@@ -347,3 +348,63 @@ body.sp-open { overflow: hidden; }
 
 .footer-meta { margin-top: 10px; font-size: .82rem; color: var(--muted); }
 .footer-meta kbd { margin: 0 2px; }
+
+/* Theme toggle */
+.theme-btn { margin-left: 6px; width: 34px; height: 34px; display: inline-grid; place-items: center; font-size: 1rem; line-height: 1; background: var(--bg-2); border: 1px solid var(--line); border-radius: 999px; cursor: pointer; transition: border-color .2s; }
+.theme-btn:hover { border-color: var(--red); }
+.theme-btn:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+:root { color-scheme: dark; }
+
+/* Light theme (set by theme.js from the OS setting or the visitor's choice) */
+:root[data-theme="light"] {
+  color-scheme: light;
+  --red: #d10000;
+  --red-dark: #a60000;
+  --bg: #f7f7f8;
+  --bg-2: #ffffff;
+  --bg-3: #eeeef1;
+  --line: #d3d3d9;
+  --text: #151517;
+  --muted: #5b5b66;
+  --ga: #1a7f37;
+  --tp: #9a6700;
+  --link: #c00000;
+}
+[data-theme="light"] .hero-glow { background: radial-gradient(circle, rgba(238,0,0,.16), transparent 60%); }
+[data-theme="light"] .topnav { background: rgba(255,255,255,.8); border-bottom-color: rgba(0,0,0,.08); }
+[data-theme="light"] .brand-cmd b,
+[data-theme="light"] .cover-jump:hover,
+[data-theme="light"] .cover-jump:focus-visible,
+[data-theme="light"] .src-chip:hover { color: var(--text); }
+[data-theme="light"] .stat { background: rgba(0,0,0,.025); }
+[data-theme="light"] .deck { background: linear-gradient(160deg, #ffffff, #f4f4f6); }
+[data-theme="light"] .slide .why,
+[data-theme="light"] .cover-theme { color: #2b2b31; }
+[data-theme="light"] .badge,
+[data-theme="light"] .cover-list li,
+[data-theme="light"] .src-chip,
+[data-theme="light"] .explain { color: #3b3b43; }
+[data-theme="light"] .badge.area { color: #a00000; background: rgba(238,0,0,.08); border-color: rgba(209,0,0,.4); }
+[data-theme="light"] .badge.warn { color: #0550ae; border-color: #54aeff; background: rgba(84,174,255,.12); }
+[data-theme="light"] .cover-version { text-shadow: 0 10px 50px rgba(238,0,0,.18); }
+[data-theme="light"] .enable { background: #f6f8fa; }
+[data-theme="light"] .enable pre,
+[data-theme="light"] .api-pre { color: #1f2328; }
+[data-theme="light"] .enable pre .c,
+[data-theme="light"] .api-pre .c { color: #6e7781; }
+[data-theme="light"] .enable pre .k { color: #cf222e; }
+[data-theme="light"] .enable pre .s { color: #0a3069; }
+[data-theme="light"] .product-tab .star { color: #bf8700; }
+[data-theme="light"] .product-tab[aria-selected="true"] .star { color: #fff; }
+[data-theme="light"] .product-tab:not([aria-selected="true"]) .latest { background: rgba(238,0,0,.1); color: #b00000; }
+[data-theme="light"] .k-enhancement { --k: #0969da; }
+[data-theme="light"] .k-security { --k: #cf222e; }
+[data-theme="light"] .k-bug-fix { --k: #1a7f37; }
+[data-theme="light"] .k-version-update { --k: #8250df; }
+[data-theme="light"] .k-tech-preview { --k: #9a6700; }
+[data-theme="light"] .k-deprecated { --k: #bc4c00; }
+[data-theme="light"] .k-removed { --k: #6e7781; }
+[data-theme="light"] .sp { background: rgba(20,20,24,.35); }
+[data-theme="light"] .sp-box { box-shadow: 0 30px 80px rgba(0,0,0,.18), 0 0 0 1px rgba(238,0,0,.12); }
+[data-theme="light"] .sp-tag { color: #c00000; }
+[data-theme="light"] #spList mark { background: rgba(238,0,0,.15); color: var(--text); }
