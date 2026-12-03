@@ -68,6 +68,9 @@
   function releases() { return D[state.product]; }
 
   function renderTimeline() {
+    const code = codename();
+    $("#productCodename").hidden = !code;
+    if (code) $("#productCodename").innerHTML = `<span>Codename</span> ${esc(code)}`;
     $("#productBlurb").textContent = D.blurbs[state.product];
     $("#blurbSources").innerHTML = srcLinks((D.blurbSources || {})[state.product] || []);
     $("#timeline").innerHTML = releases().map((r, i) =>
@@ -99,7 +102,7 @@
     const cover = `<article class="slide" data-s="0">
       <div class="cover">
         <div>
-          <p class="slide-kicker">${esc(productName)}</p>
+          <p class="slide-kicker">${esc(productName)}${codename() ? ` · ${esc(codename())}` : ""}</p>
           <div class="cover-version">${esc(r.version)}</div>
           <p class="cover-theme">${esc(r.theme)}</p>
         </div>
@@ -165,6 +168,11 @@
       .map(i => `<li><div class="more-badges"><span class="badge kind ${kindClass(i.kind)}">${esc(i.kind)}</span>${i.area ? `<span class="badge">${esc(i.area)}</span>` : ""}</div>
         <div class="more-body"><h4>${esc(i.title)}</h4><p>${esc(i.text)}</p></div>
         ${i.source ? `<a class="more-src" href="${esc(i.source)}" target="_blank" rel="noopener" title="Source: ${esc(srcLabel(i.source))}" aria-label="Source: ${esc(srcLabel(i.source))}">${LINK_ICON}</a>` : ""}</li>`).join("");
+  }
+
+  function codename() {
+    const major = { rhel10: "10", rhel: "9", rhel8: "8" }[state.product];
+    return major ? D.legacy?.codenames[major] : null;
   }
 
   function selectProduct(p) {

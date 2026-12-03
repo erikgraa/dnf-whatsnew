@@ -1225,7 +1225,7 @@ const LEGACY = {
     "source": "https://access.redhat.com/articles/3078"
   }
 ],
-  codenames: {"2": "Pensacola", "3": "Taroon", "4": "Nahant", "5": "Tikanga", "6": "Santiago", "7": "Maipo"},
+  codenames: {"2": "Pensacola", "3": "Taroon", "4": "Nahant", "5": "Tikanga", "6": "Santiago", "7": "Maipo", "8": "Ootpa", "9": "Plow", "10": "Coughlan"},
   codenameSource: "https://en.wikipedia.org/wiki/Red_Hat_Enterprise_Linux"
 };
 
