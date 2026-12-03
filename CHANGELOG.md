@@ -5,9 +5,15 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [0.7.0] - 2026-12-03
+
 ### Added
 
 - 🌗 Light mode. The site follows the system colour scheme by default, and a button in the header switches between system, light and dark; the choice is remembered ([#4](https://github.com/erikgraa/dnf-whatsnew/issues/4)).
+
+### Changed
+
+- 🖼️ The home page link preview now covers RHEL and OpenShift, not just RHEL. Preview cards no longer show version numbers, so shared links don't go stale in chat apps that cache previews.
 
 ### Fixed
 
@@ -40,6 +46,7 @@ First public release. 🎉
 - 📦 Rootless UBI 9 nginx container image (amd64 and arm64) with `X.Y.Z`, `X.Y`, `stable`, `latest` and `edge` tags. `SITE_URL` rewrites feed links at startup.
 - 🔄 CI, GitHub Pages deploy, image release workflow, and a daily upstream watcher that opens an issue for each new RHEL or OpenShift release.
 
-[Unreleased]: https://github.com/erikgraa/dnf-whatsnew/compare/v0.6.1...HEAD
+[Unreleased]: https://github.com/erikgraa/dnf-whatsnew/compare/v0.7.0...HEAD
+[0.7.0]: https://github.com/erikgraa/dnf-whatsnew/compare/v0.6.1...v0.7.0
 [0.6.1]: https://github.com/erikgraa/dnf-whatsnew/compare/v0.6.0...v0.6.1
 [0.6.0]: https://github.com/erikgraa/dnf-whatsnew/releases/tag/v0.6.0

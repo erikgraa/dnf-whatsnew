@@ -24,6 +24,7 @@
   .cur { display: inline-block; width: 16px; height: 34px; background: #ee0000; vertical-align: -5px; margin-left: 4px; }
   .kicker { margin-top: auto; font: 500 22px "Red Hat Mono", monospace; letter-spacing: .18em; text-transform: uppercase; color: #ee0000; }
   h1 { font-weight: 900; font-size: 96px; line-height: 1; letter-spacing: -.02em; margin-top: 14px; }
+  h1 .amp { color: #8a8a90; font-weight: 500; }
   h1 em { font-style: normal; color: #ee0000; white-space: nowrap; }
   .sub { margin-top: 22px; font-size: 30px; font-weight: 500; color: #c8c8cc; max-width: 900px; }
   .chips { display: flex; gap: 12px; margin-top: 36px; }
@@ -47,21 +48,21 @@
   const cards = {
     rhel: {
       kicker: "Release-by-release field guide",
-      title: "Red Hat Enterprise <em>Linux</em>",
-      sub: "What's new in every release, why it matters, and how to switch it on with shell or Ansible.",
-      chips: [["RHEL " + last("rhel10"), 1], ["RHEL " + last("rhel")], ["RHEL " + last("rhel8")], [count(["rhel10", "rhel", "rhel8"]) + " releases"]]
+      title: "RHEL <span class=\"amp\">&amp;</span> <em>OpenShift</em>",
+      sub: "What's new in every RHEL, OpenShift and OpenShift Virtualization release, why it matters, and how to switch it on.",
+      chips: [["Slideshows", 1], ["Shell & Ansible"], ["Timeline"], ["Quiz"], ["RSS & API"]]
     },
     openshift: {
       kicker: "Release-by-release field guide",
       title: "Red Hat <em>OpenShift</em>",
       sub: "OpenShift and OpenShift Virtualization: what landed, why it matters, and the oc, virtctl or YAML to use it.",
-      chips: [["OpenShift " + last("ocp"), 1], ["Virtualization " + last("ocpv")], [D.ocp[0].version + " → " + last("ocp")]]
+      chips: [["OpenShift", 1], ["OpenShift Virtualization"], ["oc · virtctl · YAML"]]
     },
     timeline: {
       kicker: "Every release, one timeline",
-      title: "Red Hat Linux to <em>RHEL " + last("rhel10").split(".")[0] + "</em>",
+      title: "Red Hat Linux to <em>RHEL</em>",
       sub: "Every RHEL and OpenShift release side by side, back to " + first.date.slice(0, 4) + ".",
-      chips: [["RHEL " + last("rhel10"), 1], ["OpenShift " + last("ocp")], ["Red Hat Linux " + first.version]]
+      chips: [["RHEL", 1], ["OpenShift"], ["Red Hat Linux"]]
     },
     api: {
       kicker: "Feeds & API",

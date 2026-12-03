@@ -1,6 +1,6 @@
 {
   "name": "dnf-whatsnew",
-  "version": "0.6.1",
+  "version": "0.7.0",
   "license": "MIT",
   "private": true,
   "description": "What's new in each RHEL and OpenShift release, why it matters and how to enable it.",
