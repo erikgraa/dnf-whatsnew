@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><title>Minor Dial</title>
+<rect width="128" height="128" rx="28" fill="#0b0b0c"/>
+<g stroke-width="7" stroke-linecap="round">
+<g stroke="#ee0000">
+<path d="M64 20v12"/><path d="M89.9 28.4l-7 9.7"/><path d="M105.8 50.4l-11.4 3.7"/><path d="M105.8 77.6l-11.4-3.7"/><path d="M89.9 99.6l-7-9.7"/>
+</g>
+<g stroke="#3a3a40">
+<path d="M64 108V96"/><path d="M38.1 99.6l7-9.7"/><path d="M22.2 77.6l11.4-3.7"/><path d="M22.2 50.4l11.4 3.7"/><path d="M38.1 28.4l7 9.7"/>
+</g></g>
+<path d="m56 54-8 10 8 10M72 54l8 10-8 10" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

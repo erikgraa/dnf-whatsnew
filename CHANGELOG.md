@@ -1,0 +1,25 @@
+# Changelog
+
+All notable changes to **dnf whatsnew** are documented here.
+The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
+
+## [Unreleased]
+
+## [0.6.0] - 2026-12-03
+
+First public release. 🎉
+
+### Added
+
+- 🎞️ Release slideshows for RHEL 10, 9 and 8, OpenShift 4.13 → 5.0 and OpenShift Virtualization. Each headline feature explains why it matters and shows how to enable it with shell, Ansible or YAML.
+- 🏷️ Badges (GA, Tech Preview, area) and a source link on every feature.
+- 📋 "Also in" lists of secondary changes, labelled Enhancement, Security, Bug fix, Version update, Tech Preview, Deprecated or Removed.
+- 🧠 Tidbits and a quiz.
+- 🗓️ Timeline page covering every release back to Red Hat Linux 0.9, with lane chart highlights and a toggle for end-of-life releases.
+- 🔍 Search palette: <kbd>/</kbd> or <kbd>Ctrl</kbd>/<kbd>⌘</kbd> <kbd>K</kbd>, with deep links to releases and slides.
+- 📡 RSS 2.0, JSON Feed 1.1, per-product feeds and a static JSON API (`/api/v1/`), plus an API docs page.
+- 📦 Rootless UBI 9 nginx container image (amd64 and arm64) with `X.Y.Z`, `X.Y`, `stable`, `latest` and `edge` tags. `SITE_URL` rewrites feed links at startup.
+- 🔄 CI, GitHub Pages deploy, image release workflow, and a daily upstream watcher that opens an issue for each new RHEL or OpenShift release.
+
+[Unreleased]: https://github.com/erikgraa/dnf-whatsnew/compare/v0.6.0...HEAD
+[0.6.0]: https://github.com/erikgraa/dnf-whatsnew/releases/tag/v0.6.0

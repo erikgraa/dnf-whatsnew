@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>dnf whatsnew · RHEL timeline</title>
+  <link rel="icon" type="image/svg+xml" href="logos/10-new-bracket.svg">
+  <meta name="description" content="Every RHEL and OpenShift release on one timeline.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@400;500;700;900&family=Red+Hat+Mono:wght@400;500&family=Red+Hat+Text:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="alternate" type="application/rss+xml" title="dnf whatsnew (RSS)" href="feed.xml">
+  <link rel="alternate" type="application/feed+json" title="dnf whatsnew (JSON Feed)" href="feed.json">
+</head>
+<body>
+  <nav class="topnav">
+    <a class="brand" href="index.html" aria-label="dnf whatsnew"><img src="logos/10-new-bracket.svg" alt="" width="28" height="28"><span class="brand-cmd"><span class="prompt">$</span> dnf <b>whatsnew</b><span class="cursor" aria-hidden="true"></span></span></a>
+    <div class="navlinks">
+        <a href="index.html#releases">Releases</a>
+        <a href="timeline.html" aria-current="page">Timeline</a>
+        <a href="api.html">API &amp; feeds</a>
+        <a class="nav-switch" href="openshift.html">OpenShift →</a>
+      </div>
+  </nav>
+  <header class="hero hero-slim">
+    <div class="hero-glow" aria-hidden="true"></div>
+    <div class="hero-content">
+      <p class="eyebrow">Every release, in order</p>
+      <div class="tlp-fams" id="tlpFam" role="tablist" aria-label="Product family"><button class="tlp-fam" role="tab" data-family="rhel" aria-selected="true">RHEL</button><button class="tlp-fam" role="tab" data-family="openshift" aria-selected="false">OpenShift</button></div>
+      <h1><span id="tlpTitle">RHEL</span> <span class="accent">timeline</span></h1>
+      <p class="lede" id="tlpLede">RHEL 8, 9 and 10 side by side. Releases that shipped on the same day sit together. Click a release to open its slides.</p>
+    </div>
+  </header>
+
+  <main>
+    <section class="section">
+      <div class="tlp-filters" id="tlpFilters" role="group" aria-label="Show versions"></div>
+      <div class="tlp-lanes" id="tlpLanes" aria-hidden="true"></div>
+      <ol class="tlp" id="tlp"></ol>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Dates from the official <a href="https://access.redhat.com/articles/3078">RHEL release dates</a> page, Wikipedia (Red Hat Linux) and the OpenShift release notes. Unofficial community summary. Red Hat and RHEL are trademarks of Red Hat, Inc.</p>
+    <p class="footer-meta"><code>dnf whatsnew</code> <a href="https://github.com/erikgraa/dnf-whatsnew/blob/main/CHANGELOG.md" title="Changelog"><span data-version></span></a> · <a href="api.html">API &amp; feeds</a> · <a href="feed.xml">RSS</a> · Press <kbd>/</kbd> to search</p>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="timeline.js"></script>
+  <script src="search.js"></script>
+  <script src="version.js"></script>
+</body>
+</html>

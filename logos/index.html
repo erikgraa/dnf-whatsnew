@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Logo concepts</title>
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700;900&family=Red+Hat+Text&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0b0b0c;color:#f2f2f2;font-family:"Red Hat Text",sans-serif;padding:48px 6vw}
+h1{font-family:"Red Hat Display";font-weight:900;margin:0 0 6px}
+p.sub{color:#a3a3a8;margin:0 0 36px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:20px}
+.card{background:#151517;border:1px solid #2c2c30;border-radius:18px;padding:24px}
+.card h2{font-family:"Red Hat Display";margin:16px 0 4px;font-size:1.2rem}
+.card p{color:#a3a3a8;margin:0;font-size:.92rem}
+.sizes{display:flex;align-items:flex-end;gap:16px}
+.sizes img:nth-child(1){width:128px}.sizes img:nth-child(2){width:64px}.sizes img:nth-child(3){width:32px}.sizes img:nth-child(4){width:16px}
+.lockup{display:flex;align-items:center;gap:12px;margin-top:18px;padding:12px 14px;border-radius:12px;background:#fff;color:#151517;font:700 1.05rem "Red Hat Display"}
+.lockup img{width:36px}
+.lockup span{color:#ee0000}
+</style></head><body>
+<h1>Logo concepts</h1>
+<p class="sub">Original marks for the RHEL 9, RHEL 10 &amp; OpenShift Virtualization site, now called “dnf whatsnew”. 1–5 are the first round; 6–10 are designed to span major versions. Each is shown at 128, 64, 32 and 16 px and as a light-background lockup.</p>
+<div class="grid" id="g"></div>
+<script>
+const L=[
+["1-prompt-nine.svg","Prompt Nine","A shell prompt chevron next to a 9 drawn like a terminal glyph, with a red cursor underneath. Reads as “RHEL 9 at the command line”. Easiest to read at small sizes."],
+["2-kernel-rings.svg","Kernel Rings","The kernel at the center, with a dashed userspace ring and a red outer arc showing how far through the life cycle you are. A subtle nod to ten years of support."],
+["3-release-train.svg","Release Train","Steadily rising bars for the minor releases every six months, ending in the current release. Fits the timeline and slideshow, and is the boldest at favicon size."],
+["4-vm-pod.svg","VM in a Pod","A hexagon (Kubernetes) wrapping a monitor with a prompt: a virtual machine running inside a pod. The best fit for the OpenShift Virtualization half."],
+["5-knowledge-shell.svg","Open Book Shell","A red open book with a terminal prompt on its pages, for “Linux knowledge”. Also suits the quiz and tidbits sections."],
+["6-leap-arc.svg","Leap Arc","An upgrade jump from one major release to the next, with a ✓ where it lands. A nod to Leapp in-place upgrades (8→9→10). Works for any version."],
+["7-binary-ten.svg","Binary Ten","“10” drawn as the 1 and 0 of a power switch: RHEL 10 is switched on. The strongest RHEL 10-specific mark."],
+["8-minor-dial.svg","Minor Dial","Ten ticks, one per minor release (x.0–x.9), with the shipped ones lit in red around a code bracket. It fills up the same way for every major version."],
+["9-stacked-majors.svg","Stacked Majors","Layered slabs for RHEL 8, 9 and 10 sitting on a common foundation. Reads as both “stack” and “layers of releases”."],
+["10-new-bracket.svg","New Bracket","A red sparkle (“new”) inside code brackets. Version-agnostic, simple and very legible as a favicon."]];
+g.innerHTML=L.map(([f,n,d])=>`<div class="card"><div class="sizes">${[1,2,3,4].map(()=>`<img src="${f}" alt="">`).join("")}</div>
+<h2>${n}</h2><p>${d}</p><div class="lockup"><img src="${f}" alt="">dnf whatsnew · RHEL <span>10 · 9</span></div></div>`).join("");
+</script></body></html>

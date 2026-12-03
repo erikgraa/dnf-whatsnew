@@ -1,0 +1,68 @@
+# Daily: find RHEL/OpenShift releases the site doesn't cover yet and open one issue per release.
+# Optional: set the COPILOT_ASSIGN_TOKEN secret (a user PAT) to hand new issues to the Copilot coding agent,
+# which drafts the content as a PR. CI validates it; a human reviews facts and sources before merging.
+name: Watch upstream releases
+on:
+  schedule:
+    - cron: "17 6 * * *"   # daily release check
+    - cron: "0 5 * * 1"    # weekly link check
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+jobs:
+  check:
+    if: github.event.schedule != '0 5 * * 1'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - id: check
+        run: node tools/check-upstream.js --github-output
+      - name: Open issues
+        if: steps.check.outputs.missing != '[]'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          COPILOT_TOKEN: ${{ secrets.COPILOT_ASSIGN_TOKEN }}
+          MISSING: ${{ steps.check.outputs.missing }}
+        run: |
+          gh label create new-release --color EE0000 --description "Upstream release not covered yet" 2>/dev/null || true
+          echo "$MISSING" | jq -c '.[]' | while read -r r; do
+            key=$(jq -r .key <<<"$r"); name=$(jq -r .name <<<"$r"); ver=$(jq -r .version <<<"$r")
+            date=$(jq -r .date <<<"$r"); src=$(jq -r .source <<<"$r")
+            title="Add $name $ver"
+            if gh issue list --state all --search "in:title \"$title\"" --json title -q '.[].title' | grep -qx "$title"; then
+              echo "exists: $title"; continue
+            fi
+            body=$(cat <<EOF
+          **$name $ver** was released on $date ([source]($src)) and isn't on the site yet.
+
+          Add it to \`data.js\` (key \`$key\`), following the existing releases:
+
+          - [ ] Release entry: version, date, theme, meta
+          - [ ] 4–6 headline features: \`title\`, \`area\`, \`why\`, \`status\` and a shell, Ansible or YAML snippet where it makes sense
+          - [ ] 4–10 "Also in" items (\`D.more.$key["$ver"]\`) with a kind from: Enhancement, Security, Bug fix, Version update, Tech Preview, Deprecated, Removed
+          - [ ] Every item links its source (official release notes preferred)
+          - [ ] \`npm run build\` passes; bump the version in \`package.json\`
+
+          Keep it factual and concise; leave out minutiae. If a fact can't be verified from an official source, leave it out.
+          EOF
+            )
+            url=$(gh issue create --title "$title" --label new-release --body "$body")
+            echo "created: $url"
+            if [ -n "$COPILOT_TOKEN" ]; then
+              GH_TOKEN="$COPILOT_TOKEN" gh issue edit "$url" --add-assignee "@copilot" || echo "::warning::Couldn't assign Copilot to $url"
+            fi
+          done
+  links:
+    # Weekly check that source links still resolve (Red Hat docs often answer bots with 403, so that counts as OK)
+    if: github.event_name == 'workflow_dispatch' || github.event.schedule == '0 5 * * 1'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: lycheeverse/lychee-action@v2
+        with:
+          args: --no-progress --accept 200,206,403,429 --max-concurrency 4 data.js
+          fail: false
