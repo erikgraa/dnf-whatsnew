@@ -10,9 +10,4 @@ services:
     environment:
       # Public URL used in feed and API links
       SITE_URL: ${SITE_URL:-http://localhost:8080}
-    read_only: true
-    tmpfs:
-      - /tmp
-      - /var/cache/nginx
-      - /var/log/nginx
     restart: unless-stopped

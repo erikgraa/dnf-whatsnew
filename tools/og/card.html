@@ -1,0 +1,78 @@
+<!doctype html>
+<!-- Social preview card template, rendered to og/<page>.png (1200x630) by tools/build-og.js -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700;900&family=Red+Hat+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; box-sizing: border-box; }
+  html, body { width: 1200px; height: 630px; overflow: hidden; }
+  body {
+    background: radial-gradient(ellipse 70% 90% at 88% 30%, #5a0000 0%, #240000 38%, #0b0b0c 72%), #0b0b0c;
+    color: #f2f2f2; font-family: "Red Hat Display", system-ui, sans-serif;
+    padding: 64px 80px; display: flex; flex-direction: column; position: relative;
+  }
+  body::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background-image: linear-gradient(#ffffff08 1px, transparent 1px), linear-gradient(90deg, #ffffff08 1px, transparent 1px);
+    background-size: 48px 48px; -webkit-mask-image: linear-gradient(90deg, transparent 30%, #000);
+  }
+  .brand { display: flex; align-items: center; gap: 18px; font: 500 34px "Red Hat Mono", monospace; }
+  .brand img { width: 64px; height: 64px; }
+  .brand .p { color: #ee0000; }
+  .brand b { font-weight: 500; }
+  .cur { display: inline-block; width: 16px; height: 34px; background: #ee0000; vertical-align: -5px; margin-left: 4px; }
+  .kicker { margin-top: auto; font: 500 22px "Red Hat Mono", monospace; letter-spacing: .18em; text-transform: uppercase; color: #ee0000; }
+  h1 { font-weight: 900; font-size: 96px; line-height: 1; letter-spacing: -.02em; margin-top: 14px; }
+  h1 em { font-style: normal; color: #ee0000; white-space: nowrap; }
+  .sub { margin-top: 22px; font-size: 30px; font-weight: 500; color: #c8c8cc; max-width: 900px; }
+  .chips { display: flex; gap: 12px; margin-top: 36px; }
+  .chip { font: 500 22px "Red Hat Mono", monospace; padding: 10px 18px; border: 1px solid #3a3a40; border-radius: 999px; background: #151517cc; }
+  .chip.hot { border-color: #ee0000; color: #fff; background: #ee000033; }
+  .url { position: absolute; right: 80px; top: 82px; font: 500 22px "Red Hat Mono", monospace; color: #a3a3a8; }
+</style>
+</head>
+<body>
+  <div class="brand"><img src="../../logos/10-new-bracket.svg" alt=""><span><span class="p">$</span> dnf <b>whatsnew</b><span class="cur"></span></span></div>
+  <div class="url">news.rh.graa.dev</div>
+  <div class="kicker" id="kicker"></div>
+  <h1 id="title"></h1>
+  <p class="sub" id="sub"></p>
+  <div class="chips" id="chips"></div>
+<script src="../../data.js"></script>
+<script>
+  const D = window.DATA, last = k => D[k][D[k].length - 1].version;
+  const count = ks => ks.reduce((a, k) => a + D[k].length, 0);
+  const first = D.legacy.rhl[0];
+  const cards = {
+    rhel: {
+      kicker: "Release-by-release field guide",
+      title: "Red Hat Enterprise <em>Linux</em>",
+      sub: "What's new in every release, why it matters, and how to switch it on with shell or Ansible.",
+      chips: [["RHEL " + last("rhel10"), 1], ["RHEL " + last("rhel")], ["RHEL " + last("rhel8")], [count(["rhel10", "rhel", "rhel8"]) + " releases"]]
+    },
+    openshift: {
+      kicker: "Release-by-release field guide",
+      title: "Red Hat <em>OpenShift</em>",
+      sub: "OpenShift and OpenShift Virtualization: what landed, why it matters, and the oc, virtctl or YAML to use it.",
+      chips: [["OpenShift " + last("ocp"), 1], ["Virtualization " + last("ocpv")], [D.ocp[0].version + " → " + last("ocp")]]
+    },
+    timeline: {
+      kicker: "Every release, one timeline",
+      title: "Red Hat Linux to <em>RHEL " + last("rhel10").split(".")[0] + "</em>",
+      sub: "Every RHEL and OpenShift release side by side, back to " + first.date.slice(0, 4) + ".",
+      chips: [["RHEL " + last("rhel10"), 1], ["OpenShift " + last("ocp")], ["Red Hat Linux " + first.version]]
+    },
+    api: {
+      kicker: "Feeds & API",
+      title: "Release news, <em>as data</em>",
+      sub: "RSS, JSON Feed and a static JSON API for every RHEL and OpenShift release.",
+      chips: [["/feed.xml", 1], ["/feed.json"], ["/api/v1/latest.json"]]
+    }
+  };
+  const c = cards[new URLSearchParams(location.search).get("p")] || cards.rhel;
+  kicker.textContent = c.kicker; title.innerHTML = c.title; sub.textContent = c.sub;
+  chips.innerHTML = c.chips.map(([t, hot]) => `<span class="chip${hot ? " hot" : ""}">${t}</span>`).join("");
+</script>
+</body>
+</html>
