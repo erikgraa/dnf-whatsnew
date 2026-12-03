@@ -8,6 +8,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 ### Changed
 
 - 🎛️ New logo: the Minor Dial, with one tick per minor release, lit as they ship. Used for the favicon, header, feeds and link previews.
+- 🏷️ Badges and filter chips are 15% smaller.
+
+### Fixed
+
+- 🧭 The header no longer wraps onto two lines on medium-width windows; on phones the links scroll sideways.
 
 ## [0.7.0] - 2026-12-03
 
