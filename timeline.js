@@ -38,6 +38,7 @@
       list.forEach((r, i) => rows.push({
         lane, version: r.version, date: r.date, theme: r.theme, current: true, prefix: fam === "openshift" ? label + " " : "",
         latest: i === list.length - 1 && (fam === "openshift" || p === 0), latestOf: i === list.length - 1 ? label : null,
+        codename: fam === "rhel" && L ? L.codenames[lane] : null,
         features: r.features.map(f => f.title), href: `${page}#release=${key}/${r.version}`,
       }));
     });
@@ -106,13 +107,13 @@
     const c = COLORS[r.lane];
     if (!r.current) {
       const name = r.lane === "rhl" ? `RHL ${r.version}` : r.version;
-      const sub = [r.label && r.lane !== "rhl" ? r.label : "", r.codename ? `“${r.codename}”` : "", r.kernel ? `kernel ${r.kernel}` : "", r.approx ? "approximate date" : ""].filter(Boolean).join(" · ");
-      return `<div class="tlp-card legacy" style="--c:${c}"><div class="tlp-ver">${esc(name)}</div><div class="tlp-body">${sub ? `<p class="tlp-sub">${esc(sub)}</p>` : ""}</div>${r.source ? `<a class="tlp-src" href="${esc(r.source)}" target="_blank" rel="noopener">source ↗</a>` : ""}</div>`;
+      const sub = [r.label && r.lane !== "rhl" ? r.label : "", r.kernel ? `kernel ${r.kernel}` : "", r.approx ? "approximate date" : ""].filter(Boolean).join(" · ");
+      return `<div class="tlp-card legacy" style="--c:${c}"><div class="tlp-ver">${esc(name)}${r.codename ? `<span class="codename">${esc(r.codename)}</span>` : ""}</div><div class="tlp-body">${sub ? `<p class="tlp-sub">${esc(sub)}</p>` : ""}</div>${r.source ? `<a class="tlp-src" href="${esc(r.source)}" target="_blank" rel="noopener">source ↗</a>` : ""}</div>`;
     }
     const feats = r.features.slice(0, 3).map(f => `<li>${esc(f)}</li>`).join("") + (r.features.length > 3 ? `<li class="more-n">+${r.features.length - 3} more</li>` : "");
     const tag = r.latest ? `<span class="tl-latest">Latest</span>` : r.latestOf ? `<span class="tlp-final">Latest ${esc(r.latestOf)}</span>` : "";
     return `<a class="tlp-card" style="--c:${c}" href="${esc(r.href)}">
-      <div class="tlp-ver">${r.prefix ? `<small>${esc(r.prefix)}</small>` : ""}${esc(r.version)}${tag}</div>
+      <div class="tlp-ver">${r.prefix ? `<small>${esc(r.prefix)}</small>` : ""}${esc(r.version)}${r.codename ? `<span class="codename">${esc(r.codename)}</span>` : ""}${tag}</div>
       <div class="tlp-body"><p class="tlp-theme">${esc(r.theme)}</p><ul>${feats}</ul></div>
       <span class="tlp-go">Slides →</span></a>`;
   }
