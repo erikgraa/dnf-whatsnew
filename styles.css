@@ -456,7 +456,7 @@ body.sp-open { overflow: hidden; }
 [data-theme="light"] .cover-theme { color: #2b2b31; }
 [data-theme="light"] .badge,
 [data-theme="light"] .cover-list li,
-[data-theme="light"] .src-chip,
+[data-theme="light"] .src-chip { color: #3b3b43; }
 [data-theme="light"] .badge.area { color: #a00000; background: rgba(238,0,0,.08); border-color: rgba(209,0,0,.4); }
 [data-theme="light"] .badge.warn { color: #0550ae; border-color: #54aeff; background: rgba(84,174,255,.12); }
 [data-theme="light"] .cover-version { text-shadow: 0 10px 50px rgba(238,0,0,.18); }
