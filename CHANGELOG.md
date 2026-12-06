@@ -5,6 +5,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+### Changed
+
+- 🏷️ Every feature has a GA or Tech Preview status, checked against its release notes: all 45 OpenShift Virtualization features (43 GA; the OCI, GCP and IBM Z previews in 4.18 are Tech Preview) and RHEL 10's command-line assistant (GA). The validator now requires a status.
+- 🪦 OpenShift Virtualization 5.0's “RHEL 7 and RHEL 8 machine types deprecated” moved from a feature slide to a Deprecated “Also in” item, so it shows on the deprecations page and in the upgrade planner.
+
 ### Removed
 
 - 🧠 The quiz. No page showed it any more; its questions, code and styles are gone, and the link-preview card lists the upgrade planner instead.
