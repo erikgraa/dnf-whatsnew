@@ -4,6 +4,7 @@
 //   dataUpdated – when the content (data.js) last changed
 //   built       – when this copy was built
 // Green "Up to date" when the pipeline checked within the last week; amber when it's been longer.
+// When it was checked, and when the content changed, is in the hover text.
 // A copy the pipeline never checked (a local build, the container) shows its build date instead.
 (() => {
   const S = window.SITE_STATUS || {};
@@ -25,7 +26,7 @@
       const ok = age < WEEK;
       el.className = `site-status ${ok ? "ok" : "stale"}`;
       el.href = RUNS;
-      el.innerHTML = `<span class="dot" aria-hidden="true"></span>${ok ? "Up to date" : "Not checked lately"} <small>· checked ${ago(age)}</small>`;
+      el.innerHTML = `<span class="dot" aria-hidden="true"></span>${ok ? "Up to date" : "Not checked lately"}`;
       el.title = `The release-watch pipeline last checked Red Hat for new releases ${ago(age)} (${fmt(S.checked)}).${content}`;
     } else if (valid(S.built)) {
       el.className = "site-status";
