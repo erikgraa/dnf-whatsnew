@@ -29,7 +29,7 @@ podman run -d -p 8080:8080 -e SITE_URL=http://localhost:8080 ghcr.io/erikgraa/dn
 | --- | --- |
 | `stable` | 🟢 Latest full release |
 | `latest` | 🟡 Newest release, including release candidates |
-| `0.6.0`, `0.6` | 📌 A pinned version |
+| `0.8.0`, `0.8` | 📌 A pinned version |
 | `edge` | 🧪 Every push to `main` |
 
 `SITE_URL` sets the public URL used in feed and API links.
