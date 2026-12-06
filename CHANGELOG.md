@@ -7,6 +7,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ### Added
 
+- 🪦 **Deprecations page** (`deprecations.html`): every deprecated or removed item for RHEL, OpenShift and OpenShift Virtualization, newest first, with search, area filters and an “I'm on version…” filter that hides what's already gone. A deprecation and its later removal show as one row.
+- 📚 34 sourced removals backfilled from Red Hat's *Considerations in adopting RHEL 9* and *RHEL 10* guides (16 for 9.0, 18 for 10.0), so the upgrade planner's Removed list covers the major-version jumps. Items can carry a `replacement` (shown as “Use instead”) and an `id` that links a deprecation to its removal; the validator checks both.
+- 📝 New-release issues ask for every notable item from the release notes' deprecated and removed chapters.
 - 🧪 CI checks every Shell, Ansible and YAML snippet: `bash -n`, ShellCheck, yamllint and `ansible-playbook --syntax-check`, with failures named after the release and slide. `npm run check-snippets` runs the shell part locally.
 
 ### Fixed

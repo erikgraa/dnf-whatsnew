@@ -10,6 +10,9 @@ const KV = "https://kubevirt.io/";
 const VIRTCTL = "https://kubevirt.io/user-guide/user_workloads/virtctl_client_tool/";
 const VN413 = VN("4.13").replace("release_notes/", "");
 const RH103 = "https://www.redhat.com/en/blog/introducing-red-hat-enterprise-linux-103-and-99";
+// What each major release removed compared to the one before (used for the upgrade planner and deprecations page).
+const CONS10 = "https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/10/html/considerations_in_adopting_rhel_10/index";
+const CONS9 = "https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/9/html/considerations_in_adopting_rhel_9/index";
 
 const RN8 = v => `https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/8/html/${v}_release_notes/overview`;
 const RHEL8 = {
@@ -1262,7 +1265,23 @@ const MORE_RHEL9 = {
     { kind: "Enhancement", area: "Kernel", title: "cgroup v2 is the default", text: "Resource control now uses the single-hierarchy cgroup v2 model with deep systemd integration out of the box.", source: RN("9.0") },
     { kind: "Enhancement", area: "Filesystems", title: "exFAT file system support", text: "You can now mount, format and use exFAT, the file system commonly found on flash drives and memory cards.", source: RN("9.0") },
     { kind: "Enhancement", area: "Networking", title: "firewalld intra-zone forwarding on by default", text: "Traffic can now be forwarded between interfaces or sources inside the same firewalld zone without extra configuration.", source: RN("9.0") },
-    { kind: "Deprecated", area: "Networking", title: "Network teams are deprecated", text: "The teamd service and libteam will go away in the next major release, so use bonds instead.", source: RN("9.0") }
+    { kind: "Deprecated", area: "Networking", id: "network-teaming", title: "Network teams are deprecated", text: "The teamd service and libteam will go away in the next major release, so use bonds instead.", source: RN("9.0") },
+    { kind: "Removed", area: "Networking", title: "Legacy network-scripts removed", text: "The ifup and ifdown network-scripts are gone; NetworkManager manages all network configuration.", replacement: "NetworkManager", source: CONS9 },
+    { kind: "Removed", area: "Security", id: "selinux-disable-config", title: "SELinux can't be disabled in /etc/selinux/config", text: "SELINUX=disabled in the config file no longer turns SELinux off. Use the selinux=0 kernel parameter instead.", replacement: "selinux=0 kernel parameter", source: CONS9 },
+    { kind: "Removed", area: "Web servers", id: "mod-php", title: "mod_php removed", text: "Apache runs PHP through PHP-FPM; the mod_php module is gone.", replacement: "PHP-FPM", source: CONS9 },
+    { kind: "Removed", area: "Automation", title: "Ansible Engine 2.9 removed", text: "RHEL 9 ships ansible-core, a smaller base with collections installed separately, instead of Ansible Engine 2.9.", replacement: "ansible-core", source: CONS9 },
+    { kind: "Removed", area: "Diagnostics", title: "ABRT removed", text: "The ABRT crash reporting tool is gone; systemd-coredump collects crash dumps.", replacement: "systemd-coredump", source: CONS9 },
+    { kind: "Removed", area: "Kernel", title: "crashkernel=auto no longer supported", text: "Set an explicit crashkernel value for kdump instead of auto.", replacement: "explicit crashkernel values", source: CONS9 },
+    { kind: "Removed", area: "Identity", title: "NIS server and nss-pam-ldapd removed", text: "ypserv, ypbind and the other NIS components are gone, as is nss-pam-ldapd. Use IdM and SSSD.", replacement: "IdM; SSSD", source: CONS9 },
+    { kind: "Removed", area: "Virtualization", title: "SPICE and QXL removed", text: "Virtual machines use VNC for remote display instead of the SPICE protocol and QXL graphics.", replacement: "VNC", source: CONS9 },
+    { kind: "Removed", area: "Virtualization", title: "KVM on IBM POWER removed", text: "RHEL 9 no longer supports running KVM virtual machines on IBM POWER hosts.", source: CONS9 },
+    { kind: "Removed", area: "Security", title: "TPM 1.2 support removed", text: "Only TPM 2.0 is supported.", replacement: "TPM 2.0", source: CONS9 },
+    { kind: "Removed", area: "Platform", title: "redhat-lsb and lsb_release removed", text: "Read release information from /etc/os-release instead.", replacement: "/etc/os-release", source: CONS9 },
+    { kind: "Removed", area: "Storage", title: "Python-based VDO manager removed", text: "Create and manage VDO volumes through LVM (LVM-VDO).", replacement: "LVM-VDO", source: CONS9 },
+    { kind: "Removed", area: "Storage", title: "NFSv2 removed", text: "The NFS client and server no longer support NFS version 2.", source: CONS9 },
+    { kind: "Removed", area: "Boot", title: "32-bit UEFI boot removed", text: "Systems with 32-bit UEFI firmware can't boot RHEL 9.", source: CONS9 },
+    { kind: "Removed", area: "Networking", title: "WEP Wi-Fi removed", text: "Wi-Fi connections must use WPA2 or WPA3.", replacement: "WPA2 or WPA3", source: CONS9 },
+    { kind: "Removed", area: "Desktop", title: "Legacy X.Org drivers removed", text: "The ati, intel, nouveau, qxl and vesa X.Org drivers are gone; the generic modesetting driver is used.", replacement: "modesetting driver", source: CONS9 },
   ],
   "9.1": [
     { kind: "Security", area: "Security", title: "2048-bit minimum RSA key size for OpenSSH", text: "System-wide crypto policies now make OpenSSH reject RSA keys shorter than 2048 bits by default.", source: RN("9.1") },
@@ -1299,7 +1318,7 @@ const MORE_RHEL9 = {
     { kind: "Enhancement", area: "Web console", title: "Web console generates Ansible and shell scripts", text: "The kdump page now offers copy-ready automation scripts so you can apply the same configuration on many systems.", source: RN("9.4") },
     { kind: "Enhancement", area: "System roles", title: "snapshot system role for LVM snapshots", text: "A new role creates, configures and manages LVM snapshots with Ansible.", source: RN("9.4") },
     { kind: "Enhancement", area: "Containers", title: "Toolbx is available", text: "Install development and debugging tools in a mutable container based on a UBI toolbox image without touching the base OS.", source: RN("9.4") },
-    { kind: "Deprecated", area: "Kernel", title: "cgroups v1 is deprecated", text: "RHEL 9 defaults to cgroups v2, and RHEL 10 will not boot systemd in cgroups v1 mode at all.", source: RN("9.4") }
+    { kind: "Deprecated", area: "Kernel", id: "cgroups-v1", title: "cgroups v1 is deprecated", text: "RHEL 9 defaults to cgroups v2, and RHEL 10 will not boot systemd in cgroups v1 mode at all.", source: RN("9.4") }
   ],
   "9.5": [
     { kind: "Security", area: "Compliance", title: "fips-mode-setup detects Argon2 LUKS volumes", text: "It aborts when open LUKS volumes use Argon2, which is not FIPS-compatible, so you do not lock yourself out.", source: RN("9.5") },
@@ -1309,7 +1328,7 @@ const MORE_RHEL9 = {
     { kind: "Enhancement", area: "Security", title: "Faster CA lookups with directory-hash format", text: "Trusted CA roots are now also provided in the OpenSSL directory format, which speeds up certificate lookups and validation.", source: RN("9.5") },
     { kind: "Version update", area: "Compilers", title: "OpenJDK 17 becomes the default Java", text: "The default Java in RHEL 9 changes from the end-of-life OpenJDK 11 to OpenJDK 17.", source: RN("9.5") },
     { kind: "Enhancement", area: "Kernel", title: "noswap option for tmpfs mounts", text: "You can now stop tmpfs pages from being swapped out, which matters for POSIX shared memory on /dev/shm.", source: RN("9.5") },
-    { kind: "Deprecated", area: "Containers", title: "runc container runtime is deprecated", text: "The default runtime is crun, and runc will be removed in a future major release.", source: RN("9.5") }
+    { kind: "Deprecated", area: "Containers", id: "runc", title: "runc container runtime is deprecated", text: "The default runtime is crun, and runc will be removed in a future major release.", source: RN("9.5") }
   ],
   "9.6": [
     { kind: "Security", area: "Security", title: "CBC ciphers can be blocked via crypto-policies", text: "CBC cipher suites are now disabled in OpenSSL when no CBC ciphers are enabled in the active policy.", source: RN("9.6") },
@@ -1466,14 +1485,32 @@ const MORE_RHEL10 = {
   "10.0": [
     { kind: "Enhancement", area: "Networking", title: "Kea DHCP server replaces ISC DHCP", text: "RHEL 10 ships Kea, a modern DHCPv4, DHCPv6 and dynamic DNS server with module hooks, in place of the older ISC DHCP server.", source: "https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/10/html/10.0_release_notes/new-features-and-enhancements" },
     { kind: "Enhancement", area: "Storage", title: "Snapshot Manager (snapm) added", text: "The new snapm tool takes snapshots of the whole system state and boots or rolls back to them, which makes risky updates easier to undo.", source: "https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/10/html/10.0_release_notes/new-features-and-enhancements" },
-    { kind: "Removed", area: "Networking", title: "Network teaming removed; use bonding", text: "The teamd service and libteam library are gone, so any team configuration must be moved to a bond before upgrading from RHEL 9.", source: "https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/10/html/10.0_release_notes/removed-features" },
+    { kind: "Removed", area: "Networking", id: "network-teaming", title: "Network teaming removed; use bonding", text: "The teamd service and libteam library are gone, so any team configuration must be moved to a bond before upgrading from RHEL 9.", source: "https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/10/html/10.0_release_notes/removed-features" },
     { kind: "Removed", area: "Compliance", title: "scap-workbench and oscap-anaconda-addon removed", text: "Use the oscap and oscap-ssh commands for compliance scans, and build compliant images instead of using the installer add-on.", source: "https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/10/html/10.0_release_notes/removed-features" },
     { kind: "Enhancement", area: "Software management", title: "DNF skips filelists metadata by default", text: "DNF no longer downloads the large filelists repository metadata unless it is needed, so commands respond faster and use less disk space.", source: "https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/10/html/10.0_release_notes/new-features-and-enhancements" },
     { kind: "Enhancement", area: "Networking", title: "firewalld can block unlisted forwarded ports", text: "The new StrictForwardPorts option in firewalld 2.3.0 only allows destination-NAT traffic for explicitly enabled forward ports, which also blocks container-published ports.", source: "https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/10/html/10.0_release_notes/new-features-and-enhancements" },
     { kind: "Enhancement", area: "Networking", title: "dnsconfd simplifies local DNS caching", text: "The new dnsconfd daemon sets up DNS caching, split DNS and DNS over TLS without hand-written resolver configuration.", source: "https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/10/html/10.0_release_notes/new-features-and-enhancements" },
     { kind: "Security", area: "Security", title: "Keylime agent supports device identity", text: "Keylime agent 0.2.5 adds IDevID and IAK device identity support and enables TLS 1.3 for agent connections.", source: "https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/10/html/10.0_release_notes/new-features-and-enhancements" },
     { kind: "Version update", area: "Kernel", title: "Kernel 6.12 base", text: "RHEL 10.0 is built on Linux kernel 6.12.0, and the pstore EFI backend can now be switched at runtime without a reboot.", source: "https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/10/html/10.0_release_notes/new-features-and-enhancements" },
-    { kind: "Removed", area: "Installer", title: "initial-setup and several Kickstart options removed", text: "Use gnome-initial-setup instead of initial-setup, and replace removed Kickstart options such as pwpolicy, the auth command and timezone --ntpservers with their newer equivalents.", source: "https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/10/html/10.0_release_notes/removed-features" }
+    { kind: "Removed", area: "Installer", title: "initial-setup and several Kickstart options removed", text: "Use gnome-initial-setup instead of initial-setup, and replace removed Kickstart options such as pwpolicy, the auth command and timezone --ntpservers with their newer equivalents.", source: "https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/10/html/10.0_release_notes/removed-features" },
+    { kind: "Removed", area: "Desktop", title: "X.Org server and TigerVNC removed", text: "GNOME runs on Wayland only, with Xwayland for X11 apps, and the TigerVNC server is gone. Remote desktop access uses RDP.", replacement: "Wayland; GNOME Remote Desktop (RDP)", source: CONS10 },
+    { kind: "Removed", area: "Infrastructure", title: "Redis removed", text: "The redis packages are replaced by Valkey, a fork of Redis that keeps its protocol and commands.", replacement: "valkey", source: CONS10 },
+    { kind: "Removed", area: "Infrastructure", title: "ISC DHCP removed", text: "The dhcpd server, relay and the dhclient client are gone. Kea serves DHCP, and NetworkManager's internal client handles DHCP on hosts.", replacement: "Kea; NetworkManager internal DHCP client", source: CONS10 },
+    { kind: "Removed", area: "Infrastructure", title: "sendmail removed", text: "The sendmail packages are no longer shipped; Postfix is the mail transfer agent.", replacement: "postfix", source: CONS10 },
+    { kind: "Removed", area: "Networking", title: "ifcfg network files no longer supported", text: "NetworkManager no longer reads /etc/sysconfig/network-scripts/ifcfg-* files. Move the settings to NetworkManager keyfiles, for example with nmcli connection migrate.", replacement: "NetworkManager keyfiles", source: CONS10 },
+    { kind: "Removed", area: "Kernel", id: "cgroups-v1", title: "cgroups v1 boot mode removed", text: "systemd can no longer boot the system in cgroups v1 mode, so workloads and tools must work with cgroups v2.", replacement: "cgroups v2", source: CONS10 },
+    { kind: "Removed", area: "Containers", id: "runc", title: "runc and CNI networking removed", text: "Podman uses the crun runtime and Netavark for container networking; the runc runtime and the CNI plugins are gone.", replacement: "crun; netavark", source: CONS10 },
+    { kind: "Removed", area: "Storage", title: "GFS2 and the Resilient Storage Add-On removed", text: "The GFS2 cluster file system and the Resilient Storage Add-On are not available in RHEL 10.", source: CONS10 },
+    { kind: "Removed", area: "Storage", title: "XFS V4 on-disk format no longer supported", text: "File systems still in the old V4 format must be backed up, recreated as V5 and restored before they can be mounted.", replacement: "XFS V5", source: CONS10 },
+    { kind: "Removed", area: "Storage", title: "kvdo module removed; VDO moves to dm-vdo", text: "VDO volumes are handled by the upstream dm-vdo target, and the old VDO sysfs parameters are gone.", replacement: "dm-vdo", source: CONS10 },
+    { kind: "Removed", area: "Security", title: "fips-mode-setup removed", text: "FIPS mode can no longer be switched on after installation. Install with the fips=1 boot option instead.", replacement: "fips=1 at install time", source: CONS10 },
+    { kind: "Removed", area: "Security", title: "SHA1 crypto subpolicy removed", text: "The SHA1 subpolicy that re-enabled SHA-1 signatures on RHEL 9 is gone.", source: CONS10 },
+    { kind: "Removed", area: "Identity", title: "NIS and nscd removed", text: "NIS client support (libnsl2), the NIS server emulator and the nscd caching daemon are gone. Use IdM and SSSD for identity and caching.", replacement: "IdM; SSSD", source: CONS10 },
+    { kind: "Removed", area: "Web servers", title: "mod_auth_mellon removed", text: "SAML authentication through mod_auth_mellon is gone; move to OpenID Connect with mod_auth_openidc.", replacement: "mod_auth_openidc", source: CONS10 },
+    { kind: "Removed", area: "Desktop", title: "gedit, gnome-terminal, eog and evince replaced", text: "The default GNOME apps change to GNOME Text Editor, Ptyxis, Loupe and Papers.", replacement: "gnome-text-editor; ptyxis; loupe; papers", source: CONS10 },
+    { kind: "Removed", area: "Desktop", title: "LibreOffice no longer included", text: "The libreoffice packages are not part of RHEL 10.", source: CONS10 },
+    { kind: "Removed", area: "Developers", title: "OpenJDK 8, 11 and 17 not included", text: "The java-1.8.0, java-11 and java-17 OpenJDK packages are not part of RHEL 10.", source: CONS10 },
+    { kind: "Removed", area: "Virtualization", title: "Old VM machine types and CPU models removed", text: "The i440fx-rhel7.6 machine type and pre-Nehalem Intel and pre-Opteron G4 AMD CPU models are gone, so update VM definitions that still use them.", replacement: "i440fx-rhel10.0 or q35 machine types", source: CONS10 },
   ],
   "10.1": [
     { kind: "Security", area: "Installer", title: "New fips=1 entry in the installer boot menu", text: "DVD and Boot ISO installs now offer a boot menu entry that sets fips=1, so you can install in FIPS mode without editing the kernel line.", source: "https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/10/html/10.1_release_notes/new-features-and-enhancements" },
@@ -1564,7 +1601,7 @@ const MORE_RHEL8 = {
     { kind: "Enhancement", area: "Desktop", title: "Security classification at login", text: "The GDM login screen can show an overlay banner with the system's security classification before users sign in.", source: RN8("8.5") },
     { kind: "Enhancement", area: "Identity", title: "SSSD KCM renews Kerberos tickets", text: "The SSSD KCM service can automatically renew ticket-granting tickets once half their lifetime has passed.", source: RN8("8.5") },
     { kind: "Tech Preview", area: "Storage", title: "NVMe/TCP preview", text: "NVMe over TCP/IP networks is added as a Technology Preview, with the nvme-tcp and nvmet-tcp kernel modules.", source: RN8("8.5") },
-    { kind: "Deprecated", area: "Security", title: "Disabling SELinux via config deprecated", text: "Using SELINUX=disabled in /etc/selinux/config is deprecated; in RHEL 9 it boots with SELinux on but no policy loaded.", source: RN8("8.5") }
+    { kind: "Deprecated", area: "Security", id: "selinux-disable-config", title: "Disabling SELinux via config deprecated", text: "Using SELINUX=disabled in /etc/selinux/config is deprecated; in RHEL 9 it boots with SELinux on but no policy loaded.", source: RN8("8.5") }
   ],
   "8.6": [
     { kind: "Security", area: "Kernel", title: "eBPF limited to privileged users", text: "Red Hat enables eBPF by default for privileged users only, reducing exposure to bugs in the eBPF code.", source: RN8("8.6") },
@@ -1573,7 +1610,7 @@ const MORE_RHEL8 = {
     { kind: "Enhancement", area: "System roles", title: "Firewall system role added", text: "A new firewall role lets administrators automate firewall settings on managed nodes with Ansible.", source: RN8("8.6") },
     { kind: "Enhancement", area: "Virtualization", title: "Windows 11 and Server 2022 guests", text: "Windows 11 and Windows Server 2022 are now supported as guest operating systems on KVM virtual machines.", source: RN8("8.6") },
     { kind: "Deprecated", area: "Filesystems", title: "NFSv3 over UDP disabled", text: "The NFS server no longer listens on a UDP socket by default, which only affects NFS version 3.", source: RN8("8.6") },
-    { kind: "Deprecated", area: "Web servers", title: "mod_php deprecated", text: "The Apache mod_php module is still available but not enabled by default, and it is gone in RHEL 9.", source: RN8("8.6") }
+    { kind: "Deprecated", area: "Web servers", id: "mod-php", title: "mod_php deprecated", text: "The Apache mod_php module is still available but not enabled by default, and it is gone in RHEL 9.", source: RN8("8.6") }
   ],
   "8.7": [
     { kind: "Security", area: "Security", title: "NSS rejects very short RSA keys", text: "NSS raises the minimum RSA key size for all operations from 128 to 1023 bits.", source: RN8("8.7") },

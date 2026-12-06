@@ -53,6 +53,8 @@ jobs:
           - [ ] 4–6 headline features: \`title\`, \`area\`, \`why\`, \`status\` and a shell, Ansible or YAML snippet where it makes sense
           - [ ] 2–3 tidbits about the release in \`tidbits\` (\`product: "$key"\`): short, surprising, sourced; skip if nothing stands out
           - [ ] 4–10 "Also in" items (\`D.more.$key["$ver"]\`) with a kind from: Enhancement, Security, Bug fix, Version update, Tech Preview, Deprecated, Removed
+          - [ ] **Every notable item** from the release notes' *Deprecated functionality* and *Removed functionality* chapters as a \`Deprecated\` or \`Removed\` "Also in" item (these feed the upgrade planner and deprecations page). For a new major version (X.0), also go through *Considerations in adopting RHEL X*.
+          - [ ] Give each one a \`replacement\` when the notes name one, and when something deprecated earlier is now removed, give both items the same \`id\` (lowercase, hyphens) so they show as one row
           - [ ] Every item links its source (official release notes preferred)
           - [ ] \`npm run build\` passes; bump the version in \`package.json\`
 
