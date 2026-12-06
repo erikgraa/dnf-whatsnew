@@ -11,7 +11,7 @@
 - 🏷️ **Badges & sources**: GA / Tech Preview, area, and a source link on everything
 - 📋 **"Also in"**: secondary changes labelled Enhancement, Security, Bug fix, Deprecated…
 - 🗓️ **Timeline**: every release back to Red Hat Linux 1.0, with an end-of-life toggle and a **Support** view showing where each version is in its life cycle
-- 🧭 **Upgrade planner**: pick two versions and see what's removed, deprecated and new in between, including the Leapp steps across RHEL majors
+- 🧭 **Upgrade planner**: pick two versions and see what's removed, deprecated and new in between, with an animated gist of the upgrade (Leapp across RHEL majors, OpenShift and OpenShift Virtualization updates) linking to Red Hat's guides
 - 🪦 **Deprecations**: everything deprecated or removed, newest first, with what to use instead; a deprecation and its later removal share one row
 - 🔴 **New since your last visit**: unseen releases are marked on the strip, tabs and timeline, remembered in your browser only
 - 🟢 **Freshness at a glance**: the footer says when the release-watch pipeline last checked for new releases (green within a week)

@@ -141,7 +141,7 @@
           <dl class="cover-meta">${meta.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>
           <ul class="cover-list">${r.features.map((f, i) => `<li><button class="cover-jump" data-jump="${i + 1}">${esc(f.title)}</button>${statusBadge(f.status, true)}</li>`).join("")}</ul>
           ${srcLinks([...r.features.map(f => f.source), !state.product.startsWith("ocp") ? DATES_URL : null])}
-          <p class="share"><button type="button" class="share-btn" data-share>🔗 <span>Copy link to ${esc(r.version)}</span></button><input class="share-url" readonly hidden aria-label="Link to ${esc(r.version)}"></p>
+          <p class="share"><button type="button" class="share-btn" data-share>🔗 <span>Copy link to ${esc(r.version)}</span></button>${planLink(r)}<input class="share-url" readonly hidden aria-label="Link to ${esc(r.version)}"></p>
         </div>
       </div>
     </article>`;
@@ -218,6 +218,20 @@
     }
     const write = navigator.clipboard?.writeText ? navigator.clipboard.writeText(url) : Promise.reject(new Error("no clipboard"));
     write.then(() => flash("Link copied ✓"), showUrl);
+  }
+
+  // "Plan an update to X": opens the upgrade planner from the release before this one (RHEL across 8/9/10).
+  const PLAN_FAMILY = { rhel8: ["rhel8", "rhel", "rhel10"], rhel: ["rhel8", "rhel", "rhel10"], rhel10: ["rhel8", "rhel", "rhel10"], ocp: ["ocp"], ocpv: ["ocpv"] };
+  function planLink(r) {
+    const vcmp = (a, b) => { const [a1, a2] = a.split(".").map(Number), [b1, b2] = b.split(".").map(Number); return a1 - b1 || a2 - b2; };
+    // The newest earlier version that had shipped by this release's date: updates never go to an older release,
+    // so RHEL 10.0 pairs with 9.6 (same day), not 9.9.
+    const prev = PLAN_FAMILY[state.product].flatMap(k => (D[k] || []).map(x => ({ key: k, version: x.version, date: x.date })))
+      .filter(x => vcmp(x.version, r.version) < 0 && x.date <= r.date)
+      .sort((a, b) => vcmp(b.version, a.version))[0];
+    if (!prev) return "";
+    const word = state.product.startsWith("ocp") ? "update" : "upgrade";
+    return `<a class="share-btn plan-link" href="upgrade.html#from=${prev.key}/${prev.version}&to=${state.product}/${esc(r.version)}">🧭 Plan an ${word} to ${esc(r.version)} →</a>`;
   }
 
   function codename() {
