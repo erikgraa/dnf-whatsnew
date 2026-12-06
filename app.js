@@ -215,9 +215,14 @@
     }
     if (e.target.matches("[data-copy]") && box) {
       const pre = [...box.querySelectorAll("pre")].find(p => !p.hidden);
-      navigator.clipboard.writeText(pre.innerText).then(() => {
-        e.target.textContent = "Copied ✓";
-        setTimeout(() => (e.target.textContent = "Copy"), 1400);
+      const flash = text => { e.target.textContent = text; setTimeout(() => (e.target.textContent = "Copy"), 1400); };
+      // navigator.clipboard is missing on plain-HTTP origins (e.g. the container on a LAN IP) and can be refused.
+      const write = navigator.clipboard?.writeText
+        ? navigator.clipboard.writeText(pre.innerText)
+        : Promise.reject(new Error("Clipboard API unavailable"));
+      write.then(() => flash("Copied ✓"), () => {
+        getSelection().selectAllChildren(pre); // fall back: select the code so ⌘/Ctrl+C works
+        flash(/Mac|iP(hone|ad)/.test(navigator.userAgent) ? "Press ⌘C" : "Press Ctrl+C");
       });
     }
   });

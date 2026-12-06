@@ -121,7 +121,7 @@ sudo systemctl enable --now cockpit.socket
 sudo alternatives --set python /usr/bin/python3`,
           note: "Python 2.7 is available as python2 with a shorter life cycle.",
           source: RN8("8.0") },
-        { title: "Stratis storage manager", area: "Storage", status: "TP",
+        { title: "Stratis storage manager", area: "Storage", status: "Tech Preview",
           why: "Stratis manages pools of storage and file systems on top of them, with snapshots, thin provisioning and automatic growth.",
           shell: `sudo dnf install stratisd stratis-cli
 sudo systemctl enable --now stratisd
@@ -409,7 +409,7 @@ sudo dnf install php`,
       meta: [["Kernel", "4.18.0-425.3.1"], ["Errata", "RHBA-2022:7677"]],
       theme: "Sign-in with external identity providers (preview) and image builder expansion.",
       features: [
-        { title: "IdM sign-in through external identity providers", area: "Identity", status: "TP",
+        { title: "IdM sign-in through external identity providers", area: "Identity", status: "Tech Preview",
           why: "Users authenticate at an external IdP using the OAuth 2 device flow and then get Kerberos single sign-on in IdM.",
           shell: `# On an IdM server
 ipa idp-add my-idp --provider keycloak --org main \\
@@ -448,7 +448,7 @@ sudo reboot
 fips-mode-setup --check`,
           note: "Red Hat recommends enabling FIPS mode at install time rather than switching an existing system.",
           source: RN8("8.8") },
-        { title: "Podman Quadlet", area: "Containers", status: "TP",
+        { title: "Podman Quadlet", area: "Containers", status: "Tech Preview",
           why: "You describe a container in a small unit-style file and systemd runs it as a service.",
           shell: `# /etc/containers/systemd/web.container
 [Container]
@@ -1852,7 +1852,7 @@ window.DATA = {
           shell: `nmcli connection add type ethernet con-name lan ifname eth0 \\\n  ipv4.method manual ipv4.addresses 192.0.2.10/24 ipv4.gateway 192.0.2.1\nls /etc/NetworkManager/system-connections/`,
           ansible: `- hosts: all\n  become: true\n  vars:\n    network_connections:\n      - name: lan\n        interface_name: eth0\n        type: ethernet\n        ip:\n          address: ["192.0.2.10/24"]\n          gateway4: 192.0.2.1\n  roles:\n    - rhel-system-roles.network`,
           source: RN("9.0") },
-        { title: "WireGuard VPN", area: "Networking", status: "TP",
+        { title: "WireGuard VPN", area: "Networking", status: "Tech Preview",
           why: "A small, fast kernel VPN that is easier to reason about than IPsec. In 9.0 it's a preview for labs, not for production.",
           shell: `sudo dnf install wireguard-tools\nwg genkey | tee private.key | wg pubkey > public.key`,
           source: RN("9.0") },
@@ -1885,7 +1885,7 @@ window.DATA = {
           shell: `sudo dnf module list php\nsudo dnf module enable php:8.1 -y\nsudo dnf install php`,
           ansible: `- hosts: web\n  become: true\n  tasks:\n    - ansible.builtin.dnf:\n        name: "@php:8.1/common"\n        state: present`,
           source: RN("9.1") },
-        { title: "IdM sign-in through an external identity provider", area: "Identity", status: "TP",
+        { title: "IdM sign-in through an external identity provider", area: "Identity", status: "Tech Preview",
           why: "IdM users can authenticate against an OAuth 2.0 provider such as Keycloak or Azure AD, which links Linux logins to your corporate SSO.",
           shell: `# On an IdM server (Technology Preview)\nipa idp-add --help\nipa user-mod alice --user-auth-type=idp`,
           source: RN("9.1") },
@@ -1899,7 +1899,7 @@ window.DATA = {
       version: "9.2", date: "2023-05-10", meta: [["Kernel", "5.14.0-284"], ["Fun fact", "Base of RHCOS in OCP 4.13"]],
       theme: "Containers as services: Quadlet arrives, alongside Python 3.11 and a podman system role.",
       features: [
-        { title: "Podman Quadlet", area: "Containers", status: "TP",
+        { title: "Podman Quadlet", area: "Containers", status: "Tech Preview",
           why: "You describe a container in a small unit file and systemd runs it, restarts it and orders it. You no longer need podman generate systemd.",
           shell: `mkdir -p ~/.config/containers/systemd\ncat > ~/.config/containers/systemd/web.container <<'EOF'\n[Container]\nImage=registry.access.redhat.com/ubi9/httpd-24\nPublishPort=8080:8080\n\n[Install]\nWantedBy=default.target\nEOF\nsystemctl --user daemon-reload\nsystemctl --user start web.service`,
           ansible: `- hosts: apphosts\n  tasks:\n    - name: Create a Quadlet for httpd\n      containers.podman.podman_container:\n        name: web\n        image: registry.access.redhat.com/ubi9/httpd-24\n        ports: ["8080:8080"]\n        state: quadlet`,
@@ -1949,7 +1949,7 @@ window.DATA = {
       version: "9.4", date: "2024-04-30", meta: [["Kernel", "5.14.0-427"]],
       theme: "The arrival of image mode, plus ARM virtualization and passwordless login.",
       features: [
-        { title: "Image mode for RHEL (bootc)", area: "Image mode", status: "TP",
+        { title: "Image mode for RHEL (bootc)", area: "Image mode", status: "Tech Preview",
           why: "You build the operating system like a container image and update hosts by pulling a new image, with atomic upgrades and rollback.",
           shell: `cat > Containerfile <<'EOF'\nFROM registry.redhat.io/rhel9/rhel-bootc:9.4\nRUN dnf -y install httpd && systemctl enable httpd\nEOF\npodman build -t quay.io/me/rhel-web:9.4 .\npodman push quay.io/me/rhel-web:9.4\n\n# On an image-mode host\nsudo bootc switch quay.io/me/rhel-web:9.4\nsudo bootc upgrade`,
           source: RN("9.4") },
@@ -1965,7 +1965,7 @@ window.DATA = {
           why: "SQLite replaces BoltDB as Podman's database, which makes it more robust. Multi-line RUN steps are easier to write.",
           shell: `podman info --format '{{.Host.DatabaseBackend}}'`,
           source: RN("9.4") },
-        { title: "podman farm build", area: "Containers", status: "TP",
+        { title: "podman farm build", area: "Containers", status: "Tech Preview",
           why: "Builds a multi-architecture image across a set of native machines, without slow emulation.",
           shell: `podman farm create myfarm x86-box arm-box\npodman farm build --farm myfarm -t quay.io/me/app:latest .`,
           source: RN("9.4") },
@@ -2103,7 +2103,7 @@ window.DATA = {
           why: "Attestation extends to confidential VMs on AMD hardware.",
           note: "Requires SEV-SNP capable hosts and a Keylime 7.14+ verifier.",
           source: RN("9.9") },
-        { title: "linux-mcp-server: an MCP server for LLM troubleshooting", area: "AI", status: "TP",
+        { title: "linux-mcp-server: an MCP server for LLM troubleshooting", area: "AI", status: "Tech Preview",
           why: "Lets AI assistants inspect a RHEL system through the Model Context Protocol (Developer Preview).",
           note: "Developer Preview. Not supported for production use.",
           source: RN("9.9") },
@@ -2120,7 +2120,7 @@ window.DATA = {
       version: "10.0", date: "2025-05-20", meta: [["Kernel", "6.12.0-55"], ["Codename", "Coughlan"], ["Upstream", "CentOS Stream 10 (Fedora 40)"], ["x86 baseline", "x86-64-v3"]],
       theme: "A new major release: Wayland only, RDP instead of VNC, a first look at post-quantum cryptography and an AI assistant included.",
       features: [
-        { title: "Post-quantum algorithms across the crypto stack", area: "Security", status: "TP",
+        { title: "Post-quantum algorithms across the crypto stack", area: "Security", status: "Tech Preview",
           why: "OpenSSL, GnuTLS, NSS and OpenSSH gain ML-KEM and ML-DSA, so you can test quantum-safe crypto before it becomes mandatory.",
           shell: `# crypto-policies-scripts is no longer installed by default in RHEL 10\nsudo dnf install crypto-policies-scripts\nsudo update-crypto-policies --set DEFAULT:TEST-PQ`,
           note: "Technology Preview in 10.0. It becomes the default in 10.1.",
@@ -2161,7 +2161,7 @@ window.DATA = {
           why: "Packages can carry a classic signature and a post-quantum signature at the same time, which prepares the supply chain for quantum computers.",
           shell: `rpmkeys --checksig ./package.rpm`,
           source: RN10("10.1") },
-        { title: "Leapp LiveMode for 9.7 → 10.1", area: "Lifecycle", status: "TP",
+        { title: "Leapp LiveMode for 9.7 → 10.1", area: "Lifecycle", status: "Tech Preview",
           why: "The upgrade runs from a live environment through the normal boot process, which makes it easier to test and troubleshoot.",
           shell: `# On RHEL 9.7\nsudo leapp preupgrade --target 10.1\nsudo leapp upgrade --target 10.1`,
           note: "LiveMode is a Technology Preview; see the upgrade guide to enable it.",
