@@ -7,6 +7,7 @@ const D = window.DATA;
 
 const PRODUCTS = ["rhel10", "rhel", "rhel8", "ocp", "ocpv"];
 const KINDS = ["Enhancement", "Security", "Bug fix", "Version update", "Tech Preview", "Deprecated", "Removed"];
+const STATUSES = ["GA", "Tech Preview"];
 const errors = [];
 const err = (where, msg) => errors.push(`${where}: ${msg}`);
 const isUrl = s => typeof s === "string" && /^https:\/\/\S+$/.test(s);
@@ -35,6 +36,7 @@ for (const p of PRODUCTS) {
       const fa = `${at} "${f.title}"`;
       if (!f.title || !f.why) err(fa, "missing title or why");
       if (!isUrl(f.source)) err(fa, "missing or non-https source");
+      if (f.status !== undefined && !STATUSES.includes(f.status)) err(fa, `unknown status "${f.status}" (use ${STATUSES.join(" or ")})`);
     }
   }
   for (const [v, items] of Object.entries(D.more?.[p] || {})) {
