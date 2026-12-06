@@ -37,7 +37,7 @@ for (const p of PRODUCTS) {
       const fa = `${at} "${f.title}"`;
       if (!f.title || !f.why) err(fa, "missing title or why");
       if (!isUrl(f.source)) err(fa, "missing or non-https source");
-      if (f.status !== undefined && !STATUSES.includes(f.status)) err(fa, `unknown status "${f.status}" (use ${STATUSES.join(" or ")})`);
+      if (!STATUSES.includes(f.status)) err(fa, f.status === undefined ? `missing status (use ${STATUSES.join(" or ")})` : `unknown status "${f.status}" (use ${STATUSES.join(" or ")})`);
     }
   }
   for (const [v, items] of Object.entries(D.more?.[p] || {})) {
