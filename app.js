@@ -265,43 +265,7 @@
     touchX = null;
   });
 
-  // Quiz
-  const quiz = { qs: [], i: 0, score: 0 };
   const shuffle = a => a.map(v => [Math.random(), v]).sort((x, y) => x[0] - y[0]).map(v => v[1]);
-
-  function startQuiz() {
-    quiz.qs = shuffle(D.quiz).slice(0, 10).map(q => ({ ...q, opts: shuffle([q.answer, ...q.wrong]) }));
-    quiz.i = 0; quiz.score = 0;
-    renderQuestion();
-  }
-
-  function renderQuestion() {
-    const box = $("#quizBox");
-    if (quiz.i >= quiz.qs.length) {
-      const pct = quiz.score / quiz.qs.length;
-      const verdict = pct === 1 ? "Flawless. You could write the release notes." : pct >= .7 ? "Solid. Certified sysadmin energy." : pct >= .4 ? "Not bad. The slideshow above has the rest." : "Time for a scroll through the releases above.";
-      box.innerHTML = `<p class="score-big">${quiz.score}/${quiz.qs.length}</p><p>${verdict}</p><button class="btn" id="again">Play again</button>`;
-      $("#again").onclick = startQuiz;
-      return;
-    }
-    const q = quiz.qs[quiz.i];
-    box.innerHTML = `<div class="quiz-top"><span>Question ${quiz.i + 1} of ${quiz.qs.length}</span><span>Score ${quiz.score}</span></div>
-      <div class="quiz-bar"><span style="width:${quiz.i / quiz.qs.length * 100}%"></span></div>
-      <h3>${esc(q.q)}</h3>
-      <div class="opts">${q.opts.map(o => `<button class="opt">${esc(o)}</button>`).join("")}</div>
-      <div id="after"></div>`;
-    box.querySelectorAll(".opt").forEach(b => b.onclick = () => {
-      const ok = b.textContent === q.answer;
-      if (ok) quiz.score++;
-      box.querySelectorAll(".opt").forEach(o => {
-        o.disabled = true;
-        if (o.textContent === q.answer) o.classList.add("right");
-      });
-      if (!ok) b.classList.add("wrong");
-      $("#after").innerHTML = `${q.explain ? `<p class="explain">${esc(q.explain)}</p>` : ""}${srcLinks([q.source])}<button class="btn" id="nextQ">${quiz.i === quiz.qs.length - 1 ? "See score" : "Next"}</button>`;
-      $("#nextQ").onclick = () => { quiz.i++; renderQuestion(); };
-    });
-  }
 
   // Show a random handful; the button deals another.
   const TIDBITS_SHOWN = 6;
@@ -337,5 +301,4 @@
   }
   applyHash(true);
   addEventListener("hashchange", () => applyHash(false));
-  if ($("#quizBox")) startQuiz();
 })();
