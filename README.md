@@ -11,6 +11,7 @@
 - 🏷️ **Badges & sources**: GA / Tech Preview, area, and a source link on everything
 - 📋 **"Also in"**: secondary changes labelled Enhancement, Security, Bug fix, Deprecated…
 - 🗓️ **Timeline**: every release back to Red Hat Linux 1.0, with an end-of-life toggle and a **Support** view showing where each version is in its life cycle
+- 🧭 **Upgrade planner**: pick two versions and see what's removed, deprecated and new in between, including the Leapp steps across RHEL majors
 - 🔍 **Search**: press <kbd>/</kbd> or <kbd>Ctrl</kbd>/<kbd>⌘</kbd> <kbd>K</kbd>, then <kbd>↑</kbd> <kbd>↓</kbd> <kbd>Enter</kbd>
 - 📡 **Feeds & API**: RSS, JSON Feed and a static JSON API
 - ⌨️ **Keyboard**: <kbd>←</kbd> <kbd>→</kbd> slides, <kbd>[</kbd> <kbd>]</kbd> releases
