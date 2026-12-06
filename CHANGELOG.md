@@ -12,6 +12,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ### Changed
 
+- 🖼️ New logo, **Prompt Point One** (`>.1`): a shell prompt and “.1”, with the red dot as both the “new” badge and the decimal point of a minor release. A simplified `>.` version is used as the favicon, and a light version in the light theme. Link-preview images re-rendered.
 - 💡 Tidbits follow the selected version: switching between RHEL 10, 9 and 8 (or OpenShift and OpenShift Virtualization) shows tidbits for that product. Search results link straight to the right set. Two new OpenShift Virtualization tidbits.
 - 🏷️ RHEL codenames (Coughlan, Plow, Ootpa…) are shown on the releases page and on every timeline card.
 - 🛟 Timeline **Support** view: full support, maintenance and ELS/EUS bars for RHEL 8–10 and OpenShift, with a "today" line and status per version. Dates come from endoflife.date, refreshed daily by a PR.

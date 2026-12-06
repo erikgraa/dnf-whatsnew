@@ -16,7 +16,7 @@ p.sub{color:#a3a3a8;margin:0 0 36px}
 .lockup span{color:#ee0000}
 </style></head><body>
 <h1>Logo concepts</h1>
-<p class="sub">Original marks for the RHEL 9, RHEL 10 &amp; OpenShift Virtualization site, now called “dnf whatsnew”. 1–5 are the first round; 6–10 are designed to span major versions. Each is shown at 128, 64, 32 and 16 px and as a light-background lockup.</p>
+<p class="sub">Original marks for the RHEL 9, RHEL 10 &amp; OpenShift Virtualization site, now called “dnf whatsnew”. 1–5 are the first round; 6–10 are designed to span major versions. 11 is the logo in use. Each is shown at 128, 64, 32 and 16 px and as a light-background lockup.</p>
 <div class="grid" id="g"></div>
 <script>
 const L=[
@@ -29,7 +29,8 @@ const L=[
 ["7-binary-ten.svg","Binary Ten","“10” drawn as the 1 and 0 of a power switch: RHEL 10 is switched on. The strongest RHEL 10-specific mark."],
 ["8-minor-dial.svg","Minor Dial","Ten ticks, one per minor release (x.0–x.9), with the shipped ones lit in red around a code bracket. It fills up the same way for every major version."],
 ["9-stacked-majors.svg","Stacked Majors","Layered slabs for RHEL 8, 9 and 10 sitting on a common foundation. Reads as both “stack” and “layers of releases”."],
-["10-new-bracket.svg","New Bracket","A red sparkle (“new”) inside code brackets. Version-agnostic, simple and very legible as a favicon."]];
+["10-new-bracket.svg","New Bracket","A red sparkle (“new”) inside code brackets. Version-agnostic, simple and very legible as a favicon."],
+["11-prompt-point-one.svg","Prompt Point One (in use)","A shell prompt followed by “.1”: the red dot is both the “something new” badge and the decimal point of a minor release, the unit the site is built around. Below 32 px the site uses a simplified “>.” version (11-prompt-point-one-small.svg); the light theme uses 11-prompt-point-one-light.svg."]];
 g.innerHTML=L.map(([f,n,d])=>`<div class="card"><div class="sizes">${[1,2,3,4].map(()=>`<img src="${f}" alt="">`).join("")}</div>
 <h2>${n}</h2><p>${d}</p><div class="lockup"><img src="${f}" alt="">dnf whatsnew · RHEL <span>10 · 9</span></div></div>`).join("");
 </script></body></html>
