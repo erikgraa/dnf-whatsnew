@@ -2,9 +2,14 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches: [main]
+  # Redeploy after each successful release-watch run, so the footer can say when the site was last checked.
+  workflow_run:
+    workflows: ["Watch upstream releases"]
+    types: [completed]
   workflow_dispatch:
 permissions:
   contents: read
+  actions: read
   pages: write
   id-token: write
 concurrency:
@@ -12,6 +17,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   deploy:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     environment:
       name: github-pages
@@ -21,6 +27,15 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: When the release watch last succeeded, and when the content last changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          checked=$(gh api "repos/${{ github.repository }}/actions/workflows/watch-upstream.yml/runs?status=success&per_page=1" --jq '.workflow_runs[0].updated_at // empty' || true)
+          updated=$(gh api "repos/${{ github.repository }}/commits?path=data.js&per_page=1" --jq '.[0].commit.committer.date // empty' || true)
+          echo "release watch last succeeded: ${checked:-never}; data.js last changed: ${updated:-unknown}"
+          echo "CHECKED_AT=$checked" >> "$GITHUB_ENV"
+          echo "DATA_UPDATED=$updated" >> "$GITHUB_ENV"
       - run: npm run build
         env:
           SITE_URL: https://news.rh.graa.dev
