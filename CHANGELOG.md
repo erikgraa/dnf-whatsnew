@@ -5,6 +5,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+### Added
+
+- 🧭 **Upgrade planner** (`upgrade.html`): pick two RHEL, OpenShift or OpenShift Virtualization versions and see every release in between, with removals and deprecations first, then security changes, new features (filterable by area) and other changes. RHEL upgrades across major versions show the Leapp steps. Shareable as `upgrade.html#from=rhel8/8.10&to=rhel10/10.1`.
+
 ### Changed
 
 - 💡 Tidbits follow the selected version: switching between RHEL 10, 9 and 8 (or OpenShift and OpenShift Virtualization) shows tidbits for that product. Search results link straight to the right set. Two new OpenShift Virtualization tidbits.
