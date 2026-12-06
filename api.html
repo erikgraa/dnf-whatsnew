@@ -96,16 +96,7 @@
     <p>Unofficial community summary. Red Hat, RHEL and OpenShift are trademarks of Red Hat, Inc.</p>
     <p class="footer-meta"><code>dnf whatsnew</code> <a href="https://github.com/erikgraa/dnf-whatsnew/blob/main/CHANGELOG.md" title="Changelog"><span data-version></span></a> · <a href="deprecations.html">Deprecations</a> · <a href="api.html">API &amp; feeds</a> · <a href="feed.xml">RSS</a> · Press <kbd>/</kbd> to search</p>
   </footer>
-  <script>
-    document.addEventListener("click", e => {
-      const b = e.target.closest(".api-copy");
-      if (!b) return;
-      navigator.clipboard.writeText(b.closest(".api-ex").querySelector("pre").innerText).then(() => {
-        b.textContent = "Copied ✓";
-        setTimeout(() => (b.textContent = "Copy"), 1400);
-      });
-    });
-  </script>
+  <script src="api.js"></script>
   <script src="data.js"></script>
   <script src="search.js"></script>
   <script src="version.js"></script>

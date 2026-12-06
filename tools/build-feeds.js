@@ -162,7 +162,7 @@ for (const p of products) {
 <meta property="article:published_time" content="${iso(r.date)}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/svg+xml" href="../../logos/11-prompt-point-one-small.svg">
-<script>location.replace(${JSON.stringify(slides)});</script>
+<script src="../../redirect.js" data-to="${esc(slides)}"></script>
 <noscript><meta http-equiv="refresh" content="0; url=${esc(slides)}"></noscript>
 <style>body{font:16px/1.5 system-ui,sans-serif;background:#0b0b0c;color:#f2f2f2;display:grid;place-items:center;min-height:100vh;margin:0}a{color:#ff6b6b}</style>
 </head>

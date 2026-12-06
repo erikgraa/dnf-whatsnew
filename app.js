@@ -104,7 +104,7 @@
     $("#productBlurb").textContent = D.blurbs[state.product];
     $("#blurbSources").innerHTML = srcLinks((D.blurbSources || {})[state.product] || []);
     $("#timeline").innerHTML = releases().map((r, i) =>
-      `<button class="tl-item" role="tab" aria-selected="${i === state.release}" data-i="${i}"><b>${esc(r.version)}</b><small>${fmtDate(r.date).replace(/^\d+ /, "")}</small>${i === releases().length - 1 ? `<span class="tl-latest">Latest</span>` : ""}${isNew(`${state.product}/${r.version}`) ? NEW_DOT : ""}</button>`
+      `<button class="tl-item" role="tab" aria-selected="${i === state.release}" aria-controls="deck" data-i="${i}"><b>${esc(r.version)}</b><small>${fmtDate(r.date).replace(/^\d+ /, "")}</small>${i === releases().length - 1 ? `<span class="tl-latest">Latest</span>` : ""}${isNew(`${state.product}/${r.version}`) ? NEW_DOT : ""}</button>`
     ).join("");
     // Scroll only the timeline strip; scrollIntoView would also scroll the page on load.
     const tl = $("#timeline"), sel = $(".tl-item[aria-selected=true]");
@@ -119,10 +119,10 @@
     if (!tabs.length) return f.note ? `<p class="no-enable">${esc(f.note)}</p>` : "";
     return `<div class="enable" data-f="${idx}">
       <div class="enable-tabs" role="tablist">
-        ${tabs.map(([k, l], i) => `<button role="tab" data-tab="${k}" aria-selected="${i === 0}">${l}</button>`).join("")}
+        ${tabs.map(([k, l], i) => `<button role="tab" data-tab="${k}" aria-selected="${i === 0}" aria-controls="pane-${idx}-${k}">${l}</button>`).join("")}
         <button class="copy" data-copy>Copy</button>
       </div>
-      ${tabs.map(([k, , code], i) => `<pre data-pane="${k}" ${i ? "hidden" : ""}><code>${highlight(code, k)}</code></pre>`).join("")}
+      ${tabs.map(([k, , code], i) => `<pre data-pane="${k}" id="pane-${idx}-${k}" role="tabpanel" ${i ? "hidden" : ""}><code>${highlight(code, k)}</code></pre>`).join("")}
     </div>${f.note ? `<p class="no-enable">${esc(f.note)}</p>` : ""}`;
   }
 
@@ -241,7 +241,14 @@
     }, 7000) : null;
     $("#playBtn").classList.toggle("on", on);
     $("#playBtn").innerHTML = on ? "&#10074;&#10074;" : "&#9654;";
+    $("#playBtn").setAttribute("aria-label", on ? "Pause" : "Play");
   }
+  // Autoplay only runs while the page is visible: a background tab stops it, and coming back resumes it.
+  let resumeOnShow = false;
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) { resumeOnShow = !!state.timer; if (state.timer) togglePlay(false); }
+    else if (resumeOnShow) { resumeOnShow = false; togglePlay(true); }
+  });
 
   // Events
   $("#tidbitShuffle")?.addEventListener("click", renderTidbits);
@@ -277,7 +284,7 @@
     }
   });
   document.addEventListener("keydown", e => {
-    if (e.target.closest("input, textarea")) return;
+    if (e.target.closest("input, textarea, select, [role=tablist]")) return;
     const deck = $("#deck").getBoundingClientRect();
     if (deck.bottom < 0 || deck.top > innerHeight) return;
     if (e.key === "ArrowRight") show(state.slide + 1);
@@ -307,7 +314,7 @@
     const btn = $("#tidbitShuffle");
     if (btn) { btn.hidden = all.length <= TIDBITS_SHOWN; btn.title = `${all.length} tidbits about ${D.names[state.product]}`; }
     $("#tidbitGrid").innerHTML = shuffle(all).slice(0, TIDBITS_SHOWN).map(t =>
-    `<div class="tidbit"><div class="emoji">${t.emoji}</div>    <h4>${esc(t.title)}</h4><p>${esc(t.text)}</p>${t.source ? `<a class="tidbit-src" href="${esc(t.source)}" target="_blank" rel="noopener">${esc(srcLabel(t.source))} ↗</a>` : ""}</div>`).join("");
+    `<div class="tidbit"><div class="emoji">${esc(t.emoji)}</div>    <h4>${esc(t.title)}</h4><p>${esc(t.text)}</p>${t.source ? `<a class="tidbit-src" href="${esc(t.source)}" target="_blank" rel="noopener">${esc(srcLabel(t.source))} ↗</a>` : ""}</div>`).join("");
   }
 
   stats();

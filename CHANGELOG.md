@@ -5,9 +5,21 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+### Security
+
+- 🛡️ The container sends security headers on every response (Content-Security-Policy with `script-src 'self'`, X-Content-Type-Options, Referrer-Policy, X-Frame-Options, Permissions-Policy), including the API and feeds, and no longer advertises the nginx version. The four inline scripts moved into `api.js` and `redirect.js` so the policy needs no `unsafe-inline` for scripts.
+- 🔒 `start.sh` only accepts a plain `http(s)://` `SITE_URL` (letters, digits and `. : / _ ~ % -`) and stops with a clear message otherwise; the URLs it replaces are regex-escaped, so a dot no longer matches any character.
+
 ### Added
 
 - 🔴 **New since your last visit**: releases you haven't seen get a red dot on the release strip, their product tab and timeline cards (“New”), and the hero lists them with a “Mark all as seen” link. A release counts as seen once its slides have been on screen for a moment. It tracks which releases you've seen rather than a date, so releases added to the site after their release date still show. Remembered in this browser only; nothing on a first visit, and nothing if storage is blocked.
+
+### Fixed
+
+- ⌨️ Every tab group (RHEL 10/9/8, the release strip, Shell/Ansible/YAML, the timeline's family and view switches) works with the keyboard: arrow keys and Home/End move between tabs, only the selected tab is in the Tab order, and arrows inside a tab group no longer change slides. Tabs point to what they control (`aria-controls`).
+- ⏯️ Slide autoplay pauses while the tab is in the background and resumes when you come back.
+- 📋 The API page's Copy buttons work without a clipboard (they select the command instead).
+- 🧹 Tidbit emoji are escaped like every other field, and search no longer reads the deprecated `navigator.platform`.
 
 ### Changed
 
