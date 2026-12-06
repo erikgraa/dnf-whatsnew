@@ -5,6 +5,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+### Removed
+
+- 🧠 The quiz. No page showed it any more; its questions, code and styles are gone, and the link-preview card lists the upgrade planner instead.
+
 ## [0.8.0] - 2026-12-06
 
 ### Added
