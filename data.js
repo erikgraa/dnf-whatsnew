@@ -13,6 +13,7 @@ const RH103 = "https://www.redhat.com/en/blog/introducing-red-hat-enterprise-lin
 // What each major release removed compared to the one before (used for the upgrade planner and deprecations page).
 const CONS10 = "https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/10/html/considerations_in_adopting_rhel_10/index";
 const CONS9 = "https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/9/html/considerations_in_adopting_rhel_9/index";
+const CONS8 = "https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/8/html/considerations_in_adopting_rhel_8/index";
 
 const RN8 = v => `https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/8/html/${v}_release_notes/overview`;
 const RHEL8 = {
@@ -51,6 +52,10 @@ const RHEL8 = {
     { emoji: "🤖", title: "System roles across releases",
       text: "RHEL System Roles provide Ansible roles for tasks like networking and time synchronization. They can manage systems running RHEL 7 and later.",
       source: "https://github.com/RedHatGov/redhatgov.github.io/blob/3cda4784cd49c91037a53ba99283420e1bd4846e/content/workshops/rhel_8/exercise1.9.adoc" },
+    { emoji: "⏱️", title: "chrony keeps the time", text: "RHEL 8 removed the ntp daemon. chronyd, from the chrony package, is the only NTP service.", source: CONS8 },
+    { emoji: "🧱", title: "iptables, running on nftables", text: "nftables is RHEL 8's default packet filter, and the iptables commands run on top of it: iptables --version reports (nf_tables).", source: CONS8 },
+    { emoji: "🌳", title: "No more Btrfs", text: "RHEL 8 dropped Btrfs entirely, including btrfs-progs and snapper, and Kickstart no longer accepts it.", source: CONS8 },
+    { emoji: "🔐", title: "LUKS2 by default", text: "New encrypted volumes in RHEL 8 use the LUKS2 format instead of LUKS1.", source: CONS8 },
   ],
   releases: [
     {
@@ -1638,7 +1643,11 @@ const OCP = {
     { emoji: "✋", title: "An upgrade needs a nod", text: "Every OpenShift 4.13 cluster needs an administrator acknowledgment before updating to 4.14, to help prevent problems with a removed Kubernetes API.", source: VO("4.14") },
     { emoji: "⏸️", title: "Installing older Operators", text: "OpenShift 4.14 lets you choose an older Operator version in the web console. Use manual update approval or it immediately updates to the latest version in its channel.", source: VO("4.14") },
     { emoji: "🕸️", title: "OpenShift SDN steps aside", text: "OpenShift SDN was deprecated in 4.14 and stopped being an option for new installations in 4.15. OVN-Kubernetes is an alternative.", source: VO("4.15") },
-    { emoji: "💤", title: "A longer cluster nap", text: "OpenShift 4.18 extended the cluster hibernation window from 30 to 90 days while still expecting a successful recovery.", source: VO("4.18") }
+    { emoji: "💤", title: "A longer cluster nap", text: "OpenShift 4.18 extended the cluster hibernation window from 30 to 90 days while still expecting a successful recovery.", source: VO("4.18") },
+    { emoji: "🧱", title: "A heads-up about iptables", text: "From 4.16, pods that create iptables rules get an event warning that iptables won't be available in RHEL 10, suggesting nftables or eBPF.", source: VO("4.16") },
+    { emoji: "📏", title: "Metrics Server takes over", text: "OpenShift 4.16 installs Metrics Server for the metrics.k8s.io API, in place of the deprecated Prometheus Adapter.", source: VO("4.16") },
+    { emoji: "🖼️", title: "Image mode for OpenShift", text: "On-cluster layering was renamed image mode for OpenShift and became generally available in 4.19.", source: VO("4.19") },
+    { emoji: "🧭", title: "One console for everyone", text: "OpenShift 4.19 merged the web console's perspectives: there's no separate Developer perspective by default, and every feature is discoverable to all users.", source: VO("4.19") },
   ],
   releases: [
     { version: "4.13", date: "2023-05-17", meta: [["Kubernetes", "1.26"], ["RHCOS", "RHEL 9.2"]],
@@ -2517,6 +2526,17 @@ window.DATA = {
     { emoji: "📦", product: "rhel10", title: "A lighter DNF download", text: "DNF no longer downloads the large repository file lists by default, saving space and time. It can load them when a command needs them.", source: "https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/10/whats_new-rhel_10_0_new_features_and_enhancements_software_management" },
     { emoji: "📬", product: "rhel10", title: "Postfix changes database", text: "Postfix now defaults to LMDB instead of Berkeley DB, which is not available in RHEL 10. Existing Berkeley DB databases must be converted when upgrading.", source: "https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/10/whats_new-rhel_10_0_new_features_and_enhancements_infrastructure_services" },
     { emoji: "🧰", product: "rhel10", title: "RAID checks on schedule", text: "The raid-check service is enabled by default, scheduling periodic RAID consistency checks without manual setup.", source: "https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/10/whats_new-rhel_10_0_new_features_and_enhancements_file_systems_and_storage" },
+    { emoji: "⏎", product: "rhel", title: "No Sign In button", text: "The RHEL 9 login screen dropped its Sign In button: type your password and press Enter.", source: CONS9 },
+    { emoji: "🗜️", product: "rhel", title: "cramfs makes way for squashfs", text: "RHEL 9 removed the cramfs kernel module. squashfs is the replacement for compressed read-only file systems.", source: CONS9 },
+    { emoji: "🔒", product: "rhel", title: "Mandatory locking is gone", text: "RHEL 9 no longer supports mandatory file locking, so the mand mount option is ignored.", source: CONS9 },
+    { emoji: "🧬", product: "rhel10", title: "zlib-ng under the hood", text: "RHEL 10 replaces the classic zlib package with zlib-ng-compat, a compatible drop-in from the zlib-ng project.", source: CONS10 },
+    { emoji: "🧩", product: "rhel10", title: "Firmware in pieces", text: "linux-firmware is split into vendor packages in RHEL 10, such as amd-gpu-firmware and intel-gpu-firmware.", source: CONS10 },
+    { emoji: "⚡", product: "rhel10", title: "TuneD runs power profiles", text: "power-profiles-daemon is replaced by tuned-ppd, which offers the same power profiles through TuneD.", source: CONS10 },
+    { emoji: "🔎", product: "rhel10", title: "locate, rewritten", text: "RHEL 10 replaces mlocate with plocate, a newer implementation of the locate command.", source: CONS10 },
+    { emoji: "🗓️", product: "ocpv", title: "Three years on one release", text: "From 4.22, OpenShift Virtualization supports a 36-month cluster lifecycle with optional Extended Upgrade Support add-ons.", source: VN("4.22") },
+    { emoji: "🔌", product: "ocpv", title: "VMs that speak Redfish", text: "KubeVirt Redfish, GA in 5.0, exposes VMs through the standard Redfish API, so their power state, boot settings and virtual media can be managed like a server's.", source: VN("5.0") },
+    { emoji: "🖱️", product: "ocpv", title: "USB for VMs", text: "Since 4.17, cluster administrators can expose host USB devices so virtual machines can use them.", source: VN("4.17") },
+    { emoji: "🖥️", product: "ocpv", title: "One seat at the VNC console", text: "virtctl's --preserve-session flag, added in 4.21, stops a second connection from taking over an open VNC console.", source: VN("4.21") },
   ].concat(RHEL8.tidbits.map(t => ({ ...t, product: "rhel8" }))),
   legacy: LEGACY,
   more: { rhel10: MORE_RHEL10, rhel: MORE_RHEL9, rhel8: MORE_RHEL8, ocpv: MORE_OCPV },
