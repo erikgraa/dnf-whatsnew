@@ -5,10 +5,6 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
-### Fixed
-
-- 🎨 Light theme: the release feature lists, GA/TP badges and source chips are back to dark text with green and amber badges. Removing the quiz styles had left their selectors attached to the red area-badge rule.
-
 ## [0.8.0] - 2026-12-06
 
 ### Security
@@ -27,6 +23,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 - 🧪 CI checks every Shell, Ansible and YAML snippet: `bash -n`, ShellCheck, yamllint and `ansible-playbook --syntax-check`, with failures named after the release and slide. `npm run check-snippets` runs the shell part locally.
 - 💡 19 more sourced tidbits (75 in all, 14–16 per product): RHEL 8, 9 and 10 changes from Red Hat's *Considerations in adopting* guides, plus OpenShift and OpenShift Virtualization facts from their release notes.
 - 🔴 **New since your last visit**: releases you haven't seen get a red dot on the release strip, their product tab and timeline cards (“New”), and the hero lists them with a “Mark all as seen” link. A release counts as seen once its slides have been on screen for a moment. It tracks which releases you've seen rather than a date, so releases added to the site after their release date still show. Remembered in this browser only; nothing on a first visit, and nothing if storage is blocked.
+- 🟢 The footer shows whether the site is being kept up to date: green **Up to date** when the release-watch pipeline checked for new releases within the last week (amber **Not checked lately** otherwise), linking to its runs. The site now redeploys after each successful pipeline run. Copies the pipeline doesn't check, like a local build or the container, show their build date instead. The version number sits in a box.
 
 ### Changed
 
@@ -58,6 +55,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 - ⏯️ Slide autoplay pauses while the tab is in the background and resumes when you come back.
 - 📋 The API page's Copy buttons work without a clipboard (they select the command instead).
 - 🧹 Tidbit emoji are escaped like every other field, and search no longer reads the deprecated `navigator.platform`.
+- 🎨 Light theme: the release feature lists, GA/TP badges and source chips are back to dark text with green and amber badges. Removing the quiz styles had left their selectors attached to the red area-badge rule.
 
 ### Removed
 

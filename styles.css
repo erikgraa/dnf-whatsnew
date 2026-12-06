@@ -613,3 +613,15 @@ html[data-theme="light"] .lc-status.s-ext { color: #8a1c1c; border-color: #d98c8
 .seen-note small { font-size: .78rem; }
 .linklike { font: inherit; color: var(--red); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 2px; }
 .tlp-new { font: 700 .62rem var(--mono); text-transform: uppercase; letter-spacing: .06em; color: #fff; background: var(--red); border-radius: 999px; padding: 2px 7px; margin-left: 8px; vertical-align: 3px; }
+
+/* Footer: version box and pipeline status (footer.js) */
+.ver-box { display: inline-block; font: 600 .78rem var(--mono); color: var(--text) !important; text-decoration: none; border: 1px solid var(--line); background: var(--bg-2); border-radius: 6px; padding: 1px 7px; vertical-align: 1px; }
+.ver-box:hover { border-color: var(--red); }
+.site-status { display: inline-flex; align-items: center; gap: 6px; font-size: .82rem; color: var(--muted); text-decoration: none; border: 1px solid var(--line); border-radius: 999px; padding: 1px 9px 1px 7px; vertical-align: 1px; }
+.site-status small { font-size: .76rem; color: var(--muted); }
+.site-status .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--muted); }
+.site-status.ok { color: var(--ga); border-color: color-mix(in srgb, var(--ga) 45%, transparent); background: color-mix(in srgb, var(--ga) 10%, transparent); }
+.site-status.ok .dot { background: var(--ga); }
+.site-status.stale { color: var(--tp); border-color: color-mix(in srgb, var(--tp) 45%, transparent); background: color-mix(in srgb, var(--tp) 10%, transparent); }
+.site-status.stale .dot { background: var(--tp); }
+a.site-status:hover { text-decoration: underline; }

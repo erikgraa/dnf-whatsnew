@@ -67,7 +67,11 @@ const out = (rel, data) => {
   fs.mkdirSync(path.dirname(f), { recursive: true });
   fs.writeFileSync(f, typeof data === "string" ? data : JSON.stringify(data, null, 2) + "\n");
 };
-out("version.js", `window.SITE_VERSION = "${VERSION}";\ndocument.querySelectorAll("[data-version]").forEach(e => (e.textContent = "v" + window.SITE_VERSION));\n`);
+// Footer status (footer.js): CHECKED_AT is when the release-watch pipeline last succeeded and DATA_UPDATED
+// when data.js last changed; the Pages deploy sets both. Anything that isn't a date is dropped.
+const isoOrNull = v => (v && !isNaN(Date.parse(v)) ? new Date(v).toISOString() : null);
+const STATUS = { checked: isoOrNull(process.env.CHECKED_AT), dataUpdated: isoOrNull(process.env.DATA_UPDATED), built: new Date().toISOString() };
+out("version.js", `window.SITE_VERSION = "${VERSION}";\nwindow.SITE_STATUS = ${JSON.stringify(STATUS)};\ndocument.querySelectorAll("[data-version]").forEach(e => (e.textContent = "v" + window.SITE_VERSION));\n`);
 fs.rmSync(path.join(ROOT, "api"), { recursive: true, force: true });
 fs.rmSync(path.join(ROOT, "feeds"), { recursive: true, force: true });
 fs.rmSync(path.join(ROOT, "r"), { recursive: true, force: true });
