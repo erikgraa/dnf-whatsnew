@@ -89,7 +89,7 @@
     const kind = i.feature
       ? (i.status && i.status !== "GA" ? `<span class="badge tp">Tech Preview</span>` : "")
       : `<span class="badge kind ${kindClass(i.kind)}">${esc(i.kind)}</span>`;
-    return `<li><div class="more-badges"><a class="up-rel" href="${esc(i.href)}" title="Open in the ${esc(i.r.version)} slides">${esc(i.r.version)}</a>${kind}${i.area ? `<span class="badge">${esc(i.area)}</span>` : ""}</div>
+    return `<li><div class="more-badges"><a class="up-rel" href="${esc(i.href)}" title="Open in the ${esc(i.r.version)} slides">${esc(i.r.version)}</a>${kind}${i.area ? `<span class="badge area">${esc(i.area)}</span>` : ""}</div>
       <div class="more-body"><h4>${esc(i.title)}</h4><p>${esc(i.text)}</p></div>
       ${i.source ? `<a class="more-src" href="${esc(i.source)}" target="_blank" rel="noopener" title="Source" aria-label="Source for ${esc(i.title)}">${LINK_ICON}</a>` : ""}</li>`;
   }
