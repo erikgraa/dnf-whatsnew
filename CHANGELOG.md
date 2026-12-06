@@ -5,32 +5,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [0.8.0] - 2026-12-06
+
 ### Security
 
 - 🛡️ The container sends security headers on every response (Content-Security-Policy with `script-src 'self'`, X-Content-Type-Options, Referrer-Policy, X-Frame-Options, Permissions-Policy), including the API and feeds, and no longer advertises the nginx version. The four inline scripts moved into `api.js` and `redirect.js` so the policy needs no `unsafe-inline` for scripts.
 - 🔒 `start.sh` only accepts a plain `http(s)://` `SITE_URL` (letters, digits and `. : / _ ~ % -`) and stops with a clear message otherwise; the URLs it replaces are regex-escaped, so a dot no longer matches any character.
-
-### Added
-
-- 🔴 **New since your last visit**: releases you haven't seen get a red dot on the release strip, their product tab and timeline cards (“New”), and the hero lists them with a “Mark all as seen” link. A release counts as seen once its slides have been on screen for a moment. It tracks which releases you've seen rather than a date, so releases added to the site after their release date still show. Remembered in this browser only; nothing on a first visit, and nothing if storage is blocked.
-
-### Fixed
-
-- ⌨️ Every tab group (RHEL 10/9/8, the release strip, Shell/Ansible/YAML, the timeline's family and view switches) works with the keyboard: arrow keys and Home/End move between tabs, only the selected tab is in the Tab order, and arrows inside a tab group no longer change slides. Tabs point to what they control (`aria-controls`).
-- ⏯️ Slide autoplay pauses while the tab is in the background and resumes when you come back.
-- 📋 The API page's Copy buttons work without a clipboard (they select the command instead).
-- 🧹 Tidbit emoji are escaped like every other field, and search no longer reads the deprecated `navigator.platform`.
-
-### Changed
-
-- 🏷️ Every feature has a GA or Tech Preview status, checked against its release notes: all 45 OpenShift Virtualization features (43 GA; the OCI, GCP and IBM Z previews in 4.18 are Tech Preview) and RHEL 10's command-line assistant (GA). The validator now requires a status.
-- 🪦 OpenShift Virtualization 5.0's “RHEL 7 and RHEL 8 machine types deprecated” moved from a feature slide to a Deprecated “Also in” item, so it shows on the deprecations page and in the upgrade planner.
-
-### Removed
-
-- 🧠 The quiz. No page showed it any more; its questions, code and styles are gone, and the link-preview card lists the upgrade planner instead.
-
-## [0.8.0] - 2026-12-06
 
 ### Added
 
@@ -41,6 +21,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 - 📚 34 sourced removals backfilled from Red Hat's *Considerations in adopting RHEL 9* and *RHEL 10* guides (16 for 9.0, 18 for 10.0), so the upgrade planner's Removed list covers the major-version jumps. Items can carry a `replacement` (shown as “Use instead”) and an `id` that links a deprecation to its removal; the validator checks both.
 - 📝 New-release issues ask for every notable item from the release notes' deprecated and removed chapters.
 - 🧪 CI checks every Shell, Ansible and YAML snippet: `bash -n`, ShellCheck, yamllint and `ansible-playbook --syntax-check`, with failures named after the release and slide. `npm run check-snippets` runs the shell part locally.
+- 💡 19 more sourced tidbits (75 in all, 14–16 per product): RHEL 8, 9 and 10 changes from Red Hat's *Considerations in adopting* guides, plus OpenShift and OpenShift Virtualization facts from their release notes.
+- 🔴 **New since your last visit**: releases you haven't seen get a red dot on the release strip, their product tab and timeline cards (“New”), and the hero lists them with a “Mark all as seen” link. A release counts as seen once its slides have been on screen for a moment. It tracks which releases you've seen rather than a date, so releases added to the site after their release date still show. Remembered in this browser only; nothing on a first visit, and nothing if storage is blocked.
 
 ### Changed
 
@@ -54,6 +36,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 - 🔗 "Also in" sources are a small link icon instead of a labelled chip; hover to see the source name.
 - 🔀 Tidbits appear in random order, six at a time, with a button to deal another set.
 - 🤖 A weekly pipeline job asks the Copilot coding agent for more sourced tidbits when a product has fewer than 10, aiming for 10–20. New-release issues also ask for 2–3 tidbits. The validator checks tidbit fields and duplicate titles.
+- 🏷️ Every feature has a GA or Tech Preview status, checked against its release notes: all 45 OpenShift Virtualization features (43 GA; the OCI, GCP and IBM Z previews in 4.18 are Tech Preview) and RHEL 10's command-line assistant (GA). The validator now requires a status.
+- 🪦 OpenShift Virtualization 5.0's “RHEL 7 and RHEL 8 machine types deprecated” moved from a feature slide to a Deprecated “Also in” item, so it shows on the deprecations page and in the upgrade planner.
 
 ### Fixed
 
@@ -66,6 +50,14 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 - 📋 Snippets that were config files in the Shell tab (Podman Quadlet in 8.8, an Image Builder blueprint in 8.5, `cockpit.conf` in 8.2) now write the file with a heredoc, so they work when pasted into a terminal.
 - 🎨 Upgrade planner: area badges use the same style as on the slides instead of the grey used for “Removed”.
 - 🧭 The “Show older” toggle no longer shows in the timeline's Support view, and Tidbits is in the nav on every page.
+- ⌨️ Every tab group (RHEL 10/9/8, the release strip, Shell/Ansible/YAML, the timeline's family and view switches) works with the keyboard: arrow keys and Home/End move between tabs, only the selected tab is in the Tab order, and arrows inside a tab group no longer change slides. Tabs point to what they control (`aria-controls`).
+- ⏯️ Slide autoplay pauses while the tab is in the background and resumes when you come back.
+- 📋 The API page's Copy buttons work without a clipboard (they select the command instead).
+- 🧹 Tidbit emoji are escaped like every other field, and search no longer reads the deprecated `navigator.platform`.
+
+### Removed
+
+- 🧠 The quiz. No page showed it any more; its questions, code and styles are gone, and the link-preview card lists the upgrade planner instead.
 
 ## [0.7.1] - 2026-12-03
 
