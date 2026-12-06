@@ -16,6 +16,8 @@
 }
 
 * { box-sizing: border-box; }
+/* Author display rules (flex, grid…) would otherwise override the hidden attribute. */
+[hidden] { display: none !important; }
 html { scroll-behavior: smooth; }
 body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--body); line-height: 1.55; }
 a { color: var(--link, #ff6b6b); }
@@ -411,7 +413,6 @@ a.tlp-card:hover { transform: translateY(-2px); border-color: var(--c); }
 kbd { font: 600 .66rem var(--mono); color: var(--muted); background: var(--bg-3); border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 6px; padding: 1px 6px; }
 body.sp-open { overflow: hidden; }
 .sp { position: fixed; inset: 0; z-index: 100; background: rgba(5,5,6,.72); backdrop-filter: blur(6px); display: flex; justify-content: center; align-items: flex-start; padding: 12vh 16px 16px; }
-.sp[hidden] { display: none; }
 .sp-box { width: min(720px, 100%); max-height: 72vh; display: flex; flex-direction: column; background: var(--bg-2); border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 30px 80px rgba(0,0,0,.6), 0 0 0 1px rgba(238,0,0,.15); overflow: hidden; }
 .sp-box input { width: 100%; background: transparent; border: 0; border-bottom: 1px solid var(--line); color: var(--text); font: 500 1.05rem var(--body); padding: 18px 20px; outline: none; }
 .sp-box input::-webkit-search-cancel-button { display: none; }
@@ -534,7 +535,6 @@ html[data-theme="light"] .lc-status.s-ext { color: #8a1c1c; border-color: #d98c8
 .up-rel:hover { border-color: var(--red); color: var(--red); }
 .up-empty { color: var(--muted); font-style: italic; margin: 8px 0 0; }
 .up-areas { margin: 12px 0 4px; }
-.more-list li[hidden] { display: none; } /* .more-list li sets display: grid, which would override [hidden] */
 .up-more { border-top: 1px solid var(--line); padding: 12px 0; }
 .up-more summary { cursor: pointer; font: 600 .95rem var(--display); display: flex; align-items: center; gap: 10px; }
 .up-more[open] summary { margin-bottom: 6px; }

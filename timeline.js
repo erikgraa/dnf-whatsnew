@@ -55,6 +55,10 @@
     document.querySelectorAll("[data-view]").forEach(b => b.setAttribute("aria-selected", b.dataset.view === state.view));
     $("#tlpAccent").textContent = state.view === "support" ? "support" : "timeline";
     $("#tlpTitle").textContent = F.title;
+    // Releases and Tidbits in the nav go to the family being viewed.
+    const page = state.family === "openshift" ? "openshift.html" : "index.html";
+    $("#navReleases")?.setAttribute("href", page + "#releases");
+    $("#navTidbits")?.setAttribute("href", page + "#tidbits");
     $("#tlpLede").textContent = F.lede;
     document.title = `dnf whatsnew · ${F.title} timeline`;
   }
