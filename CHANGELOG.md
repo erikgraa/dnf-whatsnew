@@ -5,6 +5,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+### Added
+
+- 🔴 **New since your last visit**: releases you haven't seen get a red dot on the release strip, their product tab and timeline cards (“New”), and the hero lists them with a “Mark all as seen” link. A release counts as seen once its slides have been on screen for a moment. It tracks which releases you've seen rather than a date, so releases added to the site after their release date still show. Remembered in this browser only; nothing on a first visit, and nothing if storage is blocked.
+
 ### Changed
 
 - 🏷️ Every feature has a GA or Tech Preview status, checked against its release notes: all 45 OpenShift Virtualization features (43 GA; the OCI, GCP and IBM Z previews in 4.18 are Tech Preview) and RHEL 10's command-line assistant (GA). The validator now requires a status.
