@@ -81,7 +81,7 @@
     const rel = (r, tail) => `${F.page}#release=${r.key}/${r.version}/${tail}`;
     return rs.flatMap(r => [
       ...r.features.map((f, i) => ({ feature: true, status: f.status, title: f.title, text: f.why, area: f.area, source: f.source, r, href: rel(r, i + 1) })),
-      ...(((D.more || {})[r.key] || {})[r.version] || []).map(m => ({ kind: m.kind, title: m.title, text: m.text, area: m.area, source: m.source, r, href: rel(r, "more") })),
+      ...(((D.more || {})[r.key] || {})[r.version] || []).map(m => ({ kind: m.kind, title: m.title, text: m.text, area: m.area, source: m.source, replacement: m.replacement, r, href: rel(r, "more") })),
     ]);
   }
 
@@ -90,7 +90,7 @@
       ? (i.status && i.status !== "GA" ? `<span class="badge tp">Tech Preview</span>` : "")
       : `<span class="badge kind ${kindClass(i.kind)}">${esc(i.kind)}</span>`;
     return `<li><div class="more-badges"><a class="up-rel" href="${esc(i.href)}" title="Open in the ${esc(i.r.version)} slides">${esc(i.r.version)}</a>${kind}${i.area ? `<span class="badge area">${esc(i.area)}</span>` : ""}</div>
-      <div class="more-body"><h4>${esc(i.title)}</h4><p>${esc(i.text)}</p></div>
+      <div class="more-body"><h4>${esc(i.title)}</h4><p>${esc(i.text)}</p>${i.replacement ? `<p class="up-use">Use instead: <b>${esc(i.replacement)}</b></p>` : ""}</div>
       ${i.source ? `<a class="more-src" href="${esc(i.source)}" target="_blank" rel="noopener" title="Source" aria-label="Source for ${esc(i.title)}">${LINK_ICON}</a>` : ""}</li>`;
   }
 
@@ -148,7 +148,7 @@
       ${hops.length ? `<section class="up-sec lp" id="up-leapp"></section>` : ""}
       <nav class="up-jump" aria-label="Sections">${[["up-removed", "Removed", removed.length], ["up-deprecated", "Deprecated", deprecated.length], ["up-security", "Security", security.length], ["up-new", "New features", feats.length], ...(other.length ? [["up-other", "Other changes", other.reduce((n, [, l]) => n + l.length, 0)]] : [])]
         .map(([id, l, n]) => `<button type="button" data-jump="${id}">${l} <b>${n}</b></button>`).join("")}</nav>
-      ${section("up-removed", "Removed", "Gone after the upgrade. Check that nothing you depend on is here.", removed, "Nothing removed that this site covers. Still check the release notes' <i>Removed functionality</i> chapter.")}
+      ${section("up-removed", "Removed", `Gone after the upgrade. Check that nothing you depend on is here. <a href="deprecations.html#${state.fam}">Every deprecation and removal →</a>`, removed, "Nothing removed that this site covers. Still check the release notes' <i>Removed functionality</i> chapter.")}
       ${section("up-deprecated", "Deprecated", "Still there, but on the way out. Plan replacements now.", deprecated, "Nothing deprecated that this site covers. Still check the release notes' <i>Deprecated functionality</i> chapter.")}
       ${section("up-security", "Security changes", "", security, "No security changes listed separately. Security features are under New features.")}
       <section class="up-sec" id="up-new"><h2>New features <span class="up-n">${feats.length}</span></h2>

@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0b0c">
+  <script src="theme.js"></script>
+  <title>dnf whatsnew · Deprecations</title>
+  <link rel="icon" type="image/svg+xml" href="logos/11-prompt-point-one-small.svg">
+  <meta name="description" content="Everything deprecated or removed in RHEL and OpenShift releases, with when it happened and what to use instead.">
+  <link rel="canonical" href="https://news.rh.graa.dev/deprecations.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="dnf whatsnew">
+  <meta property="og:title" content="dnf whatsnew · Deprecations">
+  <meta property="og:description" content="Everything deprecated or removed in RHEL and OpenShift, with what to use instead.">
+  <meta property="og:url" content="https://news.rh.graa.dev/deprecations.html">
+  <meta property="og:image" content="https://news.rh.graa.dev/og/timeline.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="dnf whatsnew · Deprecations">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@400;500;700;900&family=Red+Hat+Mono:wght@400;500&family=Red+Hat+Text:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="alternate" type="application/rss+xml" title="dnf whatsnew (RSS)" href="feed.xml">
+  <link rel="alternate" type="application/feed+json" title="dnf whatsnew (JSON Feed)" href="feed.json">
+</head>
+<body>
+  <nav class="topnav">
+    <a class="brand" href="index.html" aria-label="dnf whatsnew"><img src="logos/11-prompt-point-one.svg" alt="" width="28" height="28"><span class="brand-cmd"><span class="prompt">$</span> dnf <b>whatsnew</b><span class="cursor" aria-hidden="true"></span></span></a>
+    <div class="navlinks">
+      <a href="index.html#releases">Releases</a>
+      <a href="index.html#tidbits">Tidbits</a>
+      <a href="timeline.html">Timeline</a>
+      <a href="upgrade.html">Upgrade</a>
+      <a href="api.html">API &amp; feeds</a>
+      <a class="nav-switch" href="openshift.html">OpenShift →</a>
+    </div>
+  </nav>
+  <header class="hero hero-slim">
+    <div class="hero-glow" aria-hidden="true"></div>
+    <div class="hero-content">
+      <p class="eyebrow">On the way out</p>
+      <h1><span id="dpTitle">RHEL</span> <span class="accent">deprecations</span></h1>
+      <p class="lede">Everything this site tracks as deprecated or removed, newest first, with what to use instead. When a deprecation was later removed, both steps are on one row. Planning a specific upgrade? Use the <a href="upgrade.html">upgrade planner</a>.</p>
+      <div class="tlp-fams" id="dpFam" role="group" aria-label="Product"></div>
+    </div>
+  </header>
+
+  <main>
+    <section class="section dp">
+      <div class="up-warn" role="note"><b>⚠️ Not a complete list.</b> These are the deprecations and removals this site summarizes. The official release notes (<i>Deprecated functionality</i> and <i>Removed functionality</i>) and the <i>Considerations in adopting RHEL</i> guides have every one.</div>
+      <div class="dp-tools">
+        <label class="dp-search"><span class="sr-only">Search</span><input id="dpQ" type="search" placeholder="Search, e.g. NIS, runc, VNC" autocomplete="off"></label>
+        <label class="dp-on">I'm on <select id="dpOn"></select></label>
+        <span class="dp-count" id="dpCount" aria-live="polite"></span>
+      </div>
+      <div class="more-filters" id="dpStatus" role="group" aria-label="Status"></div>
+      <div class="more-filters dp-areas" id="dpAreas" role="group" aria-label="Area"></div>
+      <ul class="more-list dp-list" id="dpList"></ul>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Built from the release notes and <i>Considerations in adopting RHEL</i> guides linked on each item. Not a complete list. Unofficial community summary. Red Hat, RHEL and OpenShift are trademarks of Red Hat, Inc.</p>
+    <p class="footer-meta"><code>dnf whatsnew</code> <a href="https://github.com/erikgraa/dnf-whatsnew/blob/main/CHANGELOG.md" title="Changelog"><span data-version></span></a> · <a href="deprecations.html">Deprecations</a> · <a href="api.html">API &amp; feeds</a> · <a href="feed.xml">RSS</a> · Press <kbd>/</kbd> to search</p>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="deprecations.js"></script>
+  <script src="search.js"></script>
+  <script src="version.js"></script>
+</body>
+</html>
