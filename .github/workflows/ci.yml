@@ -33,6 +33,8 @@ jobs:
           curl -fsS http://localhost:8080/api/v1/latest.json | grep -q "https://example.org/"
           curl -fsS http://localhost:8080/ | grep -q 'content="https://example.org/og/rhel.png"'
           curl -fsSI http://localhost:8080/api/v1/latest.json | grep -qi "access-control-allow-origin"
+          curl -fsS http://localhost:8080/r/rhel10/10.0.html | grep -q 'og:url" content="https://example.org/r/rhel10/10.0.html"'
+          curl -fsS http://localhost:8080/r/rhel10/10.0.html | grep -q 'index.html#release=rhel10/10.0'
   snippets:
     # Every Shell, Ansible and YAML snippet in data.js gets copied into terminals and playbooks, so check them.
     # Required: shell syntax (bash -n), YAML that parses (yamllint errors), Ansible plays that pass --syntax-check.

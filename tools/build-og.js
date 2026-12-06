@@ -1,6 +1,9 @@
 #!/usr/bin/env node
 // Renders the social preview cards (og/<page>.png, 1200x630) from tools/og/card.html
 // with a headless Chromium browser. Set CHROME to override the browser path.
+// Also renders one card per release (og/r/<product>-<version>.png) for the share pages that
+// tools/build-feeds.js writes to r/. Those images aren't committed: the Pages deploy renders them.
+// Pass --pages-only to skip them.
 const { execFileSync } = require("child_process");
 const fs = require("fs");
 const path = require("path");
@@ -36,4 +39,27 @@ for (const page of ["rhel", "openshift", "timeline", "api"]) {
   ], { stdio: "ignore" });
   if (!fs.existsSync(out) || fs.statSync(out).size < 10000) throw new Error(`Failed to render ${out}`);
   console.log(`og/${page}.png`);
+}
+
+if (!process.argv.includes("--pages-only")) {
+  global.window = {};
+  require(path.join(root, "data.js"));
+  const D = window.DATA;
+  const SLUG = { rhel10: "rhel10", rhel: "rhel9", rhel8: "rhel8", ocp: "openshift", ocpv: "openshift-virtualization" };
+  fs.rmSync(path.join(outDir, "r"), { recursive: true, force: true });
+  fs.mkdirSync(path.join(outDir, "r"), { recursive: true });
+  let n = 0;
+  for (const [key, slug] of Object.entries(SLUG)) {
+    for (const r of D[key] || []) {
+      const out = path.join(outDir, "r", `${slug}-${r.version}.png`);
+      execFileSync(browser, [
+        "--headless=new", "--disable-gpu", "--no-sandbox", "--hide-scrollbars",
+        "--allow-file-access-from-files", "--window-size=1200,630",
+        "--virtual-time-budget=5000", `--screenshot=${out}`, `${card}?r=${key}/${r.version}`
+      ], { stdio: "ignore" });
+      if (!fs.existsSync(out) || fs.statSync(out).size < 10000) throw new Error(`Failed to render ${out}`);
+      n++;
+    }
+  }
+  console.log(`og/r/: ${n} release cards`);
 }
