@@ -5,6 +5,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+### Added
+
+- 🧭 **The gist of an OpenShift update** and **of an OpenShift Virtualization update** in the upgrade planner, next to the existing Leapp walkthrough: animated, clearly labelled mock terminals covering planning the path (Update Graph and channel), preparing (cluster health, etcd backup, API removals), starting and monitoring the update (`oc adm upgrade`, `oc adm upgrade status`) and verifying it. For Virtualization: Operator channel and approval, how VMs pick up updates by live migration, the CSV phase and outdated workloads. Each stage links to Red Hat's update guide for the target release, with the EUS and 4.x → 5.0 cases called out.
+- 🔗 Every release's cover slide links to the planner: **Plan an update to 4.18 →** (or **Plan an upgrade to 10.1 →**), starting from the newest earlier release that had shipped by then.
+
 ## [0.9.0] - 2026-12-06
 
 ### Security

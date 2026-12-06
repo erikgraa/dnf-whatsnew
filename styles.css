@@ -624,3 +624,9 @@ html[data-theme="light"] .lc-status.s-ext { color: #8a1c1c; border-color: #d98c8
 .site-status.stale { color: var(--tp); border-color: color-mix(in srgb, var(--tp) 45%, transparent); background: color-mix(in srgb, var(--tp) 10%, transparent); }
 .site-status.stale .dot { background: var(--tp); }
 a.site-status:hover { text-decoration: underline; }
+
+/* Walkthrough: an optional extra link per stage (e.g. the Update Graph) next to the guide */
+.lp-links { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; flex-basis: 100%; }
+.lp-links .lp-guide { flex-basis: auto; }
+@media (max-width: 700px) { .lp-links { align-items: flex-start; } }
+a.share-btn { text-decoration: none; display: inline-block; }
