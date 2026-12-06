@@ -5,6 +5,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [0.8.0] - 2026-12-06
+
 ### Added
 
 - 🧭 **Upgrade planner** (`upgrade.html`): pick two RHEL, OpenShift or OpenShift Virtualization versions and see every release in between, with removals and deprecations first, then security changes, new features (filterable by area) and other changes. RHEL upgrades across major versions show the Leapp steps. Shareable as `upgrade.html#from=rhel8/8.10&to=rhel10/10.1`.
@@ -12,6 +14,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ### Changed
 
+- 📐 Tighter layout: the hero lines up with the content column, sections sit closer together, and on phones the stats are a 2×2 grid, the RHEL 10 / 9 / 8 tabs stay on one line and the top bar fades to show it scrolls.
+- 🏷️ Feature status is always `GA` or `Tech Preview` (no more `TP`), in the API, feeds and search. The validator rejects anything else.
 - 🖼️ New logo, **Prompt Point One** (`>.1`): a shell prompt and “.1”, with the red dot as both the “new” badge and the decimal point of a minor release. A simplified `>.` version is used as the favicon, and a light version in the light theme. Link-preview images re-rendered.
 - 💡 Tidbits follow the selected version: switching between RHEL 10, 9 and 8 (or OpenShift and OpenShift Virtualization) shows tidbits for that product. Search results link straight to the right set. Two new OpenShift Virtualization tidbits.
 - 🏷️ RHEL codenames (Coughlan, Plow, Ootpa…) are shown on the releases page and on every timeline card.
@@ -23,6 +27,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ### Fixed
 
+- 🧭 The page no longer jumps past the hero on first load (the release strip scrolled the whole window).
+- ♿ Slides that aren't showing are out of the tab order and hidden from screen readers.
+- 📋 Copy buttons work on plain-HTTP origins: if the clipboard isn't available, the code is selected and you're asked to press Ctrl/⌘+C.
+- 📝 New-release issues have their full checklist again (two unescaped backticks blanked the tidbits line).
+- 🔎 The upgrade planner's area filter hides the features it should.
 - 🎛️ The header logo has a light-mode version without the dark tile.
 
 ## [0.7.1] - 2026-12-03
@@ -77,7 +86,8 @@ First public release. 🎉
 - 📦 Rootless UBI 9 nginx container image (amd64 and arm64) with `X.Y.Z`, `X.Y`, `stable`, `latest` and `edge` tags. `SITE_URL` rewrites feed links at startup.
 - 🔄 CI, GitHub Pages deploy, image release workflow, and a daily upstream watcher that opens an issue for each new RHEL or OpenShift release.
 
-[Unreleased]: https://github.com/erikgraa/dnf-whatsnew/compare/v0.7.1...HEAD
+[Unreleased]: https://github.com/erikgraa/dnf-whatsnew/compare/v0.8.0...HEAD
+[0.8.0]: https://github.com/erikgraa/dnf-whatsnew/compare/v0.7.1...v0.8.0
 [0.7.1]: https://github.com/erikgraa/dnf-whatsnew/compare/v0.7.0...v0.7.1
 [0.7.0]: https://github.com/erikgraa/dnf-whatsnew/compare/v0.6.1...v0.7.0
 [0.6.1]: https://github.com/erikgraa/dnf-whatsnew/compare/v0.6.0...v0.6.1
