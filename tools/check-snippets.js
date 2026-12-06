@@ -64,7 +64,7 @@ for (const role of roles) {
 }
 
 // --report <shellcheck-json1-file>: turn ShellCheck findings into GitHub annotations named after the slide,
-// plus a summary table for the job page. Warn-only: always exits 0.
+// plus a summary table for the job page. With --strict, exits 1 when there are findings.
 const ri = process.argv.indexOf("--report");
 if (ri > 0) {
   const sc = JSON.parse(fs.readFileSync(process.argv[ri + 1], "utf8") || '{"comments":[]}').comments || [];
@@ -75,15 +75,15 @@ if (ri > 0) {
     // The extracted file has two header lines; report the line number within the snippet itself.
     const where = x ? `${SHORT[x.product]} ${x.version}, slide ${x.slide}: ${x.title}` : file;
     const line = Math.max(1, c.line - 2);
-    console.log(`::warning title=Snippet ${where}::SC${c.code} (snippet line ${line}): ${c.message}`);
+    console.log(`::${process.argv.includes("--strict") ? "error" : "warning"} title=Snippet ${where}::SC${c.code} (snippet line ${line}): ${c.message}`);
     rows.push(`| ${where.replace(/\|/g, "\\|")} | ${line} | [SC${c.code}](https://www.shellcheck.net/wiki/SC${c.code}) | ${c.message.replace(/\|/g, "\\|")} |`);
   }
   const summary = rows.length
-    ? `### ShellCheck: ${rows.length} finding(s) in snippets (warn-only)\n\n| Snippet | Line | Code | Message |\n| --- | --- | --- | --- |\n${rows.join("\n")}\n`
+    ? `### ShellCheck: ${rows.length} finding(s) in snippets\n\n| Snippet | Line | Code | Message |\n| --- | --- | --- | --- |\n${rows.join("\n")}\n`
     : "### ShellCheck: no findings in snippets ✓\n";
   if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, summary);
   console.log(summary);
-  process.exit(0);
+  process.exit(rows.length && process.argv.includes("--strict") ? 1 : 0);
 }
 
 if (process.argv.includes("--list")) {

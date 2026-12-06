@@ -47,7 +47,7 @@ npm run og      # optional: re-render og/*.png link previews (needs Chrome or Ed
 | Workflow | Does |
 | --- | --- |
 | `watch-upstream` | 🕵️ Daily: checks [endoflife.date](https://endoflife.date) and opens an issue for each RHEL/OpenShift release not on the site. Also refreshes the support dates in `lifecycle.js` and opens a PR when they change. Weekly: checks that source links still resolve |
-| `ci` | ✅ Validates data, builds feeds, smoke-tests the container |
+| `ci` | ✅ Validates data, builds feeds, smoke-tests the container, and checks every Shell, Ansible and YAML snippet (`bash -n`, ShellCheck, yamllint, `ansible-playbook --syntax-check`; run the first locally with `npm run check-snippets`) |
 | `pages` | 🌍 Deploys to GitHub Pages on push to `main` |
 | `release` | 📦 Tag `vX.Y.Z` → multi-arch image on GHCR + GitHub release |
 

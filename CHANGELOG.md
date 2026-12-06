@@ -5,6 +5,16 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+### Added
+
+- 🧪 CI checks every Shell, Ansible and YAML snippet: `bash -n`, ShellCheck, yamllint and `ansible-playbook --syntax-check`, with failures named after the release and slide. `npm run check-snippets` runs the shell part locally.
+
+### Fixed
+
+- 📋 Snippets that were config files in the Shell tab (Podman Quadlet in 8.8, an Image Builder blueprint in 8.5, `cockpit.conf` in 8.2) now write the file with a heredoc, so they work when pasted into a terminal.
+- 🎨 Upgrade planner: area badges use the same style as on the slides instead of the grey used for “Removed”.
+- 🧭 The “Show older” toggle no longer shows in the timeline's Support view, and Tidbits is in the nav on every page.
+
 ## [0.8.0] - 2026-12-06
 
 ### Added

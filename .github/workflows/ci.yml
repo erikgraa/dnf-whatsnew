@@ -36,7 +36,7 @@ jobs:
   snippets:
     # Every Shell, Ansible and YAML snippet in data.js gets copied into terminals and playbooks, so check them.
     # Required: shell syntax (bash -n), YAML that parses (yamllint errors), Ansible plays that pass --syntax-check.
-    # Warn-only for now: ShellCheck (annotations + a table on the job summary).
+    # Also required: ShellCheck at warning level (annotations + a table on the job summary).
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -64,8 +64,8 @@ jobs:
             ansible-playbook --syntax-check -i localhost, "$f" >/dev/null 2>err.txt || { fail=1; echo "::error title=Ansible snippet $(sed -n 2p "$f" | cut -c3-)::$(tr '\n' ' ' < err.txt)"; }
           done
           exit $fail
-      - name: ShellCheck (warn-only)
+      - name: ShellCheck
         run: |
           shellcheck --version | head -2
           shellcheck -f json1 -S warning -e SC1091,SC2154 .snippets/shell/*.sh > shellcheck.json || true
-          node tools/check-snippets.js --report shellcheck.json
+          node tools/check-snippets.js --report shellcheck.json --strict

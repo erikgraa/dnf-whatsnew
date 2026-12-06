@@ -237,10 +237,11 @@ sudo oscap xccdf eval --profile e8 --report e8-report.html \\
           source: RN8("8.2") },
         { title: "Web console redesign and session timeout", area: "Management", status: "GA",
           why: "The web console moves to the PatternFly 4 design, and an idle session timeout improves security.",
-          shell: `# /etc/cockpit/cockpit.conf
+          shell: `sudo tee -a /etc/cockpit/cockpit.conf >/dev/null <<'EOF'
 [Session]
-IdleTimeout=15`,
-          note: "IdleTimeout is in minutes. Restart is not needed for new sessions.",
+IdleTimeout=15
+EOF`,
+          note: "IdleTimeout is in minutes. If cockpit.conf already has a [Session] section, add the line there instead. Restart is not needed for new sessions.",
           source: RN8("8.2") },
         { title: "Python 3.8 and Maven 3.6 module streams", area: "Developers", status: "GA",
           why: "Newer Python and Maven versions are available without replacing the default python3.",
@@ -364,10 +365,14 @@ sudo firewall-cmd --reload`,
           source: RN8("8.5") },
         { title: "Image Builder: filesystem customization and installer images", area: "Image builder", status: "GA",
           why: "Blueprints can define the filesystem layout, you can override official repositories, and you can build bootable installer images.",
-          shell: `# In a blueprint .toml file
+          shell: `# Add to your blueprint, then push it
+cat >> my-blueprint.toml <<'EOF'
+
 [[customizations.filesystem]]
 mountpoint = "/var"
-size = 2147483648`,
+size = 2147483648
+EOF
+composer-cli blueprints push my-blueprint.toml`,
           note: "Size is in bytes on 8.5.",
           source: RN8("8.5") },
         { title: "Crypto policies: scopes and wildcards", area: "Security", status: "GA",
@@ -471,15 +476,14 @@ fips-mode-setup --check`,
           source: RN8("8.8") },
         { title: "Podman Quadlet", area: "Containers", status: "Tech Preview",
           why: "You describe a container in a small unit-style file and systemd runs it as a service.",
-          shell: `# /etc/containers/systemd/web.container
+          shell: `sudo tee /etc/containers/systemd/web.container >/dev/null <<'EOF'
 [Container]
 Image=registry.access.redhat.com/ubi8/httpd-24
 PublishPort=8080:8080
 
 [Install]
 WantedBy=multi-user.target
-
-# then
+EOF
 sudo systemctl daemon-reload
 sudo systemctl start web.service`,
           note: "Technology Preview in 8.8. The image and port are examples.",
@@ -2050,7 +2054,7 @@ window.DATA = {
           source: RN("9.6") },
         { title: "New aide and sudo roles; the systemd role manages user units", area: "Automation", status: "GA",
           why: "File-integrity monitoring and per-user services can now be automated with supported roles.",
-          shell: `ls /usr/share/ansible/roles/ | grep -E 'aide|sudo|systemd'`,
+          shell: `ls -d /usr/share/ansible/roles/rhel-system-roles.{aide,sudo,systemd}`,
           source: RN("9.6") },
         { title: "eBPF aligned with kernel 6.12; LLVM 19, Rust 1.84, Go 1.23", area: "Observability", status: "GA",
           why: "The newer eBPF features behind modern tracing and observability tools work on the 5.14 kernel.",
