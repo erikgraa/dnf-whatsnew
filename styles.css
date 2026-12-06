@@ -534,6 +534,7 @@ html[data-theme="light"] .lc-status.s-ext { color: #8a1c1c; border-color: #d98c8
 .up-rel:hover { border-color: var(--red); color: var(--red); }
 .up-empty { color: var(--muted); font-style: italic; margin: 8px 0 0; }
 .up-areas { margin: 12px 0 4px; }
+.more-list li[hidden] { display: none; } /* .more-list li sets display: grid, which would override [hidden] */
 .up-more { border-top: 1px solid var(--line); padding: 12px 0; }
 .up-more summary { cursor: pointer; font: 600 .95rem var(--display); display: flex; align-items: center; gap: 10px; }
 .up-more[open] summary { margin-bottom: 6px; }
