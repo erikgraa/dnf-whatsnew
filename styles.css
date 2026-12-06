@@ -612,3 +612,9 @@ html[data-theme="light"] .lc-status.s-ext { color: #8a1c1c; border-color: #d98c8
 .dp-src { display: flex; gap: 2px; }
 .dp-empty { display: block !important; color: var(--muted); font-style: italic; }
 @media (max-width: 760px) { .dp-list li { grid-template-columns: 1fr; } .dp-count { margin-left: 0; } }
+
+/* Share link on cover slides */
+.share { margin: 14px 0 0; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.share-btn { font: 500 .85rem var(--body); color: var(--text); background: var(--bg-3); border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; cursor: pointer; }
+.share-btn:hover, .share-btn:focus-visible { border-color: var(--red); }
+.share-url { flex: 1 1 220px; font: .8rem var(--mono); color: var(--text); background: var(--bg-2); border: 1px solid var(--line); border-radius: 8px; padding: 6px 8px; }

@@ -111,6 +111,7 @@
           <dl class="cover-meta">${meta.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>
           <ul class="cover-list">${r.features.map((f, i) => `<li><button class="cover-jump" data-jump="${i + 1}">${esc(f.title)}</button>${statusBadge(f.status, true)}</li>`).join("")}</ul>
           ${srcLinks([...r.features.map(f => f.source), !state.product.startsWith("ocp") ? DATES_URL : null])}
+          <p class="share"><button type="button" class="share-btn" data-share>🔗 <span>Copy link to ${esc(r.version)}</span></button><input class="share-url" readonly hidden aria-label="Link to ${esc(r.version)}"></p>
         </div>
       </div>
     </article>`;
@@ -172,6 +173,22 @@
         ${i.source ? `<a class="more-src" href="${esc(i.source)}" target="_blank" rel="noopener" title="Source: ${esc(srcLabel(i.source))}" aria-label="Source: ${esc(srcLabel(i.source))}">${LINK_ICON}</a>` : ""}</li>`).join("");
   }
 
+  // Share link for a release: r/<slug>/<version>.html is a real page with that release's own preview card
+  // (written by tools/build-feeds.js) that forwards to the slides. Relative, so it works on any host.
+  const SLUG = { rhel10: "rhel10", rhel: "rhel9", rhel8: "rhel8", ocp: "openshift", ocpv: "openshift-virtualization" };
+  function shareRelease(btn) {
+    const r = releases()[state.release];
+    const url = new URL(`r/${SLUG[state.product]}/${r.version}.html`, location.href).href;
+    const label = btn.querySelector("span"), input = btn.parentElement.querySelector(".share-url");
+    const flash = t => { label.textContent = t; setTimeout(() => (label.textContent = `Copy link to ${r.version}`), 1600); };
+    const showUrl = () => { input.value = url; input.hidden = false; input.select(); flash("Copy the link below"); };
+    if (navigator.share && matchMedia("(hover: none)").matches) {
+      return navigator.share({ title: `${D.names[state.product]} ${r.version}`, text: r.theme, url }).catch(() => {});
+    }
+    const write = navigator.clipboard?.writeText ? navigator.clipboard.writeText(url) : Promise.reject(new Error("no clipboard"));
+    write.then(() => flash("Link copied ✓"), showUrl);
+  }
+
   function codename() {
     const major = { rhel10: "10", rhel: "9", rhel8: "8" }[state.product];
     return major ? D.legacy?.codenames[major] : null;
@@ -213,6 +230,8 @@
       box.querySelectorAll("[data-tab]").forEach(b => b.setAttribute("aria-selected", b === tab));
       box.querySelectorAll("pre").forEach(p => p.hidden = p.dataset.pane !== tab.dataset.tab);
     }
+    const share = e.target.closest("[data-share]");
+    if (share) return shareRelease(share);
     if (e.target.matches("[data-copy]") && box) {
       const pre = [...box.querySelectorAll("pre")].find(p => !p.hidden);
       const flash = text => { e.target.textContent = text; setTimeout(() => (e.target.textContent = "Copy"), 1400); };

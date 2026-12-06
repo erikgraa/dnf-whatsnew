@@ -24,6 +24,7 @@ const PRODUCTS = [
 
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const pageUrl = (p, v) => `${BASE}/${p.page}#release=${p.key}/${v}`;
+const shareUrl = (p, v) => `${BASE}/r/${p.slug}/${v}.html`;
 const iso = d => new Date(d + "T00:00:00Z").toISOString();
 const rfc822 = d => new Date(iso(d)).toUTCString();
 
@@ -34,6 +35,7 @@ function release(p, r) {
     date: r.date,
     theme: r.theme,
     url: pageUrl(p, r.version),
+    share_url: shareUrl(p, r.version),
     meta: (r.meta || []).map(([label, value]) => ({ label, value })),
     features: r.features.map(f => ({
       title: f.title, area: f.area || null, status: f.status || "GA", why: f.why,
@@ -51,7 +53,7 @@ const products = PRODUCTS.filter(p => D[p.key]).map(p => {
 });
 const all = products.flatMap(p => p.releases.map(r => ({ p, r })))
   .sort((a, b) => b.r.date.localeCompare(a.r.date) || a.p.slug.localeCompare(b.p.slug));
-const summary = ({ p, r }) => ({ product: p.slug, name: p.name, version: r.version, date: r.date, theme: r.theme, url: r.url, features: r.features.map(f => f.title), api: `${BASE}/api/v1/${p.slug}/${r.version}.json` });
+const summary = ({ p, r }) => ({ product: p.slug, name: p.name, version: r.version, date: r.date, theme: r.theme, url: r.url, share_url: r.share_url, features: r.features.map(f => f.title), api: `${BASE}/api/v1/${p.slug}/${r.version}.json` });
 
 function html({ r }) {
   const feats = r.features.map(f => `<li><strong>${esc(f.title)}</strong>${f.status !== "GA" ? ` <em>(${esc(f.status)})</em>` : ""}: ${esc(f.why)} <a href="${esc(f.source)}">Source</a></li>`).join("");
@@ -68,6 +70,7 @@ const out = (rel, data) => {
 out("version.js", `window.SITE_VERSION = "${VERSION}";\ndocument.querySelectorAll("[data-version]").forEach(e => (e.textContent = "v" + window.SITE_VERSION));\n`);
 fs.rmSync(path.join(ROOT, "api"), { recursive: true, force: true });
 fs.rmSync(path.join(ROOT, "feeds"), { recursive: true, force: true });
+fs.rmSync(path.join(ROOT, "r"), { recursive: true, force: true });
 
 const FEED_TITLE = "dnf whatsnew";
 const FEED_DESC = "What's new in each RHEL and OpenShift release, why it matters and how to enable it.";
@@ -84,7 +87,7 @@ function rss({ name, link, self, desc, items }) {
   <atom:link href="${self}" rel="self" type="application/rss+xml"/>
 ${items.map(x => `  <item>
     <title>${esc(title(x))}</title>
-    <link>${esc(x.r.url)}</link>
+    <link>${esc(x.r.share_url)}</link>
     <guid isPermaLink="false">${x.p.slug}-${x.r.version}</guid>
     <pubDate>${rfc822(x.r.date)}</pubDate>
     <category>${esc(x.p.name)}</category>
@@ -105,7 +108,7 @@ out("feed.json", {
   title: FEED_TITLE, home_page_url: `${BASE}/`, feed_url: `${BASE}/feed.json`, description: FEED_DESC,
   icon: `${BASE}/logos/11-prompt-point-one.svg`, language: "en",
   items: all.map(x => ({
-    id: `${x.p.slug}-${x.r.version}`, url: x.r.url, title: title(x), summary: x.r.theme,
+    id: `${x.p.slug}-${x.r.version}`, url: x.r.share_url, title: title(x), summary: x.r.theme,
     content_html: html(x), date_published: iso(x.r.date), tags: [x.p.name, x.p.family],
   })),
 });
@@ -126,6 +129,51 @@ for (const p of products) {
   out(`api/v1/${p.slug}.json`, { ...meta, product: p.slug, name: p.name, blurb: p.blurb, sources: p.sources, releases: p.releases });
   for (const r of p.releases) out(`api/v1/${p.slug}/${r.version}.json`, { ...meta, name: p.name, ...r });
 }
+// Share pages: one real URL per release (r/<product>/<version>.html) with its own title, description
+// and preview image, because link unfurlers ignore the #release=… fragment the slides use. Browsers
+// are sent straight on to the slides. The image is the release's own card (og/r/, rendered by
+// tools/build-og.js during the Pages deploy) when it exists, otherwise the product card.
+let shared = 0;
+for (const p of products) {
+  const fallback = `og/${p.family === "openshift" ? "openshift" : "rhel"}.png`;
+  for (const r of p.releases) {
+    const img = `og/r/${p.slug}-${r.version}.png`;
+    const image = `${BASE}/${fs.existsSync(path.join(ROOT, img)) ? img : fallback}`;
+    const name = `${p.short} ${r.version}`;
+    const desc = `${r.theme} Highlights: ${r.features.slice(0, 3).map(f => f.title).join("; ")}.`;
+    const slides = `../../${p.page}#release=${p.key}/${r.version}`;
+    out(`r/${p.slug}/${r.version}.html`, `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(name)}: ${esc(r.theme)} · dnf whatsnew</title>
+<meta name="description" content="${esc(desc)}">
+<link rel="canonical" href="${esc(r.share_url)}">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="dnf whatsnew">
+<meta property="og:title" content="${esc(name)}: ${esc(r.theme)}">
+<meta property="og:description" content="${esc(desc)}">
+<meta property="og:url" content="${esc(r.share_url)}">
+<meta property="og:image" content="${esc(image)}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="${esc(name)} on dnf whatsnew">
+<meta property="article:published_time" content="${iso(r.date)}">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="../../logos/11-prompt-point-one-small.svg">
+<script>location.replace(${JSON.stringify(slides)});</script>
+<noscript><meta http-equiv="refresh" content="0; url=${esc(slides)}"></noscript>
+<style>body{font:16px/1.5 system-ui,sans-serif;background:#0b0b0c;color:#f2f2f2;display:grid;place-items:center;min-height:100vh;margin:0}a{color:#ff6b6b}</style>
+</head>
+<body>
+<p>Opening <a href="${esc(slides)}">${esc(name)} on dnf whatsnew</a>…</p>
+</body>
+</html>
+`);
+    shared++;
+  }
+}
 if (D.legacy) out("api/v1/history.json", { ...meta, description: "Release dates only, for RHEL 2.1–7.9 and Red Hat Linux.", codenames: D.legacy.codenames, rhel: D.legacy.rhel, redhat_linux: D.legacy.rhl });
 
-console.log(`v${VERSION} base ${BASE}: ${all.length} releases, ${products.length} products → feed.xml, feed.json, feeds/*.xml, api/v1/`);
+console.log(`v${VERSION} base ${BASE}: ${all.length} releases, ${products.length} products → feed.xml, feed.json, feeds/*.xml, api/v1/, r/ (${shared} share pages)`);
