@@ -136,7 +136,11 @@
     const chips = [["", "All", feats.length], ...areas.map(([a, n]) => [a, a, n])].map(([k, l, n]) =>
       `<button type="button" class="kchip" data-area="${esc(k)}" aria-pressed="${k === ""}">${esc(l)} <b>${n}</b></button>`).join("");
 
+    const check = state.fam === "rhel"
+      ? `and run <code>leapp preupgrade</code>, which reports what will block or break your upgrade`
+      : `and check the update recommendations with <code>oc adm upgrade</code> or in the web console`;
     $("#upOut").innerHTML = `
+      <div class="up-warn" role="note"><b>⚠️ Not a complete list.</b> This shows the highlights this site summarizes, not every change in the release notes. Before you upgrade, read the official release notes for each release on the path ${check}.</div>
       <div class="stats up-stats">${stats}</div>
       ${pathStrip(rs)}
       <nav class="up-jump" aria-label="Sections">${[["up-removed", "Removed", removed.length], ["up-deprecated", "Deprecated", deprecated.length], ["up-security", "Security", security.length], ["up-new", "New features", feats.length], ...(other.length ? [["up-other", "Other changes", other.reduce((n, [, l]) => n + l.length, 0)]] : [])]

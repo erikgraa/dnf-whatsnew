@@ -507,6 +507,10 @@ html[data-theme="light"] .lc-status.s-ext { color: #8a1c1c; border-color: #d98c8
 .up-pick select:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
 .up-arrow { font: 700 1.4rem var(--display); color: var(--red); padding-bottom: 8px; }
 .up-stats { margin: 0 0 22px; }
+.up-warn { margin: 0 0 20px; padding: 12px 16px; max-width: 900px; border: 1px solid var(--tp); border-left-width: 4px; border-radius: 10px; background: color-mix(in srgb, var(--tp) 10%, transparent); font-size: .95rem; }
+.up-warn b { color: var(--tp); }
+.up-warn code { font: .88em var(--mono); }
+[data-theme="light"] .up-warn b { color: #8a5a00; }
 .up-path { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
 .up-stop a, .up-stop.here { display: grid; text-align: center; text-decoration: none; color: var(--text); background: var(--bg-2); border: 1px solid var(--line); border-radius: 10px; padding: 5px 10px; min-width: 58px; }
 .up-stop b { font: 700 1rem var(--display); }
