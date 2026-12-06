@@ -8,6 +8,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 ### Added
 
 - 🧭 **Upgrade planner** (`upgrade.html`): pick two RHEL, OpenShift or OpenShift Virtualization versions and see every release in between, with removals and deprecations first, then security changes, new features (filterable by area) and other changes. RHEL upgrades across major versions show the Leapp steps. Shareable as `upgrade.html#from=rhel8/8.10&to=rhel10/10.1`.
+- 🎬 **The gist of a Leapp upgrade**: when a RHEL upgrade crosses a major version, the planner shows an animated, clearly labelled mock terminal of the five stages (prepare, pre-upgrade report, fix inhibitors, upgrade, verify), each linking to Red Hat's official upgrade guide.
 
 ### Changed
 

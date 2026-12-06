@@ -123,6 +123,8 @@
     const feats = items.filter(i => i.feature);
     const other = ["Enhancement", "Version update", "Tech Preview", "Bug fix"].map(k => [k, by(k)]).filter(([, l]) => l.length);
     const removed = by("Removed"), deprecated = by("Deprecated"), security = by("Security");
+    // Target major of each Leapp step, e.g. 8.10 → 10.1 gives [9, 10].
+    const hops = FAMILIES[state.fam].leapp ? Array.from({ length: major(state.to) - major(state.from) }, (_, i) => major(state.from) + i + 1) : [];
 
     const stats = [
       [rs.length, `release${rs.length === 1 ? "" : "s"} crossed`],
@@ -143,6 +145,7 @@
       <div class="up-warn" role="note"><b>⚠️ Not a complete list.</b> This shows the highlights this site summarizes, not every change in the release notes. Before you upgrade, read the official release notes for each release on the path ${check}.</div>
       <div class="stats up-stats">${stats}</div>
       ${pathStrip(rs)}
+      ${hops.length ? `<section class="up-sec lp" id="up-leapp"></section>` : ""}
       <nav class="up-jump" aria-label="Sections">${[["up-removed", "Removed", removed.length], ["up-deprecated", "Deprecated", deprecated.length], ["up-security", "Security", security.length], ["up-new", "New features", feats.length], ...(other.length ? [["up-other", "Other changes", other.reduce((n, [, l]) => n + l.length, 0)]] : [])]
         .map(([id, l, n]) => `<button type="button" data-jump="${id}">${l} <b>${n}</b></button>`).join("")}</nav>
       ${section("up-removed", "Removed", "Gone after the upgrade. Check that nothing you depend on is here.", removed, "Nothing removed that this site covers. Still check the release notes' <i>Removed functionality</i> chapter.")}
@@ -154,6 +157,7 @@
       ${other.length ? `<section class="up-sec" id="up-other"><h2>Other changes <span class="up-n">${other.reduce((n, [, l]) => n + l.length, 0)}</span></h2>
         ${other.map(([k, l]) => `<details class="up-more"><summary><span class="badge kind ${kindClass(k)}">${esc(k)}</span> ${l.length}</summary><ul class="more-list">${l.map(item).join("")}</ul></details>`).join("")}</section>` : ""}`;
     $("#upOut").dataset.feats = JSON.stringify(feats.map(f => f.area || "Other"));
+    if (hops.length && window.LeappDemo) LeappDemo.render($("#up-leapp"), hops);
   }
 
   function update() { writeHash(); render(); }
