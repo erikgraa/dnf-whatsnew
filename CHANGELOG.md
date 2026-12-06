@@ -8,6 +8,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 ### Changed
 
 - 💡 Tidbits follow the selected version: switching between RHEL 10, 9 and 8 (or OpenShift and OpenShift Virtualization) shows tidbits for that product. Search results link straight to the right set. Two new OpenShift Virtualization tidbits.
+- 🏷️ RHEL codenames (Coughlan, Plow, Ootpa…) are shown on the releases page and on every timeline card.
+- 🛟 Timeline **Support** view: full support, maintenance and ELS/EUS bars for RHEL 8–10 and OpenShift, with a "today" line and status per version. Dates come from endoflife.date, refreshed daily by a PR.
+- 📋 API examples each have a Copy button.
+- 🔗 "Also in" sources are a small link icon instead of a labelled chip; hover to see the source name.
 - 🔀 Tidbits appear in random order, six at a time, with a button to deal another set.
 - 🤖 A weekly pipeline job asks the Copilot coding agent for more sourced tidbits when a product has fewer than 10, aiming for 10–20. New-release issues also ask for 2–3 tidbits. The validator checks tidbit fields and duplicate titles.
 

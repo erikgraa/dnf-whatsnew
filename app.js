@@ -29,6 +29,7 @@
     return list.length ? `<p class="source"><span class="source-label">${list.length > 1 ? label : "Source"}</span>${list.map(u =>
       `<a class="src-chip" href="${esc(u)}" target="_blank" rel="noopener">${esc(srcLabel(u))} <span aria-hidden="true">↗</span></a>`).join("")}</p>` : "";
   };
+  const LINK_ICON = `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>`;
   const statusBadge = (s, mini) => s ? `<span class="badge ${s === "GA" ? "ga" : "tp"}${mini ? " mini" : ""}">${s === "GA" ? "GA" : mini ? "TP" : "Tech Preview"}</span>` : "";
   function featureBadges(f) {
     const b = [statusBadge(f.status)];
@@ -67,13 +68,17 @@
   function releases() { return D[state.product]; }
 
   function renderTimeline() {
+    const code = codename();
+    $("#productCodename").hidden = !code;
+    if (code) $("#productCodename").innerHTML = `<span>Codename</span> ${esc(code)}`;
     $("#productBlurb").textContent = D.blurbs[state.product];
     $("#blurbSources").innerHTML = srcLinks((D.blurbSources || {})[state.product] || []);
     $("#timeline").innerHTML = releases().map((r, i) =>
       `<button class="tl-item" role="tab" aria-selected="${i === state.release}" data-i="${i}"><b>${esc(r.version)}</b><small>${fmtDate(r.date).replace(/^\d+ /, "")}</small>${i === releases().length - 1 ? `<span class="tl-latest">Latest</span>` : ""}</button>`
     ).join("");
-    const sel = $(".tl-item[aria-selected=true]");
-    sel && sel.scrollIntoView({ block: "nearest", inline: "center", behavior: "smooth" });
+    // Scroll only the timeline strip; scrollIntoView would also scroll the page on load.
+    const tl = $("#timeline"), sel = $(".tl-item[aria-selected=true]");
+    if (sel && tl.scrollWidth > tl.clientWidth) tl.scrollTo({ left: sel.offsetLeft - (tl.clientWidth - sel.offsetWidth) / 2, behavior: "smooth" });
   }
 
   function enablePanel(f, idx) {
@@ -98,7 +103,7 @@
     const cover = `<article class="slide" data-s="0">
       <div class="cover">
         <div>
-          <p class="slide-kicker">${esc(productName)}</p>
+          <p class="slide-kicker">${esc(productName)}${codename() ? ` · ${esc(codename())}` : ""}</p>
           <div class="cover-version">${esc(r.version)}</div>
           <p class="cover-theme">${esc(r.theme)}</p>
         </div>
@@ -131,6 +136,7 @@
     slides.forEach((s, k) => {
       s.classList.toggle("active", k === i);
       s.classList.toggle("leaving", !instant && k === state.slide && k !== i);
+      s.inert = k !== i; // keep off-screen slides out of the tab order and screen readers
     });
     state.slide = i;
     document.querySelectorAll(".dot").forEach((d, k) => d.classList.toggle("active", k === i));
@@ -163,7 +169,12 @@
       .sort((x, y) => KINDS.indexOf(x.kind) - KINDS.indexOf(y.kind))
       .map(i => `<li><div class="more-badges"><span class="badge kind ${kindClass(i.kind)}">${esc(i.kind)}</span>${i.area ? `<span class="badge">${esc(i.area)}</span>` : ""}</div>
         <div class="more-body"><h4>${esc(i.title)}</h4><p>${esc(i.text)}</p></div>
-        ${i.source ? `<a class="src-chip" href="${esc(i.source)}" target="_blank" rel="noopener">${esc(srcLabel(i.source))} <span aria-hidden="true">↗</span></a>` : ""}</li>`).join("");
+        ${i.source ? `<a class="more-src" href="${esc(i.source)}" target="_blank" rel="noopener" title="Source: ${esc(srcLabel(i.source))}" aria-label="Source: ${esc(srcLabel(i.source))}">${LINK_ICON}</a>` : ""}</li>`).join("");
+  }
+
+  function codename() {
+    const major = { rhel10: "10", rhel: "9", rhel8: "8" }[state.product];
+    return major ? D.legacy?.codenames[major] : null;
   }
 
   function selectProduct(p) {
@@ -204,9 +215,14 @@
     }
     if (e.target.matches("[data-copy]") && box) {
       const pre = [...box.querySelectorAll("pre")].find(p => !p.hidden);
-      navigator.clipboard.writeText(pre.innerText).then(() => {
-        e.target.textContent = "Copied ✓";
-        setTimeout(() => (e.target.textContent = "Copy"), 1400);
+      const flash = text => { e.target.textContent = text; setTimeout(() => (e.target.textContent = "Copy"), 1400); };
+      // navigator.clipboard is missing on plain-HTTP origins (e.g. the container on a LAN IP) and can be refused.
+      const write = navigator.clipboard?.writeText
+        ? navigator.clipboard.writeText(pre.innerText)
+        : Promise.reject(new Error("Clipboard API unavailable"));
+      write.then(() => flash("Copied ✓"), () => {
+        getSelection().selectAllChildren(pre); // fall back: select the code so ⌘/Ctrl+C works
+        flash(/Mac|iP(hone|ad)/.test(navigator.userAgent) ? "Press ⌘C" : "Press Ctrl+C");
       });
     }
   });

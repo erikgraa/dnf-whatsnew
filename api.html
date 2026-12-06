@@ -75,18 +75,16 @@
       </table>
 
       <h2>Examples</h2>
-<pre class="api-pre"><span class="c"># What's the newest RHEL 10?</span>
-curl -s https://news.rh.graa.dev/api/v1/latest.json | jq -r '.latest.rhel10.version'
-
-<span class="c"># Headline features of RHEL 9.6</span>
-curl -s https://news.rh.graa.dev/api/v1/rhel9/9.6.json | jq -r '.features[].title'
-
-<span class="c"># The Ansible snippet for every RHEL 10 feature that has one</span>
-curl -s https://news.rh.graa.dev/api/v1/rhel10.json \
-  | jq -r '.releases[].features[] | select(.enable.ansible) | "# \(.title)\n\(.enable.ansible)\n"'</pre>
-<pre class="api-pre"><span class="c"># PowerShell</span>
-(Invoke-RestMethod https://news.rh.graa.dev/api/v1/releases.json).releases |
-  Where-Object product -like 'openshift*' | Select-Object -First 5 product, version, date</pre>
+<div class="api-ex"><div class="api-ex-head"><p class="api-cap">What's the newest RHEL 10?</p><button class="api-copy" type="button" aria-label="Copy command">Copy</button></div>
+<pre class="api-pre">curl -s https://news.rh.graa.dev/api/v1/latest.json | jq -r '.latest.rhel10.version'</pre></div>
+<div class="api-ex"><div class="api-ex-head"><p class="api-cap">Headline features of RHEL 9.6</p><button class="api-copy" type="button" aria-label="Copy command">Copy</button></div>
+<pre class="api-pre">curl -s https://news.rh.graa.dev/api/v1/rhel9/9.6.json | jq -r '.features[].title'</pre></div>
+<div class="api-ex"><div class="api-ex-head"><p class="api-cap">The Ansible snippet for every RHEL 10 feature that has one</p><button class="api-copy" type="button" aria-label="Copy command">Copy</button></div>
+<pre class="api-pre">curl -s https://news.rh.graa.dev/api/v1/rhel10.json \
+  | jq -r '.releases[].features[] | select(.enable.ansible) | "# \(.title)\n\(.enable.ansible)\n"'</pre></div>
+<div class="api-ex"><div class="api-ex-head"><p class="api-cap">The five oldest OpenShift releases, in PowerShell</p><button class="api-copy" type="button" aria-label="Copy command">Copy</button></div>
+<pre class="api-pre">(Invoke-RestMethod https://news.rh.graa.dev/api/v1/releases.json).releases |
+  Where-Object product -like 'openshift*' | Select-Object -First 5 product, version, date</pre></div>
       <p class="api-note">Unofficial community summary. Always check the linked sources before acting on anything. The files are rebuilt with <code>npm run build</code> on every deploy, and each response includes the site <code>version</code>.</p>
     </section>
   </main>
@@ -95,6 +93,16 @@ curl -s https://news.rh.graa.dev/api/v1/rhel10.json \
     <p>Unofficial community summary. Red Hat, RHEL and OpenShift are trademarks of Red Hat, Inc.</p>
     <p class="footer-meta"><code>dnf whatsnew</code> <a href="https://github.com/erikgraa/dnf-whatsnew/blob/main/CHANGELOG.md" title="Changelog"><span data-version></span></a> · <a href="api.html">API &amp; feeds</a> · <a href="feed.xml">RSS</a> · Press <kbd>/</kbd> to search</p>
   </footer>
+  <script>
+    document.addEventListener("click", e => {
+      const b = e.target.closest(".api-copy");
+      if (!b) return;
+      navigator.clipboard.writeText(b.closest(".api-ex").querySelector("pre").innerText).then(() => {
+        b.textContent = "Copied ✓";
+        setTimeout(() => (b.textContent = "Copy"), 1400);
+      });
+    });
+  </script>
   <script src="data.js"></script>
   <script src="search.js"></script>
   <script src="version.js"></script>
