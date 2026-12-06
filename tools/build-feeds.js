@@ -103,7 +103,7 @@ for (const p of products) {
 out("feed.json", {
   version: "https://jsonfeed.org/version/1.1",
   title: FEED_TITLE, home_page_url: `${BASE}/`, feed_url: `${BASE}/feed.json`, description: FEED_DESC,
-  icon: `${BASE}/logos/8-minor-dial.svg`, language: "en",
+  icon: `${BASE}/logos/11-prompt-point-one.svg`, language: "en",
   items: all.map(x => ({
     id: `${x.p.slug}-${x.r.version}`, url: x.r.url, title: title(x), summary: x.r.theme,
     content_html: html(x), date_published: iso(x.r.date), tags: [x.p.name, x.p.family],
