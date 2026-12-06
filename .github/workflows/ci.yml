@@ -33,3 +33,39 @@ jobs:
           curl -fsS http://localhost:8080/api/v1/latest.json | grep -q "https://example.org/"
           curl -fsS http://localhost:8080/ | grep -q 'content="https://example.org/og/rhel.png"'
           curl -fsSI http://localhost:8080/api/v1/latest.json | grep -qi "access-control-allow-origin"
+  snippets:
+    # Every Shell, Ansible and YAML snippet in data.js gets copied into terminals and playbooks, so check them.
+    # Required: shell syntax (bash -n), YAML that parses (yamllint errors), Ansible plays that pass --syntax-check.
+    # Warn-only for now: ShellCheck (annotations + a table on the job summary).
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Extract snippets, check shell syntax
+        run: node tools/check-snippets.js
+      - name: Install yamllint and Ansible
+        run: |
+          pipx install yamllint
+          pipx install ansible-core
+          ansible-galaxy collection install containers.podman
+      - name: YAML parses (yamllint)
+        run: |
+          yamllint -f github -d '{extends: relaxed, rules: {line-length: disable, document-start: disable, comments-indentation: disable}}' .snippets/yaml .snippets/ansible
+      - name: Ansible syntax check
+        env:
+          ANSIBLE_ROLES_PATH: .snippets/roles
+          ANSIBLE_LOCALHOST_WARNING: "false"
+          ANSIBLE_INVENTORY_UNPARSED_WARNING: "false"
+        run: |
+          fail=0
+          for f in .snippets/ansible/*.yml; do
+            ansible-playbook --syntax-check -i localhost, "$f" >/dev/null 2>err.txt || { fail=1; echo "::error title=Ansible snippet $(sed -n 2p "$f" | cut -c3-)::$(tr '\n' ' ' < err.txt)"; }
+          done
+          exit $fail
+      - name: ShellCheck (warn-only)
+        run: |
+          shellcheck --version | head -2
+          shellcheck -f json1 -S warning -e SC1091,SC2154 .snippets/shell/*.sh > shellcheck.json || true
+          node tools/check-snippets.js --report shellcheck.json
