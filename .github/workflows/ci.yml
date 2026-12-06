@@ -35,6 +35,12 @@ jobs:
           curl -fsSI http://localhost:8080/api/v1/latest.json | grep -qi "access-control-allow-origin"
           curl -fsS http://localhost:8080/r/rhel10/10.0.html | grep -q 'og:url" content="https://example.org/r/rhel10/10.0.html"'
           curl -fsS http://localhost:8080/r/rhel10/10.0.html | grep -q 'index.html#release=rhel10/10.0'
+          curl -fsSI http://localhost:8080/ | grep -qi "content-security-policy: default-src 'self'"
+          curl -fsSI http://localhost:8080/ | grep -qi "x-content-type-options: nosniff"
+          curl -fsSI http://localhost:8080/api/v1/latest.json | grep -qi "x-content-type-options: nosniff"
+          ! curl -fsSI http://localhost:8080/ | grep -qi "^server: nginx/[0-9]"
+          ! podman exec w sh -c 'grep -l "<script>" /opt/app-root/src/*.html /opt/app-root/src/r/*/*.html'
+          ! podman run --rm -e SITE_URL='https://bad.example/&x' whatsnew:ci
   snippets:
     # Every Shell, Ansible and YAML snippet in data.js gets copied into terminals and playbooks, so check them.
     # Required: shell syntax (bash -n), YAML that parses (yamllint errors), Ansible plays that pass --syntax-check.

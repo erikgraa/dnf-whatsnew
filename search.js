@@ -19,7 +19,7 @@
   for (const t of D.tidbits || []) index.push({ type: "Tidbit", title: t.title, text: t.text, tag: (t.product || "").startsWith("ocp") ? "OpenShift" : "RHEL", href: `${(t.product || "").startsWith("ocp") ? "openshift.html" : "index.html"}#tidbits=${t.product}` });
   index.forEach(x => (x.hay = `${x.title} ${x.tag} ${x.type} ${x.extra || ""} ${x.text}`.toLowerCase()));
 
-  const mac = /Mac|iP(hone|ad)/.test(navigator.platform);
+  const mac = /mac|iphone|ipad/i.test(navigator.userAgentData?.platform || navigator.userAgent);
   const links = document.querySelector(".navlinks");
   if (links) links.insertAdjacentHTML("afterbegin", `<button class="search-btn" type="button" aria-label="Search features" aria-keyshortcuts="/ Control+K Meta+K">🔍 <span>Search</span><kbd>${mac ? "⌘" : "Ctrl"} K</kbd></button>`);
   document.body.insertAdjacentHTML("beforeend", `<div class="sp" id="sp" hidden>
