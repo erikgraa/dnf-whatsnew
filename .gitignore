@@ -5,3 +5,4 @@ feeds/
 api/
 version.js
 node_modules/
+.snippets/
