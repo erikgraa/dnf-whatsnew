@@ -76,8 +76,9 @@
     $("#timeline").innerHTML = releases().map((r, i) =>
       `<button class="tl-item" role="tab" aria-selected="${i === state.release}" data-i="${i}"><b>${esc(r.version)}</b><small>${fmtDate(r.date).replace(/^\d+ /, "")}</small>${i === releases().length - 1 ? `<span class="tl-latest">Latest</span>` : ""}</button>`
     ).join("");
-    const sel = $(".tl-item[aria-selected=true]");
-    sel && sel.scrollIntoView({ block: "nearest", inline: "center", behavior: "smooth" });
+    // Scroll only the timeline strip; scrollIntoView would also scroll the page on load.
+    const tl = $("#timeline"), sel = $(".tl-item[aria-selected=true]");
+    if (sel && tl.scrollWidth > tl.clientWidth) tl.scrollTo({ left: sel.offsetLeft - (tl.clientWidth - sel.offsetWidth) / 2, behavior: "smooth" });
   }
 
   function enablePanel(f, idx) {
@@ -135,6 +136,7 @@
     slides.forEach((s, k) => {
       s.classList.toggle("active", k === i);
       s.classList.toggle("leaving", !instant && k === state.slide && k !== i);
+      s.inert = k !== i; // keep off-screen slides out of the tab order and screen readers
     });
     state.slide = i;
     document.querySelectorAll(".dot").forEach((d, k) => d.classList.toggle("active", k === i));
@@ -213,9 +215,14 @@
     }
     if (e.target.matches("[data-copy]") && box) {
       const pre = [...box.querySelectorAll("pre")].find(p => !p.hidden);
-      navigator.clipboard.writeText(pre.innerText).then(() => {
-        e.target.textContent = "Copied ✓";
-        setTimeout(() => (e.target.textContent = "Copy"), 1400);
+      const flash = text => { e.target.textContent = text; setTimeout(() => (e.target.textContent = "Copy"), 1400); };
+      // navigator.clipboard is missing on plain-HTTP origins (e.g. the container on a LAN IP) and can be refused.
+      const write = navigator.clipboard?.writeText
+        ? navigator.clipboard.writeText(pre.innerText)
+        : Promise.reject(new Error("Clipboard API unavailable"));
+      write.then(() => flash("Copied ✓"), () => {
+        getSelection().selectAllChildren(pre); // fall back: select the code so ⌘/Ctrl+C works
+        flash(/Mac|iP(hone|ad)/.test(navigator.userAgent) ? "Press ⌘C" : "Press Ctrl+C");
       });
     }
   });

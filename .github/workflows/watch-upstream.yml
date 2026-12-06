@@ -51,7 +51,7 @@ jobs:
 
           - [ ] Release entry: version, date, theme, meta
           - [ ] 4–6 headline features: \`title\`, \`area\`, \`why\`, \`status\` and a shell, Ansible or YAML snippet where it makes sense
-          - [ ] 2–3 tidbits about the release in `tidbits` (`product: "$key"`): short, surprising, sourced; skip if nothing stands out
+          - [ ] 2–3 tidbits about the release in \`tidbits\` (\`product: "$key"\`): short, surprising, sourced; skip if nothing stands out
           - [ ] 4–10 "Also in" items (\`D.more.$key["$ver"]\`) with a kind from: Enhancement, Security, Bug fix, Version update, Tech Preview, Deprecated, Removed
           - [ ] Every item links its source (official release notes preferred)
           - [ ] \`npm run build\` passes; bump the version in \`package.json\`
