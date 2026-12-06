@@ -13,6 +13,7 @@
 - 🗓️ **Timeline**: every release back to Red Hat Linux 1.0, with an end-of-life toggle and a **Support** view showing where each version is in its life cycle
 - 🧭 **Upgrade planner**: pick two versions and see what's removed, deprecated and new in between, including the Leapp steps across RHEL majors
 - 🪦 **Deprecations**: everything deprecated or removed, newest first, with what to use instead; a deprecation and its later removal share one row
+- 🔴 **New since your last visit**: unseen releases are marked on the strip, tabs and timeline, remembered in your browser only
 - 🔍 **Search**: press <kbd>/</kbd> or <kbd>Ctrl</kbd>/<kbd>⌘</kbd> <kbd>K</kbd>, then <kbd>↑</kbd> <kbd>↓</kbd> <kbd>Enter</kbd>
 - 🔗 **Share links**: every release has its own page (`/r/rhel10/10.1.html`) with its own link-preview card, and a Copy link button on its cover slide
 - 📡 **Feeds & API**: RSS, JSON Feed and a static JSON API

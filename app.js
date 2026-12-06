@@ -67,6 +67,36 @@
 
   function releases() { return D[state.product]; }
 
+  // "New since your last visit" (seen.js): dots on the strip and tabs, a note in the hero, and a release
+  // counts as seen once its slides have been on screen for a moment.
+  const NEW_DOT = `<span class="new-dot" title="New since your last visit"><span class="sr-only">New</span></span>`;
+  const isNew = id => !!window.Seen && Seen.isNew(id);
+  const SHORT = { rhel10: "RHEL", rhel: "RHEL", rhel8: "RHEL", ocp: "OpenShift", ocpv: "Virtualization" };
+  let deckVisible = false, seenTimer = null;
+  function noteSeen() {
+    clearTimeout(seenTimer);
+    if (!deckVisible || !window.Seen) return;
+    const id = `${state.product}/${releases()[state.release].version}`;
+    seenTimer = setTimeout(() => Seen.mark(id), 1500);
+  }
+  function renderTabDots() {
+    document.querySelectorAll(".product-tab").forEach(t => {
+      t.querySelector(".new-dot")?.remove();
+      if (window.Seen && Seen.listNew([t.dataset.product]).length) t.insertAdjacentHTML("beforeend", NEW_DOT);
+    });
+  }
+  function renderSeenNote() {
+    const box = $("#seenNote");
+    if (!box || !window.Seen) return;
+    // Newest first: by release date, then by version (10.3 before 9.9 when they ship the same day).
+    const rel = id => { const [k, v] = id.split("/"); return { date: ((D[k] || []).find(r => r.version === v) || {}).date || "", v: v.split(".").map(Number) }; };
+    const ids = Seen.listNew(PRODUCTS).sort((a, b) => { const x = rel(a), y = rel(b); return y.date.localeCompare(x.date) || y.v[0] - x.v[0] || y.v[1] - x.v[1]; });
+    box.hidden = !ids.length;
+    if (!ids.length) { box.innerHTML = ""; return; }
+    const links = ids.map(id => { const [k, v] = id.split("/"); return `<a href="#release=${esc(id)}">${esc(SHORT[k])} ${esc(v)}</a>`; }).join(", ");
+    box.innerHTML = `<span class="new-dot" aria-hidden="true"></span><span><b>${ids.length} new release${ids.length === 1 ? "" : "s"}</b> since your last visit: ${links}.</span> <button type="button" class="linklike" data-seen-all>Mark all as seen</button> <small>Remembered in this browser only.</small>`;
+  }
+
   function renderTimeline() {
     const code = codename();
     $("#productCodename").hidden = !code;
@@ -74,7 +104,7 @@
     $("#productBlurb").textContent = D.blurbs[state.product];
     $("#blurbSources").innerHTML = srcLinks((D.blurbSources || {})[state.product] || []);
     $("#timeline").innerHTML = releases().map((r, i) =>
-      `<button class="tl-item" role="tab" aria-selected="${i === state.release}" data-i="${i}"><b>${esc(r.version)}</b><small>${fmtDate(r.date).replace(/^\d+ /, "")}</small>${i === releases().length - 1 ? `<span class="tl-latest">Latest</span>` : ""}</button>`
+      `<button class="tl-item" role="tab" aria-selected="${i === state.release}" data-i="${i}"><b>${esc(r.version)}</b><small>${fmtDate(r.date).replace(/^\d+ /, "")}</small>${i === releases().length - 1 ? `<span class="tl-latest">Latest</span>` : ""}${isNew(`${state.product}/${r.version}`) ? NEW_DOT : ""}</button>`
     ).join("");
     // Scroll only the timeline strip; scrollIntoView would also scroll the page on load.
     const tl = $("#timeline"), sel = $(".tl-item[aria-selected=true]");
@@ -150,6 +180,7 @@
     renderTimeline();
     renderSlides();
     renderMore();
+    noteSeen();
   }
 
   // "Also in this release": secondary changes, labelled by kind.
@@ -301,4 +332,12 @@
   }
   applyHash(true);
   addEventListener("hashchange", () => applyHash(false));
+
+  renderTabDots();
+  renderSeenNote();
+  addEventListener("seenchange", () => { renderTimeline(); renderTabDots(); renderSeenNote(); });
+  $("#seenNote")?.addEventListener("click", e => { if (e.target.closest("[data-seen-all]")) Seen.markAll(PRODUCTS); });
+  if ("IntersectionObserver" in window && $("#deck")) {
+    new IntersectionObserver(es => { deckVisible = es.some(x => x.isIntersecting); deckVisible ? noteSeen() : clearTimeout(seenTimer); }, { threshold: .4 }).observe($("#deck"));
+  }
 })();

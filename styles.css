@@ -602,3 +602,14 @@ html[data-theme="light"] .lc-status.s-ext { color: #8a1c1c; border-color: #d98c8
 .share-btn { font: 500 .85rem var(--body); color: var(--text); background: var(--bg-3); border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; cursor: pointer; }
 .share-btn:hover, .share-btn:focus-visible { border-color: var(--red); }
 .share-url { flex: 1 1 220px; font: .8rem var(--mono); color: var(--text); background: var(--bg-2); border: 1px solid var(--line); border-radius: 8px; padding: 6px 8px; }
+
+/* New since your last visit (seen.js) */
+.new-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--red); box-shadow: 0 0 0 3px color-mix(in srgb, var(--red) 25%, transparent); vertical-align: middle; }
+.tl-item { position: relative; }
+.tl-item .new-dot { position: absolute; top: 6px; right: 6px; }
+.product-tab .new-dot { margin-left: 8px; }
+.seen-note { margin: 14px 0 0; font-size: .95rem; color: var(--muted); display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
+.seen-note b { color: var(--text); }
+.seen-note small { font-size: .78rem; }
+.linklike { font: inherit; color: var(--red); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 2px; }
+.tlp-new { font: 700 .62rem var(--mono); text-transform: uppercase; letter-spacing: .06em; color: #fff; background: var(--red); border-radius: 999px; padding: 2px 7px; margin-left: 8px; vertical-align: 3px; }
