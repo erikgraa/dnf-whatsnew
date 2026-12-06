@@ -5,6 +5,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+### Fixed
+
+- 🎨 Light theme: the release feature lists, GA/TP badges and source chips are back to dark text with green and amber badges. Removing the quiz styles had left their selectors attached to the red area-badge rule.
+
 ## [0.8.0] - 2026-12-06
 
 ### Security
