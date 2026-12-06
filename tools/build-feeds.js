@@ -6,7 +6,7 @@ const fs = require("fs");
 const path = require("path");
 
 const ROOT = path.join(__dirname, "..");
-const BASE = (process.env.SITE_URL || "https://news.rh.graa.dev").replace(/\/$/, "");
+const BASE = (process.env.SITE_URL || "https://dnfwhatsnew.graa.dev").replace(/\/$/, "");
 
 global.window = {};
 require(path.join(ROOT, "data.js"));

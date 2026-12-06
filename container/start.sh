@@ -3,7 +3,7 @@
 set -e
 ROOT=/opt/app-root/src
 # Pages hard-code the public site; feeds and API use the URL the image was built with.
-PUBLIC_URL=https://news.rh.graa.dev
+PUBLIC_URL=https://dnfwhatsnew.graa.dev
 url="${SITE_URL%/}"
 # SITE_URL goes into sed and into every page, so only accept a plain http(s) URL.
 if [ -n "$url" ]; then

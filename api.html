@@ -8,13 +8,13 @@
   <title>dnf whatsnew · API &amp; feeds</title>
   <link rel="icon" type="image/svg+xml" href="logos/11-prompt-point-one-small.svg">
   <meta name="description" content="RSS, JSON Feed and a static JSON API for every RHEL and OpenShift release.">
-  <link rel="canonical" href="https://news.rh.graa.dev/api.html">
+  <link rel="canonical" href="https://dnfwhatsnew.graa.dev/api.html">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="dnf whatsnew">
   <meta property="og:title" content="dnf whatsnew · API &amp; feeds">
   <meta property="og:description" content="RSS, JSON Feed and a static JSON API for every RHEL and OpenShift release.">
-  <meta property="og:url" content="https://news.rh.graa.dev/api.html">
-  <meta property="og:image" content="https://news.rh.graa.dev/og/api.png">
+  <meta property="og:url" content="https://dnfwhatsnew.graa.dev/api.html">
+  <meta property="og:image" content="https://dnfwhatsnew.graa.dev/og/api.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="dnf whatsnew · API &amp; feeds">
@@ -79,14 +79,14 @@
 
       <h2>Examples</h2>
 <div class="api-ex"><div class="api-ex-head"><p class="api-cap">What's the newest RHEL 10?</p><button class="api-copy" type="button" aria-label="Copy command">Copy</button></div>
-<pre class="api-pre">curl -s https://news.rh.graa.dev/api/v1/latest.json | jq -r '.latest.rhel10.version'</pre></div>
+<pre class="api-pre">curl -s https://dnfwhatsnew.graa.dev/api/v1/latest.json | jq -r '.latest.rhel10.version'</pre></div>
 <div class="api-ex"><div class="api-ex-head"><p class="api-cap">Headline features of RHEL 9.6</p><button class="api-copy" type="button" aria-label="Copy command">Copy</button></div>
-<pre class="api-pre">curl -s https://news.rh.graa.dev/api/v1/rhel9/9.6.json | jq -r '.features[].title'</pre></div>
+<pre class="api-pre">curl -s https://dnfwhatsnew.graa.dev/api/v1/rhel9/9.6.json | jq -r '.features[].title'</pre></div>
 <div class="api-ex"><div class="api-ex-head"><p class="api-cap">The Ansible snippet for every RHEL 10 feature that has one</p><button class="api-copy" type="button" aria-label="Copy command">Copy</button></div>
-<pre class="api-pre">curl -s https://news.rh.graa.dev/api/v1/rhel10.json \
+<pre class="api-pre">curl -s https://dnfwhatsnew.graa.dev/api/v1/rhel10.json \
   | jq -r '.releases[].features[] | select(.enable.ansible) | "# \(.title)\n\(.enable.ansible)\n"'</pre></div>
 <div class="api-ex"><div class="api-ex-head"><p class="api-cap">The five oldest OpenShift releases, in PowerShell</p><button class="api-copy" type="button" aria-label="Copy command">Copy</button></div>
-<pre class="api-pre">(Invoke-RestMethod https://news.rh.graa.dev/api/v1/releases.json).releases |
+<pre class="api-pre">(Invoke-RestMethod https://dnfwhatsnew.graa.dev/api/v1/releases.json).releases |
   Where-Object product -like 'openshift*' | Select-Object -First 5 product, version, date</pre></div>
       <p class="api-note">Unofficial community summary. Always check the linked sources before acting on anything. The files are rebuilt with <code>npm run build</code> on every deploy, and each response includes the site <code>version</code>.</p>
     </section>

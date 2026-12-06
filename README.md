@@ -2,7 +2,7 @@
 
 > What's new in each **RHEL** and **OpenShift** release, why it matters, and how to switch it on.
 
-🔗 **Live demo: [news.rh.graa.dev](https://news.rh.graa.dev)** · 📡 [RSS](https://news.rh.graa.dev/feed.xml) · 🧩 [JSON API](https://news.rh.graa.dev/api.html) · 📝 [Changelog](CHANGELOG.md)
+🔗 **Live demo: [dnfwhatsnew.graa.dev](https://dnfwhatsnew.graa.dev)** · 📡 [RSS](https://dnfwhatsnew.graa.dev/feed.xml) · 🧩 [JSON API](https://dnfwhatsnew.graa.dev/api.html) · 📝 [Changelog](CHANGELOG.md)
 
 ## ✨ Features
 
@@ -36,7 +36,7 @@ podman run -d -p 8080:8080 -e SITE_URL=http://localhost:8080 ghcr.io/erikgraa/dn
 | `0.9.0`, `0.9` | 📌 A pinned version |
 | `edge` | 🧪 Every push to `main` |
 
-`SITE_URL` sets the public URL used in feed and API links.
+Set `SITE_URL` to your deployment's base URL to update links in pages, feeds and the API. Keep `http://localhost:8080` for local use.
 
 **Locally** (Node 20+, no dependencies):
 

@@ -38,13 +38,13 @@ jobs:
           echo "DATA_UPDATED=$updated" >> "$GITHUB_ENV"
       - run: npm run build
         env:
-          SITE_URL: https://news.rh.graa.dev
+          SITE_URL: https://dnfwhatsnew.graa.dev
       - name: Render social preview cards (pages and one per release)
         run: npm run og
       - name: Point the share pages at the release cards
         run: node tools/build-feeds.js
         env:
-          SITE_URL: https://news.rh.graa.dev
+          SITE_URL: https://dnfwhatsnew.graa.dev
       - name: Check every release has a share page and a card
         run: |
           pages=$(find r -name '*.html' | wc -l); cards=$(find og/r -name '*.png' | wc -l)
