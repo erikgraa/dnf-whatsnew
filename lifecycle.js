@@ -10,9 +10,9 @@ window.LIFECYCLE = {
   ],
   ocp: [
     {"version":"5.0","release":"2026-11-03","full":"2027-11-30","maintenance":"2028-11-30"},
-    {"version":"4.22","release":"2026-06-09","full":"2026-12-31","maintenance":"2027-12-31"},
-    {"version":"4.21","release":"2025-10-21","full":"2026-09-09","maintenance":"2027-08-03"},
-    {"version":"4.20","release":"2025-10-21","full":"2026-05-03","maintenance":"2027-04-21"},
+    {"version":"4.22","release":"2026-06-09","full":"2026-12-31","maintenance":"2027-12-31","extended":"2028-06-30"},
+    {"version":"4.21","release":"2026-02-03","full":"2026-09-09","maintenance":"2027-08-03"},
+    {"version":"4.20","release":"2025-10-21","full":"2026-05-03","maintenance":"2027-04-21","extended":"2027-10-21"},
     {"version":"4.19","release":"2025-06-17","full":"2026-01-21","maintenance":"2026-12-17"},
     {"version":"4.18","release":"2025-02-25","full":"2025-09-17","maintenance":"2026-08-25","extended":"2027-02-25"},
     {"version":"4.17","release":"2024-10-01","full":"2025-05-25","maintenance":"2026-04-01"},
